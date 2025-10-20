@@ -96,7 +96,8 @@ more than $100,000 specified at article 5 is reduced to 25 %.
 scope IncomeTaxComputation:
   label article_6 exception article_5
   definition tax_rate under condition
-    individual.income > $100,000 and overseas_territories
+    individual.income > $100,000 and overseas_territories and toto and toto and toto and toto and toto and toto and toto
+                                                                                                                    and toto and toto
   consequence equals 25%
 ```
 
@@ -138,11 +139,8 @@ scope HouseholdTaxComputation:
         map each individual among individuals
         to individual.number_of_children
     in
-    $10,000
-    * (
-      decimal of number_of_individuals
-      + decimal of number_of_children / 2.0
-    )
+    $10,000 * (decimal of number_of_individuals + decimal of number_of_childrennumber_of_childrennumber_of_children
+ / 2.0    )
 ```
 
 ## Article 8
@@ -192,8 +190,8 @@ declaration scope TestHousehold:
 scope TestHousehold:
   definition computation equals
     output of HouseholdTaxComputation with {
-      -- individuals:
-        [ Individual {
+      -- individuals: [
+        Individual {
             -- income: $15,000
             -- number_of_children: 0
           } ;

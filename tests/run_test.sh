@@ -1,5 +1,9 @@
 #! /bin/bash
 
+set -ue
+
+cd $(dirname $0)
+
 dirs="en fr"
 
 check(){

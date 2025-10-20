@@ -3,9 +3,10 @@
 
     catala_en = {
       extensions = ["catala_en"],
+      indent = "··",
       grammar = {
-        git = "https://github.com/CatalaLang/tree-sitter-catala.git",
-        rev = "d988caadc962a6adef17857f7de744904889caff",
+        git = "/home/lg/inria/tree-sitter-catala",
+        rev = "HEAD",
         subdir = "en",
       }
     },
@@ -13,8 +14,8 @@
     catala_fr = {
       extensions = ["catala_fr"],
       grammar = {
-        git = "https://github.com/CatalaLang/tree-sitter-catala.git",
-        rev = "d988caadc962a6adef17857f7de744904889caff",
+        git = "/home/lg/inria/tree-sitter-catala",
+        rev = "HEAD",
         subdir = "fr",
       }
     },
@@ -22,8 +23,8 @@
     catala_pl = {
       extensions = ["catala_pl"],
       grammar = {
-        git = "https://github.com/CatalaLang/tree-sitter-catala.git",
-        rev = "d988caadc962a6adef17857f7de744904889caff",
+        git = "/home/lg/inria/tree-sitter-catala",
+        rev = "HEAD",
         subdir = "pl",
       }
     }

@@ -877,15 +877,15 @@ champ d'application BénéficesIndustrielsCommerciauxDéclarant:
   égal à
     Oracles.prorata_arrondi_euro_branchement de
       (
-        plancher_abattement_forfaitaire_micro_total,
-        Présent contenu (abattement_forfaitaire_micro_total_marchandises état arrondissement),
-        Présent contenu (abattement_forfaitaire_micro_total_services état arrondissement),
-        Présent contenu (
-          abattement_spécial_micro_total_location_meublées_rurales_spéciales
-            état arrondissement
-        ),
-        Absent, Absent, Absent, Absent, Absent, Absent,
-        [], [], [], [], [], [], [], [], []
+                                          plancher_abattement_forfaitaire_micro_total,
+                                          Présent contenu (abattement_forfaitaire_micro_total_marchandises état arrondissement),
+                                          Présent contenu (abattement_forfaitaire_micro_total_services état arrondissement),
+                                          Présent contenu (
+                                            abattement_spécial_micro_total_location_meublées_rurales_spéciales
+                                              état arrondissement
+                                          ),
+                                          Absent, Absent, Absent, Absent, Absent, Absent,
+                                          [], [], [], [], [], [], [], [], []
       )
 
   définition abattement_forfaitaire_micro_total_marchandises
@@ -4874,13 +4874,13 @@ champ d'application BénéficesIndustrielsCommerciauxDéclarant:
         ).revenu_quotienté
     )
     ++ (
-      transforme chaque (revenu, déduction_micro, déduction_spéciale)
+      transforme chaque ( revenu, déduction_micro, déduction_spéciale )
       parmi (
-        revenus_exceptionnels_non_professionnels_locations_meublées_rurales_spéciales,
-        pro_rata_abattement_forfaitaire_micro_marchandises.
-          valeurs_proratisées_liste_3,
-        pro_rata_abattement_spécial_micro_location_meublées_rurales_spéciales.
-          valeurs_proratisées_liste_1
+          revenus_exceptionnels_non_professionnels_locations_meublées_rurales_spéciales,
+          pro_rata_abattement_forfaitaire_micro_marchandises.
+            valeurs_proratisées_liste_3,
+          pro_rata_abattement_spécial_micro_location_meublées_rurales_spéciales.
+            valeurs_proratisées_liste_1
       ) en
         (
           résultat de CalculRevenuQuotienté avec {

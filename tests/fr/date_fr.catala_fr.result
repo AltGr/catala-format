@@ -14,7 +14,7 @@ déclaration depuis_année_mois_jour
   égal à D.of_ymd de pos, dyear, dmonth, dday
 
 déclaration vers_année_mois_jour
-  contenu (entier, entier, entier)
+  contenu ( entier, entier, entier )
   dépend de d contenu date
   égal à
     D.to_ymd de d
@@ -44,5 +44,5 @@ déclaration premier_jour_du_mois
   dépend de d contenu date
   égal à
     soit ymd égal à vers_année_mois_jour de d dans
-    depuis_année_mois_jour de (ymd.1, ymd.2, 1)
+    depuis_année_mois_jour de ( ymd.1, ymd.2, 1 )
 ```

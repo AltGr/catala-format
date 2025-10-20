@@ -9,7 +9,7 @@ declaration of_ymd
     dday content integer
 
 declaration to_ymd
-  content (integer, integer, integer)
+  content ( integer, integer, integer )
   depends on d content date
 
 declaration last_day_of_month

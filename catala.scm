@@ -24,7 +24,7 @@
 
 (COMMENT) @prepend_input_softline @append_hardline
 
-(ATTRIBUTE) @prepend_hardline @append_hardline
+(ATTRIBUTE) @prepend_hardline @append_spaced_softline @multi_line_indent_all
 
 (
  [ (BEGIN_CODE)
@@ -170,26 +170,8 @@
  (scope_var)
 ] @append_space
 
-;; No space before a COMMA -- except when preceded by a numeric literal
-;; FIXME: it only matters in catala_fr (e.g., 1+2,3 => would yield a parse error)
-(typ_list
- (COMMA) @prepend_antispace)
-(var_list
- (COMMA) @prepend_antispace)
-
-(tuple_contents
- (_
-  (literal
-   [ (DECIMAL_LITERAL) (INT_LITERAL) ])? @do_nothing
-   .)
- . (COMMA) @prepend_antispace)
-
-(fun_arguments
- (COMMA) @prepend_antispace)
-(rule_parameters
- (COMMA) @prepend_antispace)
-(params_decl
- (COMMA) @prepend_antispace)
+;; No space before a COMMA
+(COMMA) @prepend_antispace
 
 ;; No space between integer and percent for decimals declarations
 
@@ -217,13 +199,6 @@
          @append_indent_start
  [ (rule) (definition) ]* @append_hardline
 ) @allow_blank_line_before @append_indent_end
-
-(scope
- (SCOPE) @append_begin_scope
- (UNDER_CONDITION) @prepend_spaced_scoped_softline @prepend_indent_start
- condition: (expression) @append_indent_end @append_end_scope
- (#scope_id! "scope_def_cond")
-)
 
 ;; struct declaration
 (struct_decl
@@ -255,21 +230,31 @@
 
 ;; global definitions
 (toplevel_def
- .
- (DECLARATION)
- (variable)
- (CONTENT) @prepend_spaced_softline @prepend_indent_start
- (typ) @append_spaced_softline
- ((DEPENDS) . (params_decl))*
- (DEFINED_AS)? @prepend_spaced_softline
+ (DECLARATION) @append_indent_start
+ (CONTENT) @prepend_spaced_softline
+ (DEPENDS) @prepend_spaced_softline
+ (DEFINED_AS) @prepend_spaced_softline
 ) @append_indent_end @allow_blank_line_before
 
-(params_decl) @prepend_indent_start @append_indent_end
-(params_decl
- (param_decl)
- (COMMA) @append_spaced_softline
- (param_decl)
-)
+;; (toplevel_def
+;;  .
+;;  (DECLARATION) @append_indent_start
+;;  .
+;;  (variable) ;@prepend_indent_start @append_indent_end
+;;  .
+;;  (CONTENT) @prepend_spaced_softline @append_indent_start
+;;  .
+;;  (typ) @append_spaced_softline @append_indent_end
+;;  .
+;;  ((DEPENDS) ((_)*)  @prepend_indent_start @append_indent_end )
+;;  (DEFINED_AS)? @prepend_spaced_softline
+;; ) ;@append_indent_end
+;;  @allow_blank_line_before
+
+((DEPENDS) @append_indent_start
+ (params_decl) @append_indent_end)
+
+(param_decl) @prepend_spaced_softline
 
 ;; declaration items
 
@@ -364,27 +349,8 @@
  (#scope_id! "scope_var_def")
 )
 
-;; conditional scope def
-(scope
- (definition
-   (DEFINITION)
-   name: (scope_var)
-   (UNDER_CONDITION) @append_spaced_softline @append_indent_start
-   condition: (expression) @append_indent_end @append_spaced_softline
-   (CONSEQUENCE)
- )
-)
-
-;; rules
-(scope
- (rule
-   (RULE)
-   name: (scope_var)
-   (UNDER_CONDITION) @append_spaced_softline @append_indent_start
-   condition: (expression) @append_indent_end @append_spaced_softline
-   (CONSEQUENCE) (NOT)? (FILLED) .
- )
-)
+((UNDER_CONDITION) @prepend_spaced_softline @append_spaced_softline @append_indent_start
+ condition: (expression) @append_spaced_softline @append_indent_end)
 
 ;; labels and exceptions
 (scope
@@ -408,15 +374,14 @@
 ;; Lists
 
 ((LBRACKET) . (RBRACKET) @prepend_antispace)
+(SEMICOLON) @prepend_antispace
 
 ;; list literal
 (
- (LBRACKET) @append_indent_start
- .
+ (LBRACKET) @append_indent_start @append_spaced_softline
  (collection_elements
   ((_) (SEMICOLON) @append_input_softline)*
- )
- .
+ ) @append_spaced_softline
  (RBRACKET) @prepend_indent_end
  (#multi_line_only!)
  .
@@ -424,28 +389,15 @@
 
 ;; tuples literal
 
-(e_tuple
- .
- (LPAREN) @append_antispace
- (RPAREN) @prepend_antispace
- .
- (#single_line_only!)
-)
+(LPAREN) @append_antispace
+(RPAREN) @prepend_antispace
 
-(binder
+(e_paren
  .
- (LPAREN) @append_antispace
- (RPAREN) @prepend_antispace
+ (LPAREN) @append_empty_softline @append_indent_start @append_begin_scope
+ (RPAREN) @prepend_empty_softline @prepend_indent_end @prepend_end_scope
  .
- (#single_line_only!)
-)
-
-(typ
- .
- (LPAREN) @append_antispace
- (RPAREN) @prepend_antispace
- .
- (#single_line_only!)
+ (#scope_id! "e_paren")
 )
 
 (e_tuple
@@ -696,7 +648,7 @@
 
 ((SUM) @prepend_begin_scope @append_indent_start
  (_)
- (OF) @prepend_spaced_scoped_softline @append_indent_end
+ (OF) @append_spaced_scoped_softline @append_indent_end
  (e_coll_map . (_) @append_end_scope)
  (#scope_id! "aggregate")
 )

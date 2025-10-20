@@ -54,15 +54,18 @@ ou un plus grand nombre.
 
 ```catala
 champ d'application RéserveHéréditaire:
-  définition quotité_réserve_héréditaire sous condition
+  définition quotité_réserve_héréditaire
+  sous condition
     nombre de enfants_réserve_héréditaire = 1
   conséquence égal à 1,0 / 2,0
 
-  définition quotité_réserve_héréditaire sous condition
+  définition quotité_réserve_héréditaire
+  sous condition
     nombre de enfants_réserve_héréditaire = 2
   conséquence égal à 1,0 / 3,0
 
-  définition quotité_réserve_héréditaire sous condition
+  définition quotité_réserve_héréditaire
+  sous condition
     nombre de enfants_réserve_héréditaire >= 3
   conséquence égal à 1,0 / 4,0
 ```
@@ -101,7 +104,8 @@ conjoint survivant, non divorcé.
 
 ```catala
 champ d'application RéserveHéréditaire:
-  définition quotité_réserve_héréditaire sous condition
+  définition quotité_réserve_héréditaire
+  sous condition
     nombre de enfants_réserve_héréditaire = 0 et conjoint_survivant_non_divorcé
   conséquence égal à 1,0 - (3,0 / 4,0)
 ```
@@ -117,7 +121,8 @@ par actes entre vifs ou testamentaires pourront épuiser la totalité des biens.
 
 ```catala
 champ d'application RéserveHéréditaire:
-  définition quotité_réserve_héréditaire sous condition
+  définition quotité_réserve_héréditaire
+  sous condition
     nombre de enfants_réserve_héréditaire = 0 et (non conjoint_survivant_non_divorcé)
   conséquence égal à 0,0
 ```

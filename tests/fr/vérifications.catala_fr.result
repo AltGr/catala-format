@@ -24,11 +24,14 @@ champ d'application NombreDeParts:
   assertion (
     1
     = nombre de
-      liste de case parmi [ foyer_fiscal.mariées ;
-        foyer_fiscal.célibataire ;
-        foyer_fiscal.pacsées ;
-        foyer_fiscal.divorcée_séparées ;
-        foyer_fiscal.veuve ]
+      liste de case
+      parmi [
+        foyer_fiscal.mariées;
+        foyer_fiscal.célibataire;
+        foyer_fiscal.pacsées;
+        foyer_fiscal.divorcée_séparées;
+        foyer_fiscal.veuve
+      ]
         tel que case = vrai
   )
 ```

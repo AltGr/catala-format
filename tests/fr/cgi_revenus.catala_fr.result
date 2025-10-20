@@ -116,8 +116,8 @@ champ d'application TraitementsSalairesFoyerFiscal:
     solde_revenu_brut_global_hors_quotient_avant_déficit_quotient
   égal à
     (
-      somme argent
-        de transforme chaque résultats
+      somme argent de
+      transforme chaque résultats
       parmi déclarations_avec_résultats_traitements_salaires en
         résultats.revenu_brut_déclarant_hors_quotient
     )
@@ -181,14 +181,14 @@ champ d'application BénéficesNonCommerciauxFoyerFiscal:
   définition solde_net_global_non_professionnel
     état agrégation
   égal à
-    somme argent
-      de transforme chaque résultat_liquidation
+    somme argent de
+    transforme chaque résultat_liquidation
     parmi résultats_liquidation_bénéfices_non_commerciaux en
       résultat_liquidation.solde_net_non_professionnel
 
   définition solde_net_global_professionnel égal à
-    somme argent
-      de transforme chaque résultat_liquidation
+    somme argent de
+    transforme chaque résultat_liquidation
     parmi résultats_liquidation_bénéfices_non_commerciaux en
       résultat_liquidation.solde_net_professionnel
 
@@ -214,22 +214,22 @@ champ d'application BénéficesIndustrielsCommerciauxFoyerFiscal:
   définition solde_net_global_non_professionnel_hors_locations_meublées
     état agrégation
   égal à
-    somme argent
-      de transforme chaque résultat_liquidation
+    somme argent de
+    transforme chaque résultat_liquidation
     parmi résultats_liquidation_bénéfices_industriels_commerciaux en
       résultat_liquidation.solde_net_non_professionnel_hors_locations_meublées
 
   définition solde_net_global_professionnel égal à
-    somme argent
-      de transforme chaque résultat_liquidation
+    somme argent de
+    transforme chaque résultat_liquidation
     parmi résultats_liquidation_bénéfices_industriels_commerciaux en
       résultat_liquidation.solde_net_professionnel
 
   définition solde_net_global_non_professionnel_locations_meublées
     état agrégation
   égal à
-    somme argent
-      de transforme chaque résultat_liquidation
+    somme argent de
+    transforme chaque résultat_liquidation
     parmi résultats_liquidation_bénéfices_industriels_commerciaux en
       résultat_liquidation.solde_net_non_professionnel_locations_meublées
 
@@ -877,15 +877,15 @@ champ d'application BénéficesIndustrielsCommerciauxDéclarant:
   égal à
     Oracles.prorata_arrondi_euro_branchement de
       (
-                                          plancher_abattement_forfaitaire_micro_total,
-                                          Présent contenu (abattement_forfaitaire_micro_total_marchandises état arrondissement),
-                                          Présent contenu (abattement_forfaitaire_micro_total_services état arrondissement),
-                                          Présent contenu (
-                                            abattement_spécial_micro_total_location_meublées_rurales_spéciales
-                                              état arrondissement
-                                          ),
-                                          Absent, Absent, Absent, Absent, Absent, Absent,
-                                          [], [], [], [], [], [], [], [], []
+        plancher_abattement_forfaitaire_micro_total,
+        Présent contenu (abattement_forfaitaire_micro_total_marchandises état arrondissement),
+        Présent contenu (abattement_forfaitaire_micro_total_services état arrondissement),
+        Présent contenu (
+          abattement_spécial_micro_total_location_meublées_rurales_spéciales
+            état arrondissement
+        ),
+        Absent, Absent, Absent, Absent, Absent, Absent,
+        [], [], [], [], [], [], [], [], []
       )
 
   définition abattement_forfaitaire_micro_total_marchandises
@@ -947,15 +947,15 @@ champ d'application BénéficesIndustrielsCommerciauxDéclarant:
   définition assiette_abattement_forfaitaire_micro_marchandises égal à
     revenus.professionnels.revenus_imposables_micro_marchandises
     + (
-      somme argent
-        de transforme chaque revenu_exceptionnel_ou_différé
+      somme argent de
+      transforme chaque revenu_exceptionnel_ou_différé
       parmi revenus_exceptionnels_professionnels_abattement_micro_marchandises en
         revenu_exceptionnel_ou_différé.valeur
     )
     + revenus.non_professionnels.généraux.revenus_imposables_micro_marchandises
     + (
-      somme argent
-        de transforme chaque revenu_exceptionnel_ou_différé
+      somme argent de
+      transforme chaque revenu_exceptionnel_ou_différé
       parmi revenus_exceptionnels_non_professionnels_abattement_micro_marchandises en
         revenu_exceptionnel_ou_différé.valeur
     )
@@ -1048,8 +1048,8 @@ champ d'application BénéficesIndustrielsCommerciauxDéclarant:
   définition assiette_abattement_forfaitaire_micro_services égal à
     revenus.professionnels.revenus_imposables_micro_services
     + (
-      somme argent
-        de transforme chaque revenu_exceptionnel_ou_différé
+      somme argent de
+      transforme chaque revenu_exceptionnel_ou_différé
       parmi revenus_exceptionnels_professionnels_abattement_micro_services en
         revenu_exceptionnel_ou_différé.valeur
     )
@@ -1355,26 +1355,28 @@ champ d'application TraitementsSalairesDéclarant:
   définition pensions_retraites_rentes_79
     état art79
   égal à
-    [ PensionRetraiteRente {
+    [
+      PensionRetraiteRente {
         -- valeur_initiale: revenus.pensions_retraites_rentes
         -- type_pension: TypePensionRetraiteRente.PensionsRetraitesRentes
-      } ;
+      };
       PensionRetraiteRente {
         -- valeur_initiale: revenus.pensions_retraites_en_capital_7_5pct
         -- type_pension: PensionEnCapital_7_5pct
-      } ;
+      };
       PensionRetraiteRente {
         -- valeur_initiale: revenus.pensions_en_capital_plans_épargne_retraite
         -- type_pension: PensionEnCapitalPlansÉpargneRetraite
-      } ;
+      };
       PensionRetraiteRente {
         -- valeur_initiale: revenus.pensions_invalidité
         -- type_pension: PensionInvalidité
-      } ;
+      };
       PensionRetraiteRente {
         -- valeur_initiale: revenus.pensions_alimentaires_perçues
         -- type_pension: PensionAlimentairePercue
-      } ]
+      }
+    ]
 # Ici on conserve une collection plutôt de calculer la somme, car les différents
 # types d'entrées vont nécessiter des calculs d'abattements différents par la
 # suite
@@ -2151,7 +2153,8 @@ champ d'application TraitementsSalairesDéclarant:
     état art_81_quater
   égal à
     revenus.heures_supplémentaires_et_rtt_exonérées
-  définition exonérations_81_quater sous condition
+  définition exonérations_81_quater
+  sous condition
     année_revenus >= 2022
   conséquence égal à
     plafond de assiette_exonérations_81_quater, 7500€
@@ -2349,8 +2352,8 @@ champ d'application TraitementsSalairesDéclarant:
     état non_plafonnée_83_3_2
   égal à
     (
-      somme argent
-        de transforme chaque r_quotienté parmi revenus.revenus_exceptionnels_ou_différés en
+      somme argent de
+      transforme chaque r_quotienté parmi revenus.revenus_exceptionnels_ou_différés en
         (
           selon r_quotienté.catégorie sous forme
           -- TraitementsSalaires :
@@ -2369,7 +2372,8 @@ champ d'application TraitementsSalairesDéclarant:
       plafond_déduction_frais_professionnels
     sinon déduction_frais_professionnels_totale
 
-  définition plafond_déduction_frais_professionnels sous condition
+  définition plafond_déduction_frais_professionnels
+  sous condition
     année_revenus = 2023
   conséquence égal à 14 171 €
 
@@ -2426,7 +2430,8 @@ champ d'application TraitementsSalairesDéclarant:
       sinon minimum_déduction_frais_professionnels
     sinon déduction_frais_professionnels_traitements_salaires_avant_prorata
 
-  définition minimum_déduction_frais_professionnels sous condition
+  définition minimum_déduction_frais_professionnels
+  sous condition
     # Ici la valeur de 495 € est implicitement valable pour 2023 comme le
     # plafond précédent
     année_revenus = 2023
@@ -2560,8 +2565,8 @@ champ d'application TraitementsSalairesDéclarant:
         revenu_quotienté
         / (
           traitements_salaires_avec_déduction_frais_professionnels
-          + somme argent
-            de transforme chaque autre_revenu_quotienté
+          + somme argent de
+          transforme chaque autre_revenu_quotienté
           parmi revenus.revenus_exceptionnels_ou_différés en
             (
               selon autre_revenu_quotienté.catégorie sous forme
@@ -3380,8 +3385,8 @@ champ d'application ImputationDéficitSurRevenusQuotientés:
   # quotients au global prenant également les revenus au quotients nettement
   # négatifs ? [Denis : normalement pas de revenu négatif...]
   définition base_d_imputation_déficit_catégoriel égal à
-    somme argent
-      de transforme chaque revenus_quotientés_catégoriels_déclarant
+    somme argent de
+    transforme chaque revenus_quotientés_catégoriels_déclarant
     parmi revenus_quotientés_catégoriels en
       (
         somme argent de transforme chaque revenu_quotienté_catégoriel
@@ -4125,7 +4130,8 @@ champ d'application TraitementsSalairesFoyerFiscal:
   # Nous définissons le plafond dans le champ d'application au niveau
   # du foyer fiscal et non de l'individu car ce plafond s'applique bien
   # au niveau du foyer fiscal et non de l'individu.
-  définition plafond_abattement_pensions_retraites_rentes sous condition
+  définition plafond_abattement_pensions_retraites_rentes
+  sous condition
     année_revenus = 2023
   # Ici, l'année des revenus est soumis à ce plafond est 2022 car le montant
   # du plafond est remis à jour pour le millésime (N-1) en mai de l'année N
@@ -4203,8 +4209,8 @@ champ d'application TraitementsSalairesDéclarant:
   égal à
     abattement_pensions_retraites_rentes_total_plafonné
     - (
-      somme argent
-        de transforme chaque r_quotienté parmi revenus_quotientés en
+      somme argent de
+      transforme chaque r_quotienté parmi revenus_quotientés en
         (
           selon r_quotienté.catégorie sous forme
           -- CatégorieRevenuExceptionnelOuDifféré.PensionsRetraitesRentes :
@@ -4234,8 +4240,8 @@ champ d'application TraitementsSalairesFoyerFiscal:
   # Une fois la liquidation faite, nous pouvons aggréger les abattements
   # sur tout le foyer fiscal.
   définition abbattement_total_déplafonné_pensions_retraites_rentes égal à
-    somme argent
-      de transforme chaque résultats
+    somme argent de
+    transforme chaque résultats
     parmi résultats_liquidations_plafond_pensions_retraites_rentes en
       résultats.abattement_pensions_retraites_rentes
 
@@ -4301,7 +4307,8 @@ barème de l'impôt sur le revenu.
 
 ```catala
 champ d'application TraitementsSalairesDéclarant:
-  définition minimum_abattement_pensions_retraites_rentes sous condition
+  définition minimum_abattement_pensions_retraites_rentes
+  sous condition
     année_revenus = 2023
   # Voir commentaire sur le plafond ci-dessus.
   conséquence égal à 442€
@@ -4383,7 +4390,8 @@ précité ;
 champ d'application TraitementsSalairesDéclarant:
   # Ici, pas d'abattement selon le 5° a)
   exception
-  définition abattement_selon_158_5_a de type_retraite sous condition
+  définition abattement_selon_158_5_a de type_retraite
+  sous condition
     type_retraite = PensionEnCapitalPlansÉpargneRetraite
   conséquence égal à faux
 ```
@@ -4467,24 +4475,26 @@ champ d'application TraitementsSalairesFoyerFiscal:
   définition rentes_viagères_titre_onéreux
     état base
   égal à
-    somme argent
-      de transforme chaque rente_viagère
-    parmi [ RenteViagèreOnéreux {
+    somme argent de
+    transforme chaque rente_viagère
+    parmi [
+      RenteViagèreOnéreux {
         -- valeur: revenus.rentes_percues_49moins_ans
         -- catégorie: RenteViagèreOnéreuxMoins49Ans
-      } ;
+      };
       RenteViagèreOnéreux {
         -- valeur: revenus.rentes_percues_50_59ans
         -- catégorie: RenteViagèreOnéreuxEntre50Et59Ans
-      } ;
+      };
       RenteViagèreOnéreux {
         -- valeur: revenus.rentes_percues_60_69ans
         -- catégorie: RenteViagèreOnéreuxEntre60Et69Ans
-      } ;
+      };
       RenteViagèreOnéreux {
         -- valeur: revenus.rentes_percues_70plus_ans
         -- catégorie: RenteViagèreOnéreuxPlus70Ans
-      } ] en
+      }
+    ] en
       rente_viagère.valeur
       - calcul_déduction_rente_viagères_titre_onéreux de rente_viagère
 ```
@@ -4874,13 +4884,13 @@ champ d'application BénéficesIndustrielsCommerciauxDéclarant:
         ).revenu_quotienté
     )
     ++ (
-      transforme chaque ( revenu, déduction_micro, déduction_spéciale )
+      transforme chaque (revenu, déduction_micro, déduction_spéciale)
       parmi (
-          revenus_exceptionnels_non_professionnels_locations_meublées_rurales_spéciales,
-          pro_rata_abattement_forfaitaire_micro_marchandises.
-            valeurs_proratisées_liste_3,
-          pro_rata_abattement_spécial_micro_location_meublées_rurales_spéciales.
-            valeurs_proratisées_liste_1
+        revenus_exceptionnels_non_professionnels_locations_meublées_rurales_spéciales,
+        pro_rata_abattement_forfaitaire_micro_marchandises.
+          valeurs_proratisées_liste_3,
+        pro_rata_abattement_spécial_micro_location_meublées_rurales_spéciales.
+          valeurs_proratisées_liste_1
       ) en
         (
           résultat de CalculRevenuQuotienté avec {
@@ -4930,7 +4940,8 @@ dix années.
 # le quotient des revenus différés, où il n'y a pas de décalage de 1 an.
 champ d'application CalculRevenuQuotienté:
   exception
-  définition décalage_échéance_prise_en_compte sous condition
+  définition décalage_échéance_prise_en_compte
+  sous condition
     revenu.régime sous forme Article163_0_A_bis
   conséquence égal à
     0
@@ -4963,7 +4974,8 @@ champ d'application TraitementsSalairesDéclarant:
 
   # Ici donc pas d'abattement selon l'article 158 5° a)
   exception
-  définition abattement_selon_158_5_a de type_retraite sous condition
+  définition abattement_selon_158_5_a de type_retraite
+  sous condition
     type_retraite = PensionEnCapital_7_5pct
   conséquence égal à faux
 
@@ -5147,7 +5159,10 @@ et ainsi de suite, en augmentant d'une part par enfant à charge du
 contribuable.
 
 ```catala
-champ d'application NombreDeParts sous condition année_revenus >= 2017:
+champ d'application NombreDeParts
+sous condition
+  année_revenus >= 2017
+:
   # TODO juridique: ici nous supposons qu'il faut restreindre le comptage
   # des enfants pris en compte à ceux qui sont mineurs et non mariés ou
   # invalides : Si on ne fait pas cette restriction on risque de prendre
@@ -5230,7 +5245,10 @@ c) 0,5 part pour chacun des enfants, lorsque par ailleurs le contribuable
 assume la charge exclusive ou principale d'au moins deux enfants.
 
 ```catala
-champ d'application NombreDeParts sous condition année_revenus >= 2017:
+champ d'application NombreDeParts
+sous condition
+  année_revenus >= 2017
+:
   # TODO juridique: ici nous supposons qu'il faut restreindre le comptage
   # des enfants pris en compte à ceux qui sont mineurs et non mariés ou
   # invalides : Si on ne fait pas cette restriction on risque de prendre
@@ -5300,7 +5318,10 @@ minutes d'un notaire ou d'une décision de justice pour l'entretien desdits
 enfants.
 
 ```catala
-champ d'application NombreDeParts sous condition année_revenus >= 2017:
+champ d'application NombreDeParts
+sous condition
+  année_revenus >= 2017
+:
   définition nombre_de_parts
     état parent_isolé_194
   égal à
@@ -5343,7 +5364,10 @@ charge, exclusive, principale ou réputée également partagée entre les
 parents, est divisé par 1,5 lorsque ces contribuables :
 
 ```catala
-champ d'application NombreDeParts sous condition année_revenus >= 2021:
+champ d'application NombreDeParts
+sous condition
+  année_revenus >= 2021
+:
   exception
   définition nombre_de_parts
     état parent_isolé_194
@@ -5377,9 +5401,13 @@ au moins de ces enfants pendant au moins cinq années au cours desquelles ils
 vivaient seuls ;
 
 ```catala
-champ d'application NombreDeParts sous condition année_revenus >= 2021:
+champ d'application NombreDeParts
+sous condition
+  année_revenus >= 2021
+:
   étiquette paragraphe_1_195
-  règle situation_195_1_applicable sous condition
+  règle situation_195_1_applicable
+  sous condition
     foyer_fiscal.célibataire_divorcé_veuf_sans_enfant
   # Case AL qui vaut pour a. et b.
   conséquence rempli
@@ -5391,9 +5419,13 @@ militaires d'invalidité et des victimes de guerre reproduisant celles des lois
 des 31 mars et 24 juin 1919 ;
 
 ```catala
-champ d'application NombreDeParts sous condition année_revenus >= 2021:
+champ d'application NombreDeParts
+sous condition
+  année_revenus >= 2021
+:
   étiquette paragraphe_1_195
-  règle situation_195_1_applicable sous condition
+  règle situation_195_1_applicable
+  sous condition
     foyer_fiscal.pensionné_veuve_de_guerre
   conséquence rempli
 ```
@@ -5406,9 +5438,13 @@ invalidité ” prévue à l'article L. 241-3 du code de l'action sociale et des
 familles ;
 
 ```catala
-champ d'application NombreDeParts sous condition année_revenus >= 2021:
+champ d'application NombreDeParts
+sous condition
+  année_revenus >= 2021
+:
   étiquette paragraphe_1_195
-  règle situation_195_1_applicable sous condition
+  règle situation_195_1_applicable
+  sous condition
     foyer_fiscal.titulaire_carte_invalidité_CMI_invalidité_40_pourcent
   conséquence rempli
 ```
@@ -5434,9 +5470,13 @@ mentionnées ci-dessus ainsi que des personnes titulaires de la carte du
 combattant au moment de leur décès.
 
 ```catala
-champ d'application NombreDeParts sous condition année_revenus >= 2021:
+champ d'application NombreDeParts
+sous condition
+  année_revenus >= 2021
+:
   étiquette paragraphe_1_195
-  règle situation_195_1_applicable sous condition
+  règle situation_195_1_applicable
+  sous condition
     foyer_fiscal.pensionné_guerre_célibataire_veuf
   conséquence rempli
 ```
@@ -5448,7 +5488,10 @@ mobilité inclusion ” portant la mention “ invalidité ” prévue à l'arti
 L. 241-3 du code de l'action sociale et des familles.
 
 ```catala
-champ d'application NombreDeParts sous condition année_revenus >= 2021:
+champ d'application NombreDeParts
+sous condition
+  année_revenus >= 2021
+:
   # Ici on pourrait se demander si la bonification n'intervient pas à cause de
   # la carte invalidité des parents mais le BOI-IR-LIQ-10-20-20-20 paragraphe 1
   # dit clairement que ce n'est pas le cas.
@@ -5469,7 +5512,10 @@ pour les contribuables mariés, lorsque l'un ou l'autre des conjoints
 remplit l'une des conditions fixées aux c, d et d bis du 1.
 
 ```catala
-champ d'application NombreDeParts sous condition année_revenus >= 2021:
+champ d'application NombreDeParts
+sous condition
+  année_revenus >= 2021
+:
   définition nombre_de_parts
     état paragraphe_3_195
   égal à
@@ -5496,7 +5542,10 @@ contribuables mariés invalides lorsque chacun des conjoints remplit l'une
 des conditions fixées aux c, d et d bis du 1.
 
 ```catala
-champ d'application NombreDeParts sous condition année_revenus >= 2021:
+champ d'application NombreDeParts
+sous condition
+  année_revenus >= 2021
+:
   définition nombre_de_parts
     état paragraphe_4_195
   égal à
@@ -5525,7 +5574,10 @@ partagée entre les parents, lorsque ces contribuables remplissent l'une des
 conditions d'invalidité fixées aux c, d ou d bis du 1.
 
 ```catala
-champ d'application NombreDeParts sous condition année_revenus >= 2021:
+champ d'application NombreDeParts
+sous condition
+  année_revenus >= 2021
+:
   définition nombre_de_parts
     état paragraphe_5_195
   égal à
@@ -5559,7 +5611,10 @@ victimes de guerre, bénéficient d'une demi-part supplémentaire de quotient
 familial.
 
 ```catala
-champ d'application NombreDeParts sous condition année_revenus >= 2021:
+champ d'application NombreDeParts
+sous condition
+  année_revenus >= 2021
+:
   définition nombre_de_parts
     état paragraphe_6_195
   égal à
@@ -5578,9 +5633,13 @@ Les contribuables qui bénéficient des dispositions des 3 ou 4 ne peuvent
 bénéficier des dispositions du premier alinéa.
 
 ```catala
-champ d'application NombreDeParts sous condition année_revenus >= 2021:
+champ d'application NombreDeParts
+sous condition
+  année_revenus >= 2021
+:
   exception paragraphe_1_195
-  règle situation_195_1_applicable sous condition
+  règle situation_195_1_applicable
+  sous condition
     (
       selon situation_familiale sous forme
       -- Mariées : vrai
@@ -5649,7 +5708,10 @@ l'article 6 bénéficie d'une demi-part supplémentaire de quotient familial par
 personne ainsi rattachée.
 
 ```catala
-champ d'application NombreDeParts sous condition année_revenus = 2023:
+champ d'application NombreDeParts
+sous condition
+  année_revenus = 2023
+:
   définition nombre_de_parts
     état article_196_B
   égal à
@@ -5666,7 +5728,10 @@ l'autre de leurs parents, l'abattement auquel ils ouvrent droit pour le
 contribuable, est égal à la moitié de cette somme.
 
 ```catala
-champ d'application NombreDeParts sous condition année_revenus = 2023:
+champ d'application NombreDeParts
+sous condition
+  année_revenus = 2023
+:
   # Attention, l'année des revenus sur lesquels porte ce montant d'abattement
   # est généralement l'année N-1 si la version de cet article entre en vigueur
   # l'année N. En effet, l'abattement sur la déclaration de l'année N-1 est
@@ -5928,10 +5993,12 @@ champ d'application TraitementsSalairesDéclarant:
     état art204c
   égal à
     pensions_retraites_rentes_79
-    ++ [ PensionRetraiteRente {
+    ++ [
+      PensionRetraiteRente {
         -- valeur_initiale: revenus.autre_pensions_imposables_source_étrangère
         -- type_pension: TypePensionRetraiteRente.PensionsRetraitesRentes
-      } ]
+      }
+    ]
 ```
 
 NOTA :

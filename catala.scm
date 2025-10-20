@@ -232,7 +232,7 @@
 (toplevel_def
  (DECLARATION) @append_indent_start
  (CONTENT) @prepend_spaced_softline
- (DEPENDS) @prepend_spaced_softline
+ (DEPENDS) @prepend_spaced_hardline
  (DEFINED_AS) @prepend_spaced_softline
 ) @append_indent_end @allow_blank_line_before
 
@@ -349,8 +349,8 @@
  (#scope_id! "scope_var_def")
 )
 
-((UNDER_CONDITION) @prepend_spaced_softline @append_spaced_softline @append_indent_start
- condition: (expression) @append_spaced_softline @append_indent_end)
+((UNDER_CONDITION) @prepend_spaced_softline @append_indent_start
+ condition: (expression) @prepend_spaced_softline @append_spaced_softline @append_indent_end)
 
 ;; labels and exceptions
 (scope

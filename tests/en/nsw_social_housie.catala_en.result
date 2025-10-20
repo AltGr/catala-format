@@ -65,7 +65,8 @@ deducted,is returned to participants.
 scope GamingAuthorized:
   definition returnInvestment equals socialHousie.investmentReturn
 
-  rule authorized under condition
+  rule authorized
+  under condition
     purpose and licence and prizePrice and maxJackpotValue and returnInvestment
   consequence fulfilled
 ```

@@ -19,7 +19,8 @@ champ d'application AllocationsFamiliales:
     montant_initial_base_deuxième_enfant
     + montant_initial_base_troisième_enfant_et_plus
 
-  définition montant_initial_majoration de enfant égal à
+  définition montant_initial_majoration
+  de enfant égal à
     montant_initial_métropole_majoration de enfant
 ```
 
@@ -31,8 +32,7 @@ a) 32 % pour le deuxième enfant à charge ;
 b) 41 % pour le troisième enfant à charge et chacun des suivants.
 
 ```catala
-champ d'application AllocationsFamiliales
-  sous condition ressources_ménage <= plafond_I_d521_3:
+champ d'application AllocationsFamiliales sous condition ressources_ménage <= plafond_I_d521_3:
 
   étiquette base
   définition montant_initial_base_deuxième_enfant égal à
@@ -54,11 +54,11 @@ La majoration pour âge est fixée à 16 % de la base mensuelle de calcul des
 prestations familiales ;
 
 ```catala
-champ d'application AllocationsFamiliales
-  sous condition ressources_ménage <= plafond_I_d521_3:
+champ d'application AllocationsFamiliales sous condition ressources_ménage <= plafond_I_d521_3:
 
-  définition montant_initial_métropole_majoration de enfant sous condition
-    droit_ouvert_majoration de enfant
+  définition montant_initial_métropole_majoration
+  de enfant
+  sous condition droit_ouvert_majoration de enfant
   conséquence égal à
     bmaf.montant * 16%
 ```
@@ -72,8 +72,8 @@ a) 16 % pour le deuxième enfant à charge ;
 b) 20,5 % pour le troisième enfant à charge et chacun des suivants.
 
 ```catala
-champ d'application AllocationsFamiliales
-  sous condition (ressources_ménage > plafond_I_d521_3)
+champ d'application AllocationsFamiliales sous condition
+  (ressources_ménage > plafond_I_d521_3)
   et (ressources_ménage <= plafond_II_d521_3):
 
   étiquette base
@@ -96,12 +96,13 @@ La majoration pour âge est fixée à 8 % de la base mensuelle de calcul des
 prestations familiales ;
 
 ```catala
-champ d'application AllocationsFamiliales
-  sous condition (ressources_ménage > plafond_I_d521_3)
+champ d'application AllocationsFamiliales sous condition
+  (ressources_ménage > plafond_I_d521_3)
   et (ressources_ménage <= plafond_II_d521_3):
 
-  définition montant_initial_métropole_majoration de enfant sous condition
-    droit_ouvert_majoration de enfant
+  définition montant_initial_métropole_majoration
+  de enfant
+  sous condition droit_ouvert_majoration de enfant
   conséquence égal à
     bmaf.montant * 8%
 ```
@@ -114,8 +115,7 @@ a) 8 % pour le deuxième enfant à charge ;
 b) 10,25 % pour le troisième enfant à charge et chacun des suivants.
 
 ```catala
-champ d'application AllocationsFamiliales
-  sous condition ressources_ménage > plafond_II_d521_3:
+champ d'application AllocationsFamiliales sous condition ressources_ménage > plafond_II_d521_3:
   étiquette base
   définition montant_initial_base_deuxième_enfant égal à
     si nombre de enfants_à_charge_droit_ouvert_prestation_familiale > 1 alors
@@ -136,11 +136,11 @@ La majoration pour âge est fixée à 4 % de la base mensuelle de calcul des
 prestations familiales.
 
 ```catala
-champ d'application AllocationsFamiliales
-  sous condition ressources_ménage > plafond_II_d521_3:
+champ d'application AllocationsFamiliales sous condition ressources_ménage > plafond_II_d521_3:
 
-  définition montant_initial_métropole_majoration de enfant sous condition
-    droit_ouvert_majoration de enfant
+  définition montant_initial_métropole_majoration
+  de enfant
+  sous condition droit_ouvert_majoration de enfant
   conséquence égal à
     bmaf.montant * 4%
 ```
@@ -165,7 +165,9 @@ champ d'application AllocationsFamiliales:
   # ressources.
 
   exception
-  définition complément_dégressif de allocation sous condition
+  définition complément_dégressif
+  de allocation
+  sous condition
     (ressources_ménage > plafond_I_d521_3)
     et (ressources_ménage <= plafond_I_d521_3 + allocation * 12,0)
   conséquence égal à
@@ -173,7 +175,9 @@ champ d'application AllocationsFamiliales:
     * (1,0 / 12,0)
 
   exception
-  définition complément_dégressif de allocation sous condition
+  définition complément_dégressif
+  de allocation
+  sous condition
     (ressources_ménage > plafond_II_d521_3)
     et (ressources_ménage <= plafond_II_d521_3 + allocation * 12,0)
   conséquence égal à
@@ -225,8 +229,8 @@ de calcul des allocations familiales par enfant ;
 # forfaitaire. Erreur de rédaction ? Problème juridique ?
 
 champ d'application AllocationsFamiliales:
-  définition montant_versé_forfaitaire_par_enfant sous condition
-    ressources_ménage <= plafond_I_d521_3
+  définition montant_versé_forfaitaire_par_enfant
+  sous condition ressources_ménage <= plafond_I_d521_3
   conséquence égal à
     (bmaf.montant * 20,234%)
 ```
@@ -239,7 +243,8 @@ familiales par enfant ;
 
 ```catala
 champ d'application AllocationsFamiliales:
-  définition montant_versé_forfaitaire_par_enfant sous condition
+  définition montant_versé_forfaitaire_par_enfant
+  sous condition
     (ressources_ménage > plafond_I_d521_3)
     et (ressources_ménage <= plafond_II_d521_3)
   conséquence égal à
@@ -253,8 +258,8 @@ des allocations familiales par enfant.
 
 ```catala
 champ d'application AllocationsFamiliales:
-  définition montant_versé_forfaitaire_par_enfant sous condition
-    ressources_ménage > plafond_II_d521_3
+  définition montant_versé_forfaitaire_par_enfant
+  sous condition ressources_ménage > plafond_II_d521_3
   conséquence égal à
     (bmaf.montant * 5,059%)
 ```
@@ -271,7 +276,8 @@ l'alinéa précédent et, d'autre part, le montant des ressources.
 ```catala
 champ d'application AllocationsFamiliales:
   exception
-  définition montant_versé_complément_pour_forfaitaire sous condition
+  définition montant_versé_complément_pour_forfaitaire
+  sous condition
     (ressources_ménage > plafond_I_d521_3)
     et (
       ressources_ménage
@@ -286,7 +292,8 @@ champ d'application AllocationsFamiliales:
     * (1,0 / 12,0)
 
   exception
-  définition montant_versé_complément_pour_forfaitaire sous condition
+  définition montant_versé_complément_pour_forfaitaire
+  sous condition
     (ressources_ménage > plafond_II_d521_3)
     et (
       ressources_ménage
@@ -377,7 +384,8 @@ fixé à 5,88 p. 100 de la base mensuelle prévue à l'article L. 755-3 .
 champ d'application AllocationsFamiliales:
 
   exception
-  définition montant_initial_base sous condition
+  définition montant_initial_base
+  sous condition
     prestations_familiales.régime_outre_mer_l751_1
     et nombre de enfants_à_charge_droit_ouvert_prestation_familiale = 1
   conséquence égal à
@@ -387,7 +395,8 @@ champ d'application AllocationsFamiliales:
   étiquette base définition montant_initial_base_premier_enfant égal à 0€
 
   exception base
-  définition montant_initial_base_premier_enfant sous condition
+  définition montant_initial_base_premier_enfant
+  sous condition
     prestations_familiales.régime_outre_mer_l751_1
     et (nombre de enfants_à_charge_droit_ouvert_prestation_familiale = 1)
   conséquence égal à
@@ -401,7 +410,9 @@ partir de onze ans et à 5,67 p. 100 à partir de seize ans.
 ```catala
 champ d'application AllocationsFamiliales:
   exception
-  définition montant_initial_majoration de enfant sous condition
+  définition montant_initial_majoration
+  de enfant
+  sous condition
     (droit_ouvert_majoration de enfant)
     et prestations_familiales.régime_outre_mer_l751_1
     et (nombre de enfants_à_charge_droit_ouvert_prestation_familiale = 1)
@@ -413,7 +424,9 @@ champ d'application AllocationsFamiliales:
     bmaf.montant * 3,69%
 
   exception
-  définition montant_initial_majoration de enfant sous condition
+  définition montant_initial_majoration
+  de enfant
+  sous condition
     (droit_ouvert_majoration de enfant)
     et prestations_familiales.régime_outre_mer_l751_1
     et (nombre de enfants_à_charge_droit_ouvert_prestation_familiale = 1)

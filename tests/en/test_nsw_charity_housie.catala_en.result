@@ -14,8 +14,7 @@ declaration scope Test1:
 
 scope Test1:
   definition
-    my_gaming.charityHousie
-  equals
+    my_gaming.charityHousie equals
     CharityHousie {
       -- typeOrg: Charitable
       -- grossProceeds: $200
@@ -44,8 +43,7 @@ declaration scope Test2:
 
 scope Test2:
   definition
-    my_gaming.charityHousie
-  equals
+    my_gaming.charityHousie equals
     CharityHousie {
       -- typeOrg: Charitable
       -- grossProceeds: $200
@@ -73,8 +71,7 @@ declaration scope Test3:
 
 scope Test3:
   definition
-    my_gaming.charityHousie
-  equals
+    my_gaming.charityHousie equals
     CharityHousie {
       -- typeOrg: Charitable
       -- grossProceeds: $400
@@ -102,8 +99,7 @@ declaration scope Test4:
 
 scope Test4:
   definition
-    my_gaming.charityHousie
-  equals
+    my_gaming.charityHousie equals
     CharityHousie {
       -- typeOrg: Charitable
       -- grossProceeds: $200

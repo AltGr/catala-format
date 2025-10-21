@@ -6,7 +6,7 @@
 déclaration depuis_année_mois_jour
   contenu date
   dépend de
-  #[implicit_position_argument]
+    #[implicit_position_argument]
     pos contenu position_source,
     dyear contenu entier,
     dmonth contenu entier,
@@ -16,8 +16,7 @@ déclaration depuis_année_mois_jour
 déclaration vers_année_mois_jour
   contenu (entier, entier, entier)
   dépend de d contenu date
-  égal à
-    D.to_ymd de d
+  égal à D.to_ymd de d
 
 déclaration dernier_jour_du_mois
   contenu date

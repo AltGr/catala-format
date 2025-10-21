@@ -12,8 +12,7 @@ declaration scope Test1:
 
 scope Test1:
   definition
-    my_gaming.artUnion
-  equals
+    my_gaming.artUnion equals
     ArtUnion {
       -- grossProceeds: $50000
       -- typeOrg: NonProfit
@@ -40,8 +39,7 @@ declaration scope Test2:
 
 scope Test2:
   definition
-    my_gaming.artUnion
-  equals
+    my_gaming.artUnion equals
     ArtUnion {
       -- grossProceeds: $50000
       -- typeOrg: Charitable
@@ -68,8 +66,7 @@ declaration scope Test3:
 
 scope Test3:
   definition
-    my_gaming.artUnion
-  equals
+    my_gaming.artUnion equals
     ArtUnion {
       -- grossProceeds: $15000
       -- typeOrg: Charitable
@@ -96,8 +93,7 @@ declaration scope Test4:
 
 scope Test4:
   definition
-    my_gaming.artUnion
-  equals
+    my_gaming.artUnion equals
     ArtUnion {
       -- grossProceeds: $20000
       -- typeOrg: Charitable

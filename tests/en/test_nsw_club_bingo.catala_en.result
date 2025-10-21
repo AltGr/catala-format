@@ -13,8 +13,7 @@ declaration scope Test1:
 
 scope Test1:
   definition
-    my_gaming.clubBingo
-  equals
+    my_gaming.clubBingo equals
     ClubBingo {
       -- registeredClub: true
       -- totalValuePrizePerGame: $60
@@ -41,8 +40,7 @@ declaration scope Test2:
 
 scope Test2:
   definition
-    my_gaming.clubBingo
-  equals
+    my_gaming.clubBingo equals
     ClubBingo {
       -- registeredClub: true
       -- totalValuePrizePerGame: $60
@@ -69,8 +67,7 @@ declaration scope Test3:
 
 scope Test3:
   definition
-    my_gaming.clubBingo
-  equals
+    my_gaming.clubBingo equals
     ClubBingo {
       -- registeredClub: false
       -- totalValuePrizePerGame: $60
@@ -97,8 +94,7 @@ declaration scope Test4:
 
 scope Test4:
   definition
-    my_gaming.clubBingo
-  equals
+    my_gaming.clubBingo equals
     ClubBingo {
       -- registeredClub: false
       -- totalValuePrizePerGame: $80
@@ -125,8 +121,7 @@ declaration scope Test5:
 
 scope Test5:
   definition
-    my_gaming.clubBingo
-  equals
+    my_gaming.clubBingo equals
     ClubBingo {
       -- registeredClub: true
       -- totalValuePrizePerGame: $60

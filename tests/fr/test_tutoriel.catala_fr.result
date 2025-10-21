@@ -9,8 +9,7 @@ déclaration champ d'application TestUnitaire1:
 
 champ d'application TestUnitaire1:
   définition
-    calcul_impôt.personne
-  égal à
+    calcul_impôt.personne égal à
     Personne {
       -- revenu: 230 000€
       -- nombre_enfants: 0

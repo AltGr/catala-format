@@ -40,8 +40,8 @@ the property is being offered by the employer to customers, or
 
 ```catala
 scope QualifiedEmployeeDiscount:
-  definition qualified_employee_discount under condition
-    is_property
+  definition qualified_employee_discount
+  under condition is_property
   consequence equals
     if employee_discount
       > customer_price * gross_profit_percentage then
@@ -54,8 +54,8 @@ being offered by the employer to customers.
 
 ```catala
 scope QualifiedEmployeeDiscount:
-  definition qualified_employee_discount under condition
-    is_services
+  definition qualified_employee_discount
+  under condition is_services
   consequence equals
     if employee_discount
       > customer_price * 20% then

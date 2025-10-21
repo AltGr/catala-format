@@ -76,8 +76,7 @@ champ d'application TraitementsSalairesDéclarant:
   définition indemnités_préjudice_moral_fraction_supérieure_million égal à 0 €
   définition gains_et_distributions_carried_interest égal à 0 €
   définition
-    gains_et_distributions_carried_interest_soumis_contribution_salariale
-  égal à
+    gains_et_distributions_carried_interest_soumis_contribution_salariale égal à
     0 €
   définition salaires_étrangers_impôt_imputé égal à 0 €
   définition pensions_étrangères_impôts_imputé égal à 0 €
@@ -385,8 +384,7 @@ champ d'application BénéficesIndustrielsCommerciauxNonProfessionnelsDéclarant
   définition locations_meublées_micro_cotisations_général égal à 0 €
   définition locations_meublées_micro_cotisations_hôtes_classées égal à 0 €
   définition
-    locations_meublées_micro_cotisations_classées_rurales_spéciales
-  égal à
+    locations_meublées_micro_cotisations_classées_rurales_spéciales égal à
     0 €
   définition locations_meublées_réel_cotisations égal à 0 €
   définition locations_meublées_déficit_cotisations égal à 0 €
@@ -443,12 +441,10 @@ champ d'application BénéficesIndustrielsCommerciauxDéclarant:
       résultat de BénéficesIndustrielsCommerciauxNonProfessionnelsDéclarant
     ).sortie
   définition
-    chiffre_affaires_prélèvement_libératoire_marchandises_éxonéré_cotisations
-  égal à
+    chiffre_affaires_prélèvement_libératoire_marchandises_éxonéré_cotisations égal à
     0 €
   définition
-    chiffre_affaires_prélèvement_libératoire_services_éxonéré_cotisations
-  égal à
+    chiffre_affaires_prélèvement_libératoire_services_éxonéré_cotisations égal à
     0 €
 
   définition sortie égal à
@@ -505,8 +501,7 @@ champ d'application DescriptionFoyerFiscal:
   définition célibataire_divorcé_veuf_sans_enfant égal à faux
   définition titulaire_carte_invalidité_CMI_invalidité_40_pourcent égal à faux
   définition
-    conjoint_titulaire_carte_invalidité_CMI_invalidité_40_pourcent
-  égal à
+    conjoint_titulaire_carte_invalidité_CMI_invalidité_40_pourcent égal à
     faux
   définition pensionné_guerre_célibataire_veuf égal à faux
   définition pensionné_guerre_marié_pacsé égal à faux

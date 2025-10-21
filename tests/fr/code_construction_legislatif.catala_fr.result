@@ -42,8 +42,7 @@ la résidence principale.
 ```catala
 champ d'application ÉligibilitéAidesPersonnelleLogement:
   règle condition_logement_résidence_principale
-  sous condition
-    ménage.logement.résidence_principale
+  sous condition ménage.logement.résidence_principale
   conséquence rempli
 ```
 
@@ -78,10 +77,10 @@ champ d'application ÉligibilitéAidesPersonnelleLogement:
 
   règle éligibilité_logement
   sous condition
-    # La condition logement est en fait l'amalgame de plusieurs sous-conditions
-    # portant toutes sur le logement définies au long des diverses parties
-    # du code de la construction et de l'habitation. Attention, ne pas oublier
-    # de modifier cette liste en cas de rajout d'une sous-condition.
+  # La condition logement est en fait l'amalgame de plusieurs sous-conditions
+  # portant toutes sur le logement définies au long des diverses parties
+  # du code de la construction et de l'habitation. Attention, ne pas oublier
+  # de modifier cette liste en cas de rajout d'une sous-condition.
     condition_logement_résidence_principale
     et # L821-2
     condition_logement_mode_occupation
@@ -91,8 +90,7 @@ champ d'application ÉligibilitéAidesPersonnelleLogement:
 
   exception
   règle éligibilité_logement
-  sous condition
-    condition_non_ouverture_l822_8
+  sous condition condition_non_ouverture_l822_8
     ou condition_non_ouverture_l822_9_decence_logement
   conséquence non rempli
 ```
@@ -129,8 +127,7 @@ code de la sécurité sociale .
 
 ```catala
 champ d'application ÉligibilitéAidesPersonnelleLogement:
-  définition condition_nationalité égal à
-    selon demandeur.nationalité sous forme
+  définition condition_nationalité égal à selon demandeur.nationalité sous forme
     -- Française : vrai
     -- Étrangère contenu conditions :
       conditions.satisfait_conditions_l512_2_code_sécurité_sociale
@@ -148,8 +145,7 @@ Les sous-locataires, sous les mêmes conditions, peuvent également en bénéfic
 champ d'application ÉligibilitéAidesPersonnelleLogement:
   étiquette l822_2
   règle condition_logement_mode_occupation
-  sous condition
-    selon ménage.logement.mode_occupation sous forme
+  sous condition selon ménage.logement.mode_occupation sous forme
     -- Locataire : vrai
     -- RésidentLogementFoyer : vrai
     -- AccessionPropriétéLocalUsageExclusifHabitation :
@@ -171,8 +167,7 @@ quels que soient leurs formes et leurs objets.
 
 ```catala
 champ d'application ÉligibilitéAidesPersonnelleLogement:
-  définition usufruit_ou_propriété_famille égal à
-    (
+  définition usufruit_ou_propriété_famille égal à (
       selon ménage.logement.propriétaire sous forme
       -- DemandeurOuConjointOuParentOuViaPartsSociétés contenu parts : vrai
       -- ParentOuAutre.Autre : faux
@@ -185,8 +180,7 @@ champ d'application ÉligibilitéAidesPersonnelleLogement:
 
   étiquette l822_3_1 exception l822_2
   règle condition_logement_mode_occupation
-  sous condition
-    selon ménage.logement.mode_occupation sous forme
+  sous condition selon ménage.logement.mode_occupation sous forme
     -- Locataire : usufruit_ou_propriété_famille
     -- n'importe quel : faux
   conséquence non rempli
@@ -201,8 +195,7 @@ Ces seuils ne peuvent excéder 20 % de la propriété ou de l'usufruit du logeme
 champ d'application ÉligibilitéAidesPersonnelleLogement:
   étiquette l822_3_2 exception l822_3_1
   règle condition_logement_mode_occupation
-  sous condition
-    usufruit_ou_propriété_famille
+  sous condition usufruit_ou_propriété_famille
     et (
       selon ménage.logement.propriétaire sous forme
       -- DemandeurOuConjointOuParentOuViaPartsSociétés contenu parts : parts
@@ -234,14 +227,12 @@ personne de moins de trente ans.
 champ d'application ÉligibilitéAidesPersonnelleLogement:
   étiquette cas_base_l822_4
   règle condition_logement_location_tiers
-  sous condition
-    ménage.logement.loué_ou_sous_loué_à_des_tiers sous forme LouéOuSousLouéÀDesTiers.Non
+  sous condition ménage.logement.loué_ou_sous_loué_à_des_tiers sous forme LouéOuSousLouéÀDesTiers.Non
   conséquence non rempli
 
   exception cas_base_l822_4
   règle condition_logement_location_tiers
-  sous condition
-    selon ménage.logement.loué_ou_sous_loué_à_des_tiers sous forme
+  sous condition selon ménage.logement.loué_ou_sous_loué_à_des_tiers sous forme
     -- LouéOuSousLouéÀDesTiers.Non : vrai
     -- LouéOuSousLouéÀDesTiers.Oui contenu personne :
       (
@@ -369,8 +360,7 @@ logement. Cette condition est appréciée pour chacun des membres du ménage.
 # rattaché à des parents payant l'ifi.
 champ d'application ÉligibilitéAidesPersonnelleLogement:
   règle condition_non_ouverture_l822_8
-  sous condition
-    ménage.condition_rattaché_foyer_fiscal_parent_ifi
+  sous condition ménage.condition_rattaché_foyer_fiscal_parent_ifi
   conséquence rempli
 ```
 
@@ -384,8 +374,7 @@ locatifs et portant modification de la loi n° 86-1290 du 23 décembre 1986.
 ```catala
 champ d'application ÉligibilitéAidesPersonnelleLogement:
   règle condition_non_ouverture_l822_9_decence_logement
-  sous condition
-    non ménage.logement.logement_decent_l89_462
+  sous condition non ménage.logement.logement_decent_l89_462
   conséquence rempli
 ```
 
@@ -410,8 +399,7 @@ respect de conditions de peuplement des logements.
 # de R822-25
 champ d'application ÉligibilitéAidesPersonnelleLogement:
   règle condition_ouverture_l822_10_peuplement_logement
-  sous condition
-    condition_logement_surface
+  sous condition condition_logement_surface
   conséquence rempli
 ```
 
@@ -459,8 +447,7 @@ champ d'application ÉligibilitéAidesPersonnelleLogement:
 
   exception r823_4_enfants
   règle prise_en_compte_personne_à_charge de personne_à_charge
-  sous condition
-    septième_alinéa_l823_1_applicable
+  sous condition septième_alinéa_l823_1_applicable
     et selon personne_à_charge sous forme
     -- EnfantÀCharge contenu enfant :
       (
@@ -609,8 +596,7 @@ de l'aide.
 # Voir le champ d'application ÉligibilitéPrimeDeDéménagement.
 champ d'application ÉligibilitéPrimeDeDéménagement:
   règle éligibilité
-  sous condition
-    éligibilité_apl.éligibilité
+  sous condition éligibilité_apl.éligibilité
     et condition_rang_enfant
     et condition_période_déménagement
     et éligibilité_apl.date_courante - date_emménagement
@@ -636,10 +622,10 @@ indûment versés.
 champ d'application ÉligibilitéAidePersonnaliséeLogement:
   règle éligibilité
   sous condition
-    # La condition est en fait l'amalgame de plusieurs sous-conditions
-    # portant toutes sur le logement définies au long des diverses parties
-    # du code de la construction et de l'habitation. Attention, ne pas oublier
-    # de modifier cette liste en cas de rajout d'une sous-condition.
+  # La condition est en fait l'amalgame de plusieurs sous-conditions
+  # portant toutes sur le logement définies au long des diverses parties
+  # du code de la construction et de l'habitation. Attention, ne pas oublier
+  # de modifier cette liste en cas de rajout d'une sous-condition.
     condition_logement_bailleur
     et # L831-1
     condition_logement_prêt
@@ -672,8 +658,7 @@ conditions d'octroi sont fixées par voie réglementaire, sous les réserves
 # sont pas remplies.
 champ d'application ÉligibilitéAidePersonnaliséeLogement:
   règle condition_logement_bailleur
-  sous condition
-    selon ménage.logement.mode_occupation sous forme
+  sous condition selon ménage.logement.mode_occupation sous forme
     -- AccessionPropriétéLocalUsageExclusifHabitation contenu propriété :
       caractéristiques_prêt_l831_1_1 de propriété.prêt
     -- n'importe quel : faux
@@ -694,8 +679,7 @@ régies par la section 3 du chapitre Ier du titre II du livre III ;
 ```catala
 champ d'application ÉligibilitéAidePersonnaliséeLogement:
   règle condition_logement_bailleur
-  sous condition
-    selon ménage.logement.mode_occupation sous forme
+  sous condition selon ménage.logement.mode_occupation sous forme
     -- Locataire contenu location :
       (
         selon location.bailleur sous forme
@@ -741,8 +725,7 @@ des conventions régies par le chapitre III du titre V du livre III ;
 champ d'application ÉligibilitéAidePersonnaliséeLogement:
   étiquette logement_foyer
   règle condition_logement_bailleur
-  sous condition
-    selon ménage.logement.mode_occupation sous forme
+  sous condition selon ménage.logement.mode_occupation sous forme
     -- RésidentLogementFoyer contenu location :
       location.conventionné_livre_III_titre_V_chap_III
     -- n'importe quel : faux
@@ -759,8 +742,7 @@ fixées par voie réglementaire, sous les réserves énoncées à l ‘ article 
 ```catala
 champ d'application ÉligibilitéAidePersonnaliséeLogement:
   règle condition_logement_bailleur
-  sous condition
-    selon ménage.logement.mode_occupation sous forme
+  sous condition selon ménage.logement.mode_occupation sous forme
     -- LocationAccession contenu propriété :
       caractéristiques_prêt_l831_1_6 de propriété.prêt
     -- n'importe quel : faux
@@ -780,8 +762,7 @@ champ d'application ÉligibilitéAidePersonnaliséeLogement:
 
   étiquette l831_2_1 exception l831_2_base
   règle condition_logement_prêt
-  sous condition
-    selon ménage.logement.mode_occupation sous forme
+  sous condition selon ménage.logement.mode_occupation sous forme
     -- LocationAccession contenu propriété :
       propriété.prêt.date_signature >= |2017-12-31|
     -- AccessionPropriétéLocalUsageExclusifHabitation contenu propriété :
@@ -801,8 +782,7 @@ d'accès au logement dans le parc résidentiel existant.
 champ d'application ÉligibilitéAidePersonnaliséeLogement:
   exception l831_2_1
   règle condition_logement_prêt
-  sous condition
-    selon ménage.logement.mode_occupation sous forme
+  sous condition selon ménage.logement.mode_occupation sous forme
     -- LocationAccession contenu propriété :
       # Le fait que cette exception ne soit valable qu'après le 1er janvier
       # 2018 nous a été confirmé le 25/05/2022 par DGALN/DHUP/FE4.
@@ -870,7 +850,8 @@ est fixée par voie réglementaire.
 ```catala
 champ d'application CalculAidePersonnaliséeLogementLocatif:
   définition traitement_aide_finale
-    de aide_finale état réduction_loyer_solidarité
+    de aide_finale
+    état réduction_loyer_solidarité
   égal à
     soit aide_finale égal à traitement_aide_finale de aide_finale dans
     si aide_finale - réduction_loyer_solidarité * fraction_l832_3 >= 0€ alors
@@ -931,8 +912,7 @@ champ d'application ÉligibilitéAllocationLogement:
   règle l_841_1_1_applicable rempli
 
   règle éligibilité_allocation_logement_familiale
-  sous condition
-    l_841_1_1_applicable
+  sous condition l_841_1_1_applicable
     et existe prestation parmi ménage.prestations_reçues
       tel que (
         prestation = PrestationReçue.AllocationsFamiliales
@@ -954,8 +934,7 @@ champ d'application ÉligibilitéAllocationLogement:
   règle l_841_1_2_applicable rempli
 
   règle éligibilité_allocation_logement_familiale
-  sous condition
-    l_841_1_2_applicable
+  sous condition l_841_1_2_applicable
     et nombre de
       (
         liste de personne_à_charge parmi ménage.personnes_à_charge
@@ -984,8 +963,7 @@ champ d'application ÉligibilitéAllocationLogement:
 champ d'application ÉligibilitéAllocationLogement:
 
   règle éligibilité_allocation_logement_familiale
-  sous condition
-    nombre de
+  sous condition nombre de
       (
         liste de personne_à_charge parmi ménage.personnes_à_charge
           tel que (
@@ -1024,8 +1002,7 @@ un âge déterminé ;
 champ d'application ÉligibilitéAllocationLogement:
 
   règle éligibilité_allocation_logement_familiale
-  sous condition
-    existe personne_à_charge parmi ménage.personnes_à_charge
+  sous condition existe personne_à_charge parmi ménage.personnes_à_charge
       tel que éligibilité_commune.condition_2_r823_4 de personne_à_charge
   conséquence rempli
 ```
@@ -1041,8 +1018,7 @@ prévue par l'article L. 146-9 du code de l'action sociale et des familles ;
 champ d'application ÉligibilitéAllocationLogement:
 
   règle éligibilité_allocation_logement_familiale
-  sous condition
-    existe personne_à_charge parmi ménage.personnes_à_charge
+  sous condition existe personne_à_charge parmi ménage.personnes_à_charge
       tel que (
         selon personne_à_charge sous forme
         -- AutrePersonneÀCharge contenu parent :
@@ -1066,8 +1042,7 @@ champ d'application ÉligibilitéAllocationLogement:
   règle l_841_1_6_applicable rempli
 
   règle éligibilité_allocation_logement_familiale
-  sous condition
-    l_841_1_6_applicable
+  sous condition l_841_1_6_applicable
     et selon ménage.situation_familiale sous forme
     -- Célibataire :
       nombre de ménage.personnes_à_charge = 0
@@ -1121,14 +1096,12 @@ champ d'application CalculetteAidesAuLogement:
   # au logement et nous pouvons évaluer l'éligibilité à l'allocation logement
   # indépendamment de ce fait.
   définition
-    éligibilité_allocation_logement.bénéficie_aide_personnalisée_logement
-  égal à
+    éligibilité_allocation_logement.bénéficie_aide_personnalisée_logement égal à
     faux
 
   # Nous mettons ici la logique de notre interprétation de l'article L841-2
   # qui prend le maximum des deux types d'aide.
-  définition éligibilité égal à
-    éligibilité_aide_personnalisée_logement.éligibilité
+  définition éligibilité égal à éligibilité_aide_personnalisée_logement.éligibilité
     ou (
       selon éligibilité_allocation_logement.éligibilité sous forme
       -- PasÉligible : faux
@@ -1138,10 +1111,8 @@ champ d'application CalculetteAidesAuLogement:
 
   # Pour chaque calcul d'aide potentielle à donner, on suppose que c'est
   # cette aide qui est donnée.
-  définition calcul_aide_personnalisée_logement.type_aide égal à
-    TypeAidesPersonnelleLogement.AidePersonnaliséeLogement
-  définition calcul_allocation_logement.type_aide égal à
-    (
+  définition calcul_aide_personnalisée_logement.type_aide égal à TypeAidesPersonnelleLogement.AidePersonnaliséeLogement
+  définition calcul_allocation_logement.type_aide égal à (
       selon éligibilité_allocation_logement.éligibilité sous forme
       -- PasÉligible :
         # Valeur par défaut, ne sera pas utilisée
@@ -1169,8 +1140,7 @@ champ d'application CalculetteAidesAuLogement:
       calcul_aide_personnalisée_logement.aide_finale_formule
     sinon calcul_allocation_logement.aide_finale_formule
 
-  définition traitement_aide_finale de aide_finale égal à
-    soit aide_finale_apl égal à
+  définition traitement_aide_finale de aide_finale égal à soit aide_finale_apl égal à
       calcul_aide_personnalisée_logement.traitement_aide_finale de aide_finale
     dans
     soit aide_finale_al égal à
@@ -1210,19 +1180,18 @@ champ d'application ÉligibilitéAllocationLogement:
   # ci-dessous pour matérialiser l'impossibilité de se retrouver dans ces
   # situations.
   assertion non (
-    demandeur.personne_hébergée_centre_soin_l_L162_22_3_sécurité_sociale
-    et (
-      ménage.logement.mode_occupation sous forme AccessionPropriétéLocalUsageExclusifHabitation
-      ou demandeur.
-        magistrat_fonctionnaire_centre_intérêts_matériels_familiaux_hors_mayotte
+      demandeur.personne_hébergée_centre_soin_l_L162_22_3_sécurité_sociale
+      et (
+        ménage.logement.mode_occupation sous forme AccessionPropriétéLocalUsageExclusifHabitation
+        ou demandeur.
+          magistrat_fonctionnaire_centre_intérêts_matériels_familiaux_hors_mayotte
+      )
     )
-  )
 
   exception base
   définition éligibilité
     état l841_2
-  sous condition
-    demandeur.personne_hébergée_centre_soin_l_L162_22_3_sécurité_sociale
+  sous condition demandeur.personne_hébergée_centre_soin_l_L162_22_3_sécurité_sociale
   conséquence égal à
     TypeÉligibilitéAllocationLogement.AllocationLogementSociale
 ```
@@ -1237,12 +1206,12 @@ champ d'application ÉligibilitéAllocationLogement:
   étiquette accession_propriété exception base
   définition éligibilité
     état l841_2
-  sous condition
-    selon ménage.logement.mode_occupation sous forme
+  sous condition selon ménage.logement.mode_occupation sous forme
     -- AccessionPropriétéLocalUsageExclusifHabitation contenu propriétaire :
       propriétaire.prêt.date_signature > |2017-12-31|
     -- n'importe quel : faux
-  conséquence égal à PasÉligible
+  conséquence égal à
+    PasÉligible
 ```
 
 ###### Article L841-5 | LEGIARTI000038814856
@@ -1322,8 +1291,7 @@ Saint-Pierre-et-Miquelon.
 champ d'application ÉligibilitéAidePersonnaliséeLogement:
   exception
   règle éligibilité
-  sous condition
-    date_courante >= |2021-01-01|
+  sous condition date_courante >= |2021-01-01|
     et ménage.résidence sous forme SaintPierreEtMiquelon
   conséquence non rempli
 ```
@@ -1360,8 +1328,7 @@ ne sont pas applicables à Mayotte.
 champ d'application ÉligibilitéPrimeDeDéménagement:
   exception
   règle éligibilité
-  sous condition
-    ménage.résidence sous forme Mayotte
+  sous condition ménage.résidence sous forme Mayotte
   conséquence non rempli
 ```
 
@@ -1382,8 +1349,7 @@ champ d'application ÉligibilitéAidesPersonnelleLogement:
   # Mayotte.
   exception
   définition condition_nationalité
-  sous condition
-    ménage.résidence sous forme Mayotte
+  sous condition ménage.résidence sous forme Mayotte
   conséquence égal à
     selon demandeur.nationalité sous forme
     -- Française : faux
@@ -1426,8 +1392,7 @@ par voie réglementaire. " ;
 champ d'application ÉligibilitéAidesPersonnelleLogement:
   exception
   règle septième_alinéa_l823_1_applicable
-  sous condition
-    ménage.résidence sous forme Mayotte
+  sous condition ménage.résidence sous forme Mayotte
   conséquence non rempli
 ```
 
@@ -1460,9 +1425,7 @@ Pour l'application de l'article L. 831-1 en Guadeloupe, en Guyane, en Martinique
 conditions sont fixées par voie réglementaire ;”.
 
 ```catala
-champ d'application ÉligibilitéAidePersonnaliséeLogement
-sous condition
-  (
+champ d'application ÉligibilitéAidePersonnaliséeLogement sous condition (
     selon ménage.résidence sous forme
     -- Guadeloupe : vrai
     -- Guyane : vrai
@@ -1470,12 +1433,10 @@ sous condition
     -- LaRéunion : vrai
     -- Mayotte : vrai
     -- n'importe quel : faux
-  )
-:
+  ):
   étiquette logement_foyer
   règle condition_logement_bailleur
-  sous condition
-    selon ménage.logement.mode_occupation sous forme
+  sous condition selon ménage.logement.mode_occupation sous forme
     -- RésidentLogementFoyer contenu location :
       location.conventionné_selon_règles_drom
     -- n'importe quel : faux
@@ -1495,9 +1456,7 @@ a) Les 1°, 2° et 6° sont supprimés et les 3°, 4° et 5° deviennent les 1°
 3° ;
 
 ```catala
-champ d'application ÉligibilitéAllocationLogement
-sous condition
-  (
+champ d'application ÉligibilitéAllocationLogement sous condition (
     selon ménage.résidence sous forme
     -- Guadeloupe : vrai
     -- Guyane : vrai
@@ -1505,8 +1464,7 @@ sous condition
     -- LaRéunion : vrai
     -- Mayotte : vrai
     -- n'importe quel : faux
-  )
-:
+  ):
 
   exception
   règle l_841_1_1_applicable non rempli
@@ -1538,9 +1496,7 @@ L. 512-3 du code de la sécurité sociale ;
 
 ```catala
 # Ressemble au 2° de L841-1 mais subtilement différent.
-champ d'application ÉligibilitéAllocationLogement
-sous condition
-  (
+champ d'application ÉligibilitéAllocationLogement sous condition (
     selon ménage.résidence sous forme
     -- Guadeloupe : vrai
     -- Guyane : vrai
@@ -1548,12 +1504,10 @@ sous condition
     -- LaRéunion : vrai
     -- Mayotte : vrai
     -- n'importe quel : faux
-  )
-:
+  ):
 
   règle éligibilité_allocation_logement_familiale
-  sous condition
-    nombre de
+  sous condition nombre de
       (
         liste de personne_à_charge parmi ménage.personnes_à_charge
           tel que (
@@ -1581,9 +1535,7 @@ et de la pêche maritime ;
 ```catala
 # Les personnes mentionnées aux articles L. 781-8 et L. 781-46 du code rural
 # et de la pêche maritime sont les non-salariés agricoles.
-champ d'application ÉligibilitéAllocationLogement
-sous condition
-  (
+champ d'application ÉligibilitéAllocationLogement sous condition (
     selon ménage.résidence sous forme
     -- Guadeloupe : vrai
     -- Guyane : vrai
@@ -1591,12 +1543,10 @@ sous condition
     -- LaRéunion : vrai
     -- Mayotte : vrai
     -- n'importe quel : faux
-  )
-:
+  ):
 
   règle éligibilité_allocation_logement_familiale
-  sous condition
-    demandeur.est_non_salarié_agricole_l781_8_l_781_46_code_rural
+  sous condition demandeur.est_non_salarié_agricole_l781_8_l_781_46_code_rural
   conséquence rempli
 ```
 
@@ -1631,9 +1581,7 @@ l'impossibilité constatée de se livrer à une activité professionnelle. " ;
 # entre la fin de l'obligation scolaire et l'âge limite de 21 ans défini à
 # l'article R823-4 : il faut en effet que l'enfant soit en études ou
 # apprentissage, etc.
-champ d'application ÉligibilitéAidesPersonnelleLogement
-sous condition
-  (
+champ d'application ÉligibilitéAidesPersonnelleLogement sous condition (
     selon ménage.résidence sous forme
     -- Guadeloupe : vrai
     -- Guyane : vrai
@@ -1641,13 +1589,11 @@ sous condition
     -- LaRéunion : vrai
     -- Mayotte : vrai
     -- n'importe quel : faux
-  )
-:
+  ):
 
   exception r823_4_enfants
   règle prise_en_compte_personne_à_charge de personne_à_charge
-  sous condition
-    selon personne_à_charge sous forme
+  sous condition selon personne_à_charge sous forme
     -- EnfantÀCharge contenu enfant :
       enfant.obligation_scolaire sous forme Prestations_familiales.SituationObligationScolaire.Après
       et (
@@ -1669,9 +1615,7 @@ représentant de l'Etat en Guyane, en Martinique, en Guadeloupe, à La Réunion 
 Mayotte. "
 
 ```catala
-champ d'application ÉligibilitéAllocationLogement
-sous condition
-  (
+champ d'application ÉligibilitéAllocationLogement sous condition (
     selon ménage.résidence sous forme
     -- Guadeloupe : vrai
     -- Guyane : vrai
@@ -1679,13 +1623,11 @@ sous condition
     -- LaRéunion : vrai
     -- Mayotte : vrai
     -- n'importe quel : faux
-  )
-:
+  ):
   étiquette accession_propriété_outre_mer exception accession_propriété
   définition éligibilité
     état l841_2
-  sous condition
-    selon ménage.logement.mode_occupation sous forme
+  sous condition selon ménage.logement.mode_occupation sous forme
     -- AccessionPropriétéLocalUsageExclusifHabitation contenu propriétaire :
       propriétaire.prêt.date_signature > |2017-12-31|
       ou (
@@ -1695,7 +1637,8 @@ sous condition
         -- PasdAccord : faux
       )
     -- n'importe quel : faux
-  conséquence égal à PasÉligible
+  conséquence égal à
+    PasÉligible
 ```
 
 ####### Article L861-7 | LEGIARTI000038814773
@@ -1715,17 +1658,14 @@ et aux fonctionnaires civils et militaires de l'Etat dont le centre des intérê
 matériels et familiaux est situé hors de Mayotte.
 
 ```catala
-champ d'application ÉligibilitéAllocationLogement
-sous condition
-  ménage.résidence sous forme Mayotte
-:
+champ d'application ÉligibilitéAllocationLogement sous condition ménage.résidence sous forme Mayotte:
   exception accession_propriété_outre_mer
   définition éligibilité
     état l841_2
-  sous condition
-    demandeur.
+  sous condition demandeur.
       magistrat_fonctionnaire_centre_intérêts_matériels_familiaux_hors_mayotte
-  conséquence égal à PasÉligible
+  conséquence égal à
+    PasÉligible
 ```
 ###### Section V : Contrôles, luttes contre la fraude et sanctions
 
@@ -1839,15 +1779,12 @@ les 1°, 2° et 3° ;
 # Ici le a) ne fait pas sens car le 2° est à la fois abrogé et renuméroté...
 # Nous faisons abstraction de ce contresens et raisonnons par analogie
 # en considérant qu'on fait ici la même chose que dans le a) de L816-6.
-champ d'application ÉligibilitéAllocationLogement
-sous condition
-  (
+champ d'application ÉligibilitéAllocationLogement sous condition (
     selon ménage.résidence sous forme
     -- SaintBarthélemy : vrai
     -- SaintMartin : vrai
     -- n'importe quel : faux
-  )
-:
+  ):
 
   exception
   règle l_841_1_1_applicable non rempli
@@ -1866,19 +1803,15 @@ L. 512-3 du code de la sécurité sociale ;
 
 ```catala
 # Ressemble au 2° de L841-1 mais subtilement différent.
-champ d'application ÉligibilitéAllocationLogement
-sous condition
-  (
+champ d'application ÉligibilitéAllocationLogement sous condition (
     selon ménage.résidence sous forme
     -- SaintBarthélemy : vrai
     -- SaintMartin : vrai
     -- n'importe quel : faux
-  )
-:
+  ):
 
   règle éligibilité_allocation_logement_familiale
-  sous condition
-    nombre de
+  sous condition nombre de
       (
         liste de personne_à_charge parmi ménage.personnes_à_charge
           tel que (
@@ -1906,19 +1839,15 @@ de la pêche maritime.
 ```catala
 # Les personnes mentionnées aux articles L. 781-8 et L. 781-46 du code rural
 # et de la pêche maritime sont les non-salariés agricoles.
-champ d'application ÉligibilitéAllocationLogement
-sous condition
-  (
+champ d'application ÉligibilitéAllocationLogement sous condition (
     selon ménage.résidence sous forme
     -- SaintBarthélemy : vrai
     -- SaintMartin : vrai
     -- n'importe quel : faux
-  )
-:
+  ):
 
   règle éligibilité_allocation_logement_familiale
-  sous condition
-    demandeur.est_non_salarié_agricole_l781_8_l_781_46_code_rural
+  sous condition demandeur.est_non_salarié_agricole_l781_8_l_781_46_code_rural
   conséquence rempli
 ```
 
@@ -1936,20 +1865,16 @@ constatée de se livrer à une activité professionnelle. " ;
 # entre la fin de l'obligation scolaire et l'âge limite de 21 ans défini à
 # l'article R823-4 : il faut en effet que l'enfant soit en études ou
 # apprentissage, etc.
-champ d'application ÉligibilitéAidesPersonnelleLogement
-sous condition
-  (
+champ d'application ÉligibilitéAidesPersonnelleLogement sous condition (
     selon ménage.résidence sous forme
     -- SaintBarthélemy : vrai
     -- SaintMartin : vrai
     -- n'importe quel : faux
-  )
-:
+  ):
 
   exception r823_4_enfants
   règle prise_en_compte_personne_à_charge de personne_à_charge
-  sous condition
-    selon personne_à_charge sous forme
+  sous condition selon personne_à_charge sous forme
     -- EnfantÀCharge contenu enfant :
       enfant.obligation_scolaire sous forme Prestations_familiales.SituationObligationScolaire.Après
       et (
@@ -1993,14 +1918,10 @@ Les articles L. 821-4 et L. 823-8 relatifs aux primes de déménagement ne sont 
 applicables à Saint-Pierre-et-Miquelon.
 
 ```catala
-champ d'application ÉligibilitéPrimeDeDéménagement
-sous condition
-  date_courante >= |2022-01-01|
-:
+champ d'application ÉligibilitéPrimeDeDéménagement sous condition date_courante >= |2022-01-01|:
   exception
   règle éligibilité
-  sous condition
-    ménage.résidence sous forme SaintPierreEtMiquelon
+  sous condition ménage.résidence sous forme SaintPierreEtMiquelon
   conséquence non rempli
 ```
 

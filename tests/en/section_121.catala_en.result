@@ -87,43 +87,33 @@ declaration scope Section121TwoPersons:
 
 # Defining sub-scopes arguments
 scope Section121TwoPersons:
-  definition section121Person2.date_of_sale_or_exchange equals
-    date_of_sale_or_exchange
-  definition section121Person1.date_of_sale_or_exchange equals
-    date_of_sale_or_exchange
+  definition section121Person2.date_of_sale_or_exchange equals date_of_sale_or_exchange
+  definition section121Person1.date_of_sale_or_exchange equals date_of_sale_or_exchange
 
-  definition person1 equals
-    match return_type with pattern
+  definition person1 equals match return_type with pattern
     -- SingleReturn content data_person1 : data_person1
     -- JointReturn content data_couple : data_couple.person1
     -- SingleReturnSurvivingSpouse content data_single : data_single.return
 
-  definition person2 equals
-    match return_type with pattern
+  definition person2 equals match return_type with pattern
     -- SingleReturn content data_person2 : data_person2
     -- JointReturn content data_couple : data_couple.person2
     -- SingleReturnSurvivingSpouse content data_single : data_single.return
 
   definition section121Person1.property_ownage equals person1.property_ownage
 
-  definition section121Person1.property_usage_as_principal_residence equals
-    person1.property_usage_as_principal_residence
+  definition section121Person1.property_usage_as_principal_residence equals person1.property_usage_as_principal_residence
 
   definition section121Person2.property_ownage equals person2.property_ownage
 
-  definition section121Person2.property_usage_as_principal_residence equals
-    person1.property_usage_as_principal_residence
+  definition section121Person2.property_usage_as_principal_residence equals person1.property_usage_as_principal_residence
 
-  definition section121Person1.gain_from_sale_or_exchange_of_property equals
-    gain_from_sale_or_exchange_of_property
-  definition section121Person2.gain_from_sale_or_exchange_of_property equals
-    gain_from_sale_or_exchange_of_property
+  definition section121Person1.gain_from_sale_or_exchange_of_property equals gain_from_sale_or_exchange_of_property
+  definition section121Person2.gain_from_sale_or_exchange_of_property equals gain_from_sale_or_exchange_of_property
 
-  definition section121Person1.other_section_121a_sale equals
-    person1.other_section_121a_sale
+  definition section121Person1.other_section_121a_sale equals person1.other_section_121a_sale
 
-  definition section121Person2.other_section_121a_sale equals
-    person2.other_section_121a_sale
+  definition section121Person2.other_section_121a_sale equals person2.other_section_121a_sale
 
   definition gain_cap_person_1 equals section121Person1.gain_cap
   definition gain_cap_person_2 equals section121Person2.gain_cap
@@ -146,17 +136,13 @@ scope Section121TwoPasses:
   definition first_pass.return_date equals return_date
   definition second_pass.return_date equals return_date
 
-  definition first_pass.gain_from_sale_or_exchange_of_property equals
-    gain_from_sale_or_exchange_of_property
-  definition second_pass.gain_from_sale_or_exchange_of_property equals
-    gain_from_sale_or_exchange_of_property
+  definition first_pass.gain_from_sale_or_exchange_of_property equals gain_from_sale_or_exchange_of_property
+  definition second_pass.gain_from_sale_or_exchange_of_property equals gain_from_sale_or_exchange_of_property
 
   definition first_pass.date_of_sale_or_exchange equals date_of_sale_or_exchange
-  definition second_pass.date_of_sale_or_exchange equals
-    date_of_sale_or_exchange
+  definition second_pass.date_of_sale_or_exchange equals date_of_sale_or_exchange
 
-  definition income_excluded_from_gross_income equals
-    second_pass.income_excluded_from_gross_income
+  definition income_excluded_from_gross_income equals second_pass.income_excluded_from_gross_income
 ```
 
 ### (a) Exclusion
@@ -176,8 +162,7 @@ scope Section121SinglePerson:
   #   date_of_sale_or_exchange in which case we don't count it
   # - either the 5 years mark is inside the period and we only
   #   cound the half after 5 years
-  definition aggregate_periods_from_last_five_years of periods equals
-    sum duration of (
+  definition aggregate_periods_from_last_five_years of periods equals sum duration of (
       map each period among periods to
         if date_of_sale_or_exchange <= period.begin + 5 year then
           period.end - period.begin
@@ -193,20 +178,17 @@ scope Section121SinglePerson:
   # Regulation 1.121-1(c)(1): the periods of ownage and usage
   # don't have to overlap
   rule requirements_ownership_met
-  under condition
-    aggregate_periods_from_last_five_years of property_ownage >= 730 day
+  under condition aggregate_periods_from_last_five_years of property_ownage >= 730 day
   consequence fulfilled
 
   rule requirements_usage_met
-  under condition
-    aggregate_periods_from_last_five_years of
+  under condition aggregate_periods_from_last_five_years of
       property_usage_as_principal_residence
     >= 730 day
   consequence fulfilled
 
   rule requirements_met
-  under condition
-    requirements_ownership_met and requirements_usage_met
+  under condition requirements_ownership_met and requirements_usage_met
   consequence fulfilled
 
   definition income_excluded_from_gross_income_uncapped equals
@@ -214,11 +196,9 @@ scope Section121SinglePerson:
     else $0
 
 scope Section121TwoPersons:
-  definition section121a_requirements_met equals
-    section121Person1.requirements_met
+  definition section121a_requirements_met equals section121Person1.requirements_met
 
-  definition income_excluded_from_gross_income_uncapped equals
-    section121Person1.income_excluded_from_gross_income_uncapped
+  definition income_excluded_from_gross_income_uncapped equals section121Person1.income_excluded_from_gross_income_uncapped
 ```
 
 ### (b) Limitations
@@ -279,8 +259,7 @@ respect to such property by reason of paragraph (3).
 ```catala
 scope Section121TwoPersons:
   rule section_121_b_2_A_condition
-  under condition
-    (return_type with pattern JointReturn)
+  under condition (return_type with pattern JointReturn)
     and
     # i)
     (
@@ -300,15 +279,14 @@ scope Section121TwoPersons:
 
   exception
   rule section121a_requirements_met
-  under condition
-    section_121_b_2_A_condition
+  under condition section_121_b_2_A_condition
   consequence fulfilled
 
   exception
   definition gain_cap
-  under condition
-    section_121_b_2_A_condition
-  consequence equals $500,000
+  under condition section_121_b_2_A_condition
+  consequence equals
+    $500,000
 ```
 
 ##### (B) Other joint returns
@@ -320,38 +298,30 @@ purposes of the preceding sentence, each spouse shall be treated as owning the
 property during the period that either spouse owned the property.
 
 ```catala
-scope Section121TwoPasses
-under condition
-  (return_type with pattern JointReturn)
-  and not (first_pass.section_121_b_2_A_condition)
-:
+scope Section121TwoPasses under condition (return_type with pattern JointReturn)
+  and not (first_pass.section_121_b_2_A_condition):
 
-  definition second_pass.gain_cap equals
-    first_pass.gain_cap_person_1
+  definition second_pass.gain_cap equals first_pass.gain_cap_person_1
     + first_pass.gain_cap_person_2
 
-  definition period_merge.periods1 equals
-    match return_type with pattern
+  definition period_merge.periods1 equals match return_type with pattern
     -- JointReturn content joint_return : joint_return.person1.property_ownage
     -- SingleReturnSurvivingSpouse content dead_spouse_info : [] # does not happen
     -- SingleReturn content return : []
   # does not happen
-  definition period_merge.periods2 equals
-    match return_type with pattern
+  definition period_merge.periods2 equals match return_type with pattern
     -- JointReturn content joint_return : joint_return.person2.property_ownage
     -- SingleReturnSurvivingSpouse content dead_spouse_info : [] # does not happen
     -- SingleReturn content return : []
   # does not happen
 
-  definition second_pass.person1 equals
-    PersonalData {
+  definition second_pass.person1 equals PersonalData {
       -- property_ownage: period_merge.output_periods
       -- property_usage_as_principal_residence:
         first_pass.person1.property_usage_as_principal_residence
       -- other_section_121a_sale: first_pass.person1.other_section_121a_sale
     }
-  definition second_pass.person2 equals
-    PersonalData {
+  definition second_pass.person2 equals PersonalData {
       -- property_ownage: period_merge.output_periods
       -- property_usage_as_principal_residence:
         first_pass.person2.property_usage_as_principal_residence
@@ -369,16 +339,15 @@ was any other sale or exchange by the taxpayer to which subsection (a) applied.
 ```catala
 scope Section121SinglePerson:
   rule section_121_b_3_applies
-  under condition
-    other_section_121a_sale with pattern MostRecentSaleWhereSection121aApplied content other_sale
+  under condition other_section_121a_sale with pattern MostRecentSaleWhereSection121aApplied content other_sale
     and date_of_sale_or_exchange - other_sale.date_of_sale_or_exchange <= 2 year
   consequence fulfilled
 
   exception
   definition income_excluded_from_gross_income_uncapped
-  under condition
-    section_121_b_3_applies
-  consequence equals $0
+  under condition section_121_b_3_applies
+  consequence equals
+    $0
 ```
 
 #### (4) Special rule for certain sales by surviving spouses
@@ -394,23 +363,18 @@ years after the date of death of such spouse and the requirements of paragraph
 (2)(A) were met immediately before such date of death.
 
 ```catala
-scope Section121TwoPasses
-under condition
-  return_type with pattern SingleReturnSurvivingSpouse content single_data
+scope Section121TwoPasses under condition return_type with pattern SingleReturnSurvivingSpouse content single_data
   and single_data.date_of_spouse_death < date_of_sale_or_exchange
-  and date_of_sale_or_exchange <= single_data.date_of_spouse_death + 2 year
-:
+  and date_of_sale_or_exchange <= single_data.date_of_spouse_death + 2 year:
 
-  definition first_pass.date_of_sale_or_exchange equals
-    match return_type with pattern
+  definition first_pass.date_of_sale_or_exchange equals match return_type with pattern
     -- SingleReturnSurvivingSpouse content single_data :
       single_data.date_of_spouse_death
     -- SingleReturn content return : date_of_sale_or_exchange # does not happen
     -- JointReturn content return : date_of_sale_or_exchange
   # does not happen
 
-  definition first_pass.return_type equals
-    match return_type with pattern
+  definition first_pass.return_type equals match return_type with pattern
     -- SingleReturnSurvivingSpouse content single_data :
       JointReturn content (
         JointReturn {
@@ -423,9 +387,9 @@ under condition
   # does not happen
 
   definition second_pass.gain_cap
-  under condition
-    first_pass.section_121_b_2_A_condition
-  consequence equals $500,000
+  under condition first_pass.section_121_b_2_A_condition
+  consequence equals
+    $500,000
 ```
 
 #### (5) Exclusion of gain allocated to nonqualified use

@@ -81,8 +81,7 @@ déclaration champ d'application TraitementsSalaires1:
   résultat sortie contenu IR.TraitementsSalairesDéclarant
 
 champ d'application TraitementsSalaires1:
-  définition sortie égal à
-    (
+  définition sortie égal à (
       résultat de IR.TraitementsSalairesDéclarant avec {
         -- revenus:
           (
@@ -194,8 +193,7 @@ déclaration champ d'application TraitementsSalaires2:
   résultat sortie contenu IR.TraitementsSalairesDéclarant
 
 champ d'application TraitementsSalaires2:
-  définition sortie égal à
-    (
+  définition sortie égal à (
       résultat de IR.TraitementsSalairesDéclarant avec {
         -- revenus:
           (
@@ -391,8 +389,7 @@ déclaration champ d'application TraitementsSalaires3:
   résultat traitements_salaires contenu IR.TraitementsSalairesDéclarant
 
 champ d'application TraitementsSalaires3:
-  définition parts égal à
-    (
+  définition parts égal à (
       résultat de IR.NombreDeParts avec {
         -- foyer_fiscal:
           (
@@ -403,8 +400,7 @@ champ d'application TraitementsSalaires3:
         -- année_revenus: 2022
       }
     )
-  définition traitements_salaires égal à
-    (
+  définition traitements_salaires égal à (
       résultat de IR.TraitementsSalairesDéclarant avec {
         -- revenus:
           (
@@ -454,8 +450,7 @@ déclaration champ d'application TraitementsSalaires4:
 champ d'application TraitementsSalaires4:
   définition déclarant1.pensions_retraites_rentes égal à 52 000 €
   définition déclarant2.pensions_retraites_rentes égal à 60 000 €
-  définition sortie égal à
-    résultat de IR.TraitementsSalairesFoyerFiscal avec {
+  définition sortie égal à résultat de IR.TraitementsSalairesFoyerFiscal avec {
       -- déclarant1: déclarant1.sortie
       -- déclarant2: Déclaration contenu déclarant2.sortie
       -- déclarations_personnes_à_charge: []
@@ -516,11 +511,11 @@ Ramené au prorata pour chaque déclarant cela donne :
 champ d'application TraitementsSalaires4:
   # Le total des abattements doit être le plafond
   assertion (
-    somme argent de transforme chaque résultats
-    parmi sortie.déclarations_avec_résultats_traitements_salaires en
-      résultats.abattement_pensions_retraites_rentes
-  )
-  = 4123 €
+      somme argent de transforme chaque résultats
+      parmi sortie.déclarations_avec_résultats_traitements_salaires en
+        résultats.abattement_pensions_retraites_rentes
+    )
+    = 4123 €
 ```
 
 ```catala-test-cli
@@ -683,8 +678,7 @@ champ d'application TraitementsSalaires5:
   définition déclarant1.pensions_retraites_rentes égal à 72 000 €
   définition déclarant2.pensions_retraites_rentes égal à 300 €
   définition déclarant3.pensions_retraites_en_capital_7_5pct égal à 100 000 €
-  définition sortie égal à
-    résultat de IR.TraitementsSalairesFoyerFiscal avec {
+  définition sortie égal à résultat de IR.TraitementsSalairesFoyerFiscal avec {
       -- déclarant1: déclarant1.sortie
       -- déclarant2: Déclaration contenu déclarant2.sortie
       -- déclarations_personnes_à_charge: [ déclarant3.sortie ]
@@ -895,8 +889,7 @@ champ d'application TraitementsSalaires6:
   définition déclarant2.pensions_retraites_rentes égal à 42 000 €
   définition déclarant2.pensions_alimentaires_perçues égal à 3 500 €
   définition déclarant3.traitements_salaires égal à 3 000 €
-  définition sortie égal à
-    résultat de IR.TraitementsSalairesFoyerFiscal avec {
+  définition sortie égal à résultat de IR.TraitementsSalairesFoyerFiscal avec {
       -- déclarant1: déclarant1.sortie
       -- déclarant2: Déclaration contenu déclarant2.sortie
       -- déclarations_personnes_à_charge: [ déclarant3.sortie ]
@@ -1347,8 +1340,7 @@ déclaration champ d'application TraitementsSalaires7:
 
 champ d'application TraitementsSalaires7:
   définition déclarant1.traitements_salaires égal à 48 650 €
-  définition déclarant1.revenus_exceptionnels_ou_différés égal à
-    [
+  définition déclarant1.revenus_exceptionnels_ou_différés égal à [
       IR.RevenuExceptionnelOuDifféré {
         -- valeur: 250 000€
         -- régime: Article163_0_A
@@ -1356,12 +1348,10 @@ champ d'application TraitementsSalaires7:
         -- catégorie: TraitementsSalaires
       }
     ]
-  définition déclarant2.autres_revenus_imposables_chômage_préretraite égal à
-    8950 €
+  définition déclarant2.autres_revenus_imposables_chômage_préretraite égal à 8950 €
   définition déclarant3.pensions_retraites_rentes égal à 150 €
   définition foyer.rentes_percues_60_69ans égal à 75 000 €
-  définition sortie égal à
-    résultat de IR.TraitementsSalairesFoyerFiscal avec {
+  définition sortie égal à résultat de IR.TraitementsSalairesFoyerFiscal avec {
       -- déclarant1: déclarant1.sortie
       -- déclarant2: Déclaration contenu déclarant2.sortie
       -- déclarations_personnes_à_charge: [ déclarant3.sortie ]
@@ -1662,8 +1652,7 @@ déclaration champ d'application TraitementsSalaires8:
 
 champ d'application TraitementsSalaires8:
   définition déclarant1.traitements_salaires égal à 72 360 €
-  définition déclarant1.revenus_exceptionnels_ou_différés égal à
-    [
+  définition déclarant1.revenus_exceptionnels_ou_différés égal à [
       IR.RevenuExceptionnelOuDifféré {
         -- valeur: 920 000 €
         -- régime: Article163_0_A
@@ -1674,8 +1663,7 @@ champ d'application TraitementsSalaires8:
   définition déclarant2.traitements_salaires égal à 46 544 €
   définition déclarant2.frais_réels égal à IR.FraisRéels.Oui contenu 5 000 €
   définition déclarant3.pensions_invalidité égal à 6 936 €
-  définition sortie égal à
-    résultat de IR.TraitementsSalairesFoyerFiscal avec {
+  définition sortie égal à résultat de IR.TraitementsSalairesFoyerFiscal avec {
       -- déclarant1: déclarant1.sortie
       -- déclarant2: Déclaration contenu déclarant2.sortie
       -- déclarations_personnes_à_charge: [ déclarant3.sortie ]
@@ -1776,8 +1764,7 @@ déclaration champ d'application TraitementsSalaires9:
 
 champ d'application TraitementsSalaires9:
   définition déclarant1.traitements_salaires égal à 350 €
-  définition déclarant1.revenus_exceptionnels_ou_différés égal à
-    [
+  définition déclarant1.revenus_exceptionnels_ou_différés égal à [
       IR.RevenuExceptionnelOuDifféré {
         -- valeur: 500 000 €
         -- régime: Article163_0_A
@@ -1786,8 +1773,7 @@ champ d'application TraitementsSalaires9:
       }
     ]
 
-  définition sortie égal à
-    résultat de IR.TraitementsSalairesFoyerFiscal avec {
+  définition sortie égal à résultat de IR.TraitementsSalairesFoyerFiscal avec {
       -- déclarant1: déclarant1.sortie
       -- déclarant2: PasDeDéclaration
       -- déclarations_personnes_à_charge: []
@@ -2764,8 +2750,7 @@ champ d'application TraitementsSalaires11:
   définition déclarant1.traitements_salaires égal à 130 000 €
   définition déclarant1.heures_supplémentaires_et_rtt_exonérées égal à 11 000 €
   définition déclarant1.prime_partage_valeur_exonérée égal à 6 200 €
-  définition déclarant1.revenus_exceptionnels_ou_différés égal à
-    [
+  définition déclarant1.revenus_exceptionnels_ou_différés égal à [
       IR.RevenuExceptionnelOuDifféré {
         -- valeur: 4 123 €
         -- régime: Article163_0_A
@@ -2774,8 +2759,7 @@ champ d'application TraitementsSalaires11:
       }
     ]
   définition déclarant1.gains_de_levee_doptions égal à 2 345 €
-  définition déclarant2.autres_revenus_imposables_chômage_préretraite égal à
-    8 000 €
+  définition déclarant2.autres_revenus_imposables_chômage_préretraite égal à 8 000 €
   définition déclarant2.salaires_étrangers_impôt_imputé égal à 2 000 €
 
   définition déclarant3.pensions_invalidité égal à 350 €
@@ -2786,15 +2770,12 @@ champ d'application TraitementsSalaires11:
   définition déclarant5.frais_réels égal à IR.FraisRéels.Oui contenu 850 €
 
   définition foyer.rentes_percues_60_69ans égal à 2 500 €
-  définition foyer.rentes_étrangères_imputables_percues_49moins_ans égal à
-    1 500 €
-  définition foyer.acquisition_d_actions_gratuites_gain_imposable égal à
-    4 000 €
+  définition foyer.rentes_étrangères_imputables_percues_49moins_ans égal à 1 500 €
+  définition foyer.acquisition_d_actions_gratuites_gain_imposable égal à 4 000 €
   # définition foyer.acquisition_d_actions_gratuites_abattement_duree égal à
   #   1 234 €
 
-  définition sortie égal à
-    résultat de IR.TraitementsSalairesFoyerFiscal avec {
+  définition sortie égal à résultat de IR.TraitementsSalairesFoyerFiscal avec {
       -- déclarant1: déclarant1.sortie
       -- déclarant2: Déclaration contenu déclarant2.sortie
       -- déclarations_personnes_à_charge:

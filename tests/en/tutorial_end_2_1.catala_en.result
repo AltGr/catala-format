@@ -16,8 +16,7 @@ declaration scope IncomeTaxComputation:
 
 ```catala
 scope IncomeTaxComputation:
-  definition income_tax equals
-    individual.income * tax_rate
+  definition income_tax equals individual.income * tax_rate
 ```
 
 ## Article 2
@@ -37,8 +36,7 @@ declaration scope Test:
   output computation content IncomeTaxComputation
 
 scope Test:
-  definition computation equals
-    output of IncomeTaxComputation with {
+  definition computation equals output of IncomeTaxComputation with {
       -- individual:
         Individual {
           -- income: $20,000

@@ -22,16 +22,14 @@ champ d'application Exemple1:
   définition calcul.résidence égal à Métropole
   définition calcul.type_prêt égal à D331_63_64
 
-  définition calcul.type_travaux_logement égal à
-    AL.TypeTravauxLogementD832_15.PasDeTravaux
+  définition calcul.type_travaux_logement égal à AL.TypeTravauxLogementD832_15.PasDeTravaux
   définition calcul.ancienneté_logement égal à Neuf
   définition calcul.date_entrée_logement égal à |2017-12-15|
   définition calcul.local_habité_première_fois_bénéficiaire égal à faux
   définition calcul.copropriété égal à faux
   définition calcul.situation_r822_11_13_17 égal à faux
 
-  définition montant égal à
-    calcul.traitement_aide_finale de
+  définition montant égal à calcul.traitement_aide_finale de
       calcul.aide_finale_formule
   assertion montant = 181,91 €
   assertion calcul.mensualité_éligible = 533,91 €
@@ -59,8 +57,7 @@ champ d'application Exemple2:
   définition calcul.résidence égal à Métropole
   définition calcul.type_prêt égal à D331_63_64
 
-  définition calcul.type_travaux_logement égal à
-    AL.TypeTravauxLogementD832_15.TravauxPourAcquisitionD832_15_1
+  définition calcul.type_travaux_logement égal à AL.TypeTravauxLogementD832_15.TravauxPourAcquisitionD832_15_1
   définition calcul.ancienneté_logement égal à (Ancien contenu (AL.AmélioréParOccupant.Oui))
   définition calcul.date_entrée_logement égal à |2020-03-02|
   définition calcul.local_habité_première_fois_bénéficiaire égal à faux
@@ -98,16 +95,14 @@ champ d'application Exemple3:
   définition calcul.date_courante égal à |2022-05-01|
   définition calcul.type_prêt égal à D331_63_64
 
-  définition calcul.type_travaux_logement égal à
-    AL.TypeTravauxLogementD832_15.PasDeTravaux
+  définition calcul.type_travaux_logement égal à AL.TypeTravauxLogementD832_15.PasDeTravaux
   définition calcul.ancienneté_logement égal à Neuf
   définition calcul.date_entrée_logement égal à |2017-12-15|
   définition calcul.local_habité_première_fois_bénéficiaire égal à faux
   définition calcul.copropriété égal à faux
   définition calcul.situation_r822_11_13_17 égal à faux
 
-  définition montant égal à
-    calcul.traitement_aide_finale de
+  définition montant égal à calcul.traitement_aide_finale de
       calcul.aide_finale_formule
   assertion montant = 181,91 €
   assertion calcul.mensualité_éligible = 533,91 €
@@ -134,16 +129,14 @@ champ d'application Exemple4:
   définition calcul.date_courante égal à |2022-05-01|
   définition calcul.type_prêt égal à D331_63_64
 
-  définition calcul.type_travaux_logement égal à
-    AL.TypeTravauxLogementD832_15.TravauxSurLogementDéjàAcquisD832_15_2
+  définition calcul.type_travaux_logement égal à AL.TypeTravauxLogementD832_15.TravauxSurLogementDéjàAcquisD832_15_2
   définition calcul.ancienneté_logement égal à (Ancien contenu (AL.AmélioréParOccupant.Oui))
   définition calcul.date_entrée_logement égal à |2020-03-02|
   définition calcul.local_habité_première_fois_bénéficiaire égal à faux
   définition calcul.copropriété égal à faux
   définition calcul.situation_r822_11_13_17 égal à faux
 
-  définition montant égal à
-    calcul.traitement_aide_finale de
+  définition montant égal à calcul.traitement_aide_finale de
       calcul.aide_finale_formule
   assertion montant = 118,59 €
   assertion calcul.mensualité_éligible = 399,20 €

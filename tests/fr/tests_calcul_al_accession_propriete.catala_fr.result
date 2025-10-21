@@ -22,16 +22,14 @@ champ d'application Exemple1:
   définition calcul.résidence égal à Guadeloupe
   définition calcul.charges_mensuelles_prêt égal à 450 €
 
-  définition calcul.type_travaux_logement égal à
-    AL.TypeTravauxLogementR842_5.PasDeTravaux
+  définition calcul.type_travaux_logement égal à AL.TypeTravauxLogementR842_5.PasDeTravaux
   définition calcul.date_entrée_logement égal à |2015-10-10|
   définition calcul.local_habité_première_fois_bénéficiaire égal à faux
   définition calcul.copropriété égal à faux
   définition calcul.situation_r822_11_13_17 égal à faux
   définition calcul.opérations_logement_évolutifs_sociaux_accession_propriété_aidée_État égal à faux
 
-  définition montant égal à
-    calcul.traitement_aide_finale de
+  définition montant égal à calcul.traitement_aide_finale de
       calcul.aide_finale_formule
   assertion montant = 96,48 €
   assertion calcul.mensualité_éligible = 375,2 €
@@ -57,16 +55,14 @@ champ d'application Exemple2:
   définition calcul.résidence égal à SaintPierreEtMiquelon
   définition calcul.charges_mensuelles_prêt égal à 500 €
 
-  définition calcul.type_travaux_logement égal à
-    AL.TypeTravauxLogementR842_5.PrévuDansListeR321_15
+  définition calcul.type_travaux_logement égal à AL.TypeTravauxLogementR842_5.PrévuDansListeR321_15
   définition calcul.date_entrée_logement égal à |2020-12-01|
   définition calcul.local_habité_première_fois_bénéficiaire égal à faux
   définition calcul.copropriété égal à faux
   définition calcul.situation_r822_11_13_17 égal à faux
   définition calcul.opérations_logement_évolutifs_sociaux_accession_propriété_aidée_État égal à faux
 
-  définition montant égal à
-    calcul.traitement_aide_finale de
+  définition montant égal à calcul.traitement_aide_finale de
       calcul.aide_finale_formule
   assertion calcul.mensualité_éligible = 405,10 €
   assertion calcul.mensualité_minimale = 296,96 €

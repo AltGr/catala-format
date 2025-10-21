@@ -9,8 +9,7 @@ declaration scope UnitTest1:
 
 scope UnitTest1:
   definition
-    tax_computation.individual
-  equals
+    tax_computation.individual equals
     T.Individual {
       -- income: $230,000
       -- number_of_children: 0
@@ -22,8 +21,7 @@ declaration scope UnitTest2:
   tax_computation scope T.NewIncomeTaxComputationFixed
 
 scope UnitTest2:
-  definition tax_computation.individual equals
-    T.Individual {
+  definition tax_computation.individual equals T.Individual {
       -- income: $4,000
       -- number_of_children: 0
     }

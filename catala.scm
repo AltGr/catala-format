@@ -232,7 +232,7 @@
 (toplevel_def
  (DECLARATION) @append_indent_start
  (CONTENT) @prepend_spaced_softline
- (DEPENDS) @prepend_spaced_hardline
+ (DEPENDS) @prepend_hardline
  (DEFINED_AS) @prepend_spaced_softline
 ) @append_indent_end @allow_blank_line_before
 
@@ -328,29 +328,44 @@
  (state_label) @append_indent_end
 )
 
+;; generic expression field
+
+( (expression)
+  @prepend_indent_start @append_indent_end
+  @prepend_begin_scope @append_end_scope
+  (#scope_id! "expr") )
+(expression (#multi_line_scope_only! "expr")) @prepend_spaced_softline
+
 ;; generic variable definition
 ((LET)? @do_nothing
  (DEFINED_AS) @prepend_begin_scope
-              @append_indent_start
-              @append_spaced_scoped_softline
- body: (_) @append_indent_end @append_end_scope
+ body: (_) @append_end_scope
  (#scope_id! "state_var_def")
 )
 
 ;; multiline scope var definition
 
 (scope
- (definition
-   (DEFINITION) @prepend_begin_scope @append_indent_start @append_spaced_scoped_softline
-   (scope_var) @append_spaced_scoped_softline
-   [(UNDER_CONDITION) (STATE)]? @do_nothing
-   (DEFINED_AS) @append_end_scope @append_spaced_scoped_softline @prepend_indent_end
+ (_
+   [(DEFINITION) (RULE)] @prepend_begin_scope
+   (scope_var) @prepend_indent_start @prepend_input_softline @append_indent_end
+   (DEFINED_AS) @append_end_scope @append_spaced_scoped_softline
  )
  (#scope_id! "scope_var_def")
 )
 
-((UNDER_CONDITION) @prepend_spaced_softline @append_indent_start
- condition: (expression) @prepend_spaced_softline @append_spaced_softline @append_indent_end)
+(scope
+ (_
+  (DEFINITION)
+  ([(OF) (STATE) ((CONSEQUENCE)? @do_nothing . (DEFINED_AS))]) @prepend_spaced_scoped_softline)
+ (#scope_id! "scope_var_def")
+)
+
+(scope
+ (_
+  [(UNDER_CONDITION) (CONSEQUENCE)]? @prepend_hardline
+ )
+)
 
 ;; labels and exceptions
 (scope

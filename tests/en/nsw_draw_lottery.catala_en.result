@@ -45,7 +45,6 @@ scope GamingAuthorized:
 
 scope GamingAuthorized:
   rule authorized
-  under condition
-    benefitingOrg and minimumProceeds and maxValueOfPrizes
+  under condition benefitingOrg and minimumProceeds and maxValueOfPrizes
   consequence fulfilled
 ```

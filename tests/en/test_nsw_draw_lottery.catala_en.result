@@ -12,8 +12,7 @@ declaration scope Test1:
 
 scope Test1:
   definition
-    my_gaming.drawLottery
-  equals
+    my_gaming.drawLottery equals
     DrawLottery {
       -- typeOrg: NonProfit
       -- grossProceeds: $3000
@@ -38,8 +37,7 @@ declaration scope Test2:
 
 scope Test2:
   definition
-    my_gaming.drawLottery
-  equals
+    my_gaming.drawLottery equals
     DrawLottery {
       -- typeOrg: NonProfit
       -- grossProceeds: $3000
@@ -64,8 +62,7 @@ declaration scope Test3:
 
 scope Test3:
   definition
-    my_gaming.drawLottery
-  equals
+    my_gaming.drawLottery equals
     DrawLottery {
       -- typeOrg: Charitable
       -- grossProceeds: $35000
@@ -90,8 +87,7 @@ declaration scope Test4:
 
 scope Test4:
   definition
-    my_gaming.drawLottery
-  equals
+    my_gaming.drawLottery equals
     DrawLottery {
       -- typeOrg: Charitable
       -- grossProceeds: $3500

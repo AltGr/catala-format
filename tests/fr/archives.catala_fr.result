@@ -8,12 +8,8 @@ Sont considérés comme personnes à charge, sous réserve qu'ils vivent
 habituellement au foyer :
 
 ```catala
-champ d'application ÉligibilitéAidesPersonnelleLogement
-sous condition
-  date_courante >= |2019-09-01| et date_courante < |2023-09-01|
-:
-  définition personnes_à_charge_prises_en_compte égal à
-    liste de personne_à_charge parmi ménage.personnes_à_charge
+champ d'application ÉligibilitéAidesPersonnelleLogement sous condition date_courante >= |2019-09-01| et date_courante < |2023-09-01|:
+  définition personnes_à_charge_prises_en_compte égal à liste de personne_à_charge parmi ménage.personnes_à_charge
       tel que prise_en_compte_personne_à_charge de personne_à_charge
 ```
 
@@ -22,10 +18,7 @@ sens des 1° et 2° de l'article L. 512-3 du code de la sécurité sociale et de
 l'article L. 823-2 du présent code ;
 
 ```catala
-champ d'application ÉligibilitéAidesPersonnelleLogement
-sous condition
-  date_courante >= |2019-09-01| et date_courante < |2023-09-01|
-:
+champ d'application ÉligibilitéAidesPersonnelleLogement sous condition date_courante >= |2019-09-01| et date_courante < |2023-09-01|:
   # L'âge limite de 21 ans établi ici vient écraser la valeur de l'âge limite
   # prévue par L512-3 du CSS et définie par défaut par R512-2 du CSS.
   étiquette r823_4_enfants
@@ -33,8 +26,7 @@ sous condition
 
   étiquette r823_4_enfants
   règle prise_en_compte_personne_à_charge de personne_à_charge
-  sous condition
-    selon personne_à_charge sous forme
+  sous condition selon personne_à_charge sous forme
     -- EnfantÀCharge contenu enfant :
       # Pour être considéré à charge pour les aides personnelles au logement,
       # l'enfant doit en plus d'avoir moins de 21 ans mais aussi selon le
@@ -69,8 +61,7 @@ code ;
 ```catala
 champ d'application ÉligibilitéAidesPersonnelleLogement:
   règle condition_2_r823_4 de personne_à_charge
-  sous condition
-    date_courante >= |2019-09-01|
+  sous condition date_courante >= |2019-09-01|
     et date_courante < |2023-09-01|
     et selon personne_à_charge sous forme
     -- EnfantÀCharge contenu enfant : faux
@@ -111,10 +102,10 @@ champ d'application ÉligibilitéAidesPersonnelleLogement:
   étiquette r823_4_2
   règle prise_en_compte_personne_à_charge de personne_à_charge
   sous condition
-    # On utilise le si ... alors ... sinon pour éviter que l'appel de
-    # la fonction "condition_2_r823_4" soit loggué deux fois lors
-    # de l'évaluation des différentes justifications de l'arbre de défauts
-    # avec les différentes dates.
+  # On utilise le si ... alors ... sinon pour éviter que l'appel de
+  # la fonction "condition_2_r823_4" soit loggué deux fois lors
+  # de l'évaluation des différentes justifications de l'arbre de défauts
+  # avec les différentes dates.
     si date_courante >= |2019-09-01| et date_courante < |2023-09-01| alors
       condition_2_r823_4 de personne_à_charge
     sinon faux
@@ -133,14 +124,10 @@ individuel prévu à l'article L. 815-9 du code de la sécurité sociale en vigu
 au 31 décembre de l'année de référence multiplié par 1,25.
 
 ```catala
-champ d'application ÉligibilitéAidesPersonnelleLogement
-sous condition
-  date_courante >= |2019-09-01| et date_courante < |2023-09-01|
-:
+champ d'application ÉligibilitéAidesPersonnelleLogement sous condition date_courante >= |2019-09-01| et date_courante < |2023-09-01|:
   exception r823_4_2
   règle prise_en_compte_personne_à_charge de personne_à_charge
-  sous condition
-    selon personne_à_charge sous forme
+  sous condition selon personne_à_charge sous forme
     -- EnfantÀCharge contenu enfant : faux
     -- AutrePersonneÀCharge contenu parent :
       (
@@ -186,16 +173,12 @@ TREL2321292A), ces dispositions sont applicables aux prestations dues à
 compter du 1er octobre 2023.
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2023-10-01| et date_courante < |2024-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2023-10-01| et date_courante < |2024-10-01|:
 
   # Colonne 1
   étiquette base
   définition plafond_loyer_d823_16_2
-  sous condition
-    (situation_familiale_calcul_apl sous forme PersonneSeule)
+  sous condition (situation_familiale_calcul_apl sous forme PersonneSeule)
     et nombre_personnes_à_charge = 0
   conséquence égal à
     selon zone sous forme
@@ -206,8 +189,7 @@ sous condition
   # Colonne 2
   étiquette base
   définition plafond_loyer_d823_16_2
-  sous condition
-    (situation_familiale_calcul_apl sous forme Couple)
+  sous condition (situation_familiale_calcul_apl sous forme Couple)
     et nombre_personnes_à_charge = 0
   conséquence égal à
     selon zone sous forme
@@ -216,14 +198,12 @@ sous condition
     -- Zone3 : 316,17€
 
   étiquette métropole
-  définition multiplicateur_majoration_plafond_loyer_d823_16_2 égal à
-    décimal de (nombre_personnes_à_charge - 1)
+  définition multiplicateur_majoration_plafond_loyer_d823_16_2 égal à décimal de (nombre_personnes_à_charge - 1)
 
   # Colonnes 3 et 4
   étiquette base
   définition plafond_loyer_d823_16_2
-  sous condition
-    nombre_personnes_à_charge >= 1
+  sous condition nombre_personnes_à_charge >= 1
   conséquence égal à
     selon zone sous forme
     -- Zone1 :
@@ -278,24 +258,19 @@ TREL2321292A), ces dispositions sont applicables aux prestations dues à
 compter du 1er octobre 2023.
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2023-10-01|
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2023-10-01|
   et date_courante < |2024-10-01|
-  et logement_est_chambre
-:
+  et logement_est_chambre:
 
   étiquette chambre exception base
-  définition plafond_loyer_d823_16_2 égal à
-    selon zone sous forme
+  définition plafond_loyer_d823_16_2 égal à selon zone sous forme
     -- Zone1 : 287,37€
     -- Zone2 : 250,45€
     -- Zone3 : 234,74€
 
   exception chambre
   définition plafond_loyer_d823_16_2
-  sous condition
-    âgées_ou_handicap_adultes_hébergées_onéreux_particuliers
+  sous condition âgées_ou_handicap_adultes_hébergées_onéreux_particuliers
   conséquence égal à
     selon zone sous forme
     -- Zone1 : 239,48€
@@ -327,18 +302,13 @@ TREL2321292A), ces dispositions sont applicables aux prestations dues à
 compter du 1er octobre 2023.
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2023-10-01| et date_courante < |2024-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2023-10-01| et date_courante < |2024-10-01|:
 
   étiquette métropole
-  définition multiplicateur_majoration_charges_d823_16 égal à
-    décimal de nombre_personnes_à_charge
+  définition multiplicateur_majoration_charges_d823_16 égal à décimal de nombre_personnes_à_charge
 
   étiquette base_métropole
-  définition montant_forfaitaire_charges_d823_16 égal à
-    58,08€ + 13,17€ * multiplicateur_majoration_charges_d823_16
+  définition montant_forfaitaire_charges_d823_16 égal à 58,08€ + 13,17€ * multiplicateur_majoration_charges_d823_16
 ```
 
 ### Article 13 | LEGIARTI000048109304 [archive]
@@ -348,10 +318,7 @@ La participation minimale P0 définie au 2° de l'article D. 823-17 du même cod
 défini au 2° de l'article D. 823-16 du même code et du forfait charge ou 37,91 euros.
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2023-10-01| et date_courante < |2024-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2023-10-01| et date_courante < |2024-10-01|:
   définition participation_minimale égal à
     si (loyer_éligible + montant_forfaitaire_charges_d823_16)
       * 8,5%
@@ -396,10 +363,7 @@ une personne à charge                                2,70 %
 Majoration par personne à charge supplémentaire     -0,06 %
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2023-10-01| et date_courante < |2024-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2023-10-01| et date_courante < |2024-10-01|:
   étiquette base
   définition taux_composition_familiale égal à
     si nombre_personnes_à_charge = 0 alors
@@ -435,12 +399,8 @@ RL entre le loyer retenu dans la limite du plafond L et un loyer de référence 
 RL est exprimé en pourcentage et arrondi à la deuxième décimale.
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2023-10-01| et date_courante < |2024-10-01|
-:
-  définition rapport_loyers égal à
-    arrondi de ((loyer_éligible / loyer_référence) * 100,0) / 100,0
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2023-10-01| et date_courante < |2024-10-01|:
+  définition rapport_loyers égal à arrondi de ((loyer_éligible / loyer_référence) * 100,0) / 100,0
 ```
 
 Pour la détermination de TL , les taux progressifs et les tranches successives de RL mentionnés
@@ -460,10 +420,7 @@ Si $\textrm{RL}<45\%$ Si $45\% < \textrm{RL} < 75\%$                 Si $\textrm
 $\textrm{TL}=0 \%$    $\textrm{TL}=0,45 \%\times (\textrm{RL}-45\%)$ $\textrm{TL}=0,45\%\times30 \%+0,68 \%\times(\textrm{RL}-75\%)$
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2023-10-01| et date_courante < |2024-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2023-10-01| et date_courante < |2024-10-01|:
   # Ici on choisit de mettre des >= pour inclure le résultat sur la crête
   # dans la case de droite ; nous avons bien vérifié que sur la crête le
   # résultat est le même à gauche et à droite.
@@ -485,7 +442,7 @@ sous condition
   définition taux_loyer_éligible
     état taux_arrondi
   égal à
-    # La troisième décimale en pourcentage est en fait la cinquième décimale
+  # La troisième décimale en pourcentage est en fait la cinquième décimale
     (arrondi de (taux_loyer_éligible * 100000,0)) / 100000,0
 ```
 
@@ -499,14 +456,10 @@ Personne seule ou couple ayant une personne à charge  383,28
 Majoration par personne à charge	                    55,79
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2023-10-01| et date_courante < |2024-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2023-10-01| et date_courante < |2024-10-01|:
 
   étiquette base
-  définition multiplicateur_majoration_loyer_référence égal à
-    décimal de (nombre_personnes_à_charge - 1)
+  définition multiplicateur_majoration_loyer_référence égal à décimal de (nombre_personnes_à_charge - 1)
 
   définition loyer_référence égal à
     si nombre_personnes_à_charge = 0 alors
@@ -547,10 +500,7 @@ charge supplémentaire               47,36  41,84  38,11
 --------------------------------------------------------
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2023-10-01| et date_courante < |2024-10-01| et colocation
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2023-10-01| et date_courante < |2024-10-01| et colocation:
 
   # Ici l'exception est rapportée au cas de base puisqu'on suppose
   # qu'on ne peut pas être en colocation dans un logement constitué
@@ -558,8 +508,7 @@ sous condition
 
   exception base
   définition plafond_loyer_d823_16_2
-  sous condition
-    (situation_familiale_calcul_apl sous forme PersonneSeule)
+  sous condition (situation_familiale_calcul_apl sous forme PersonneSeule)
     et nombre_personnes_à_charge = 0
   conséquence égal à
     selon zone sous forme
@@ -569,8 +518,7 @@ sous condition
 
   exception base
   définition plafond_loyer_d823_16_2
-  sous condition
-    (situation_familiale_calcul_apl sous forme Couple)
+  sous condition (situation_familiale_calcul_apl sous forme Couple)
     et nombre_personnes_à_charge = 0
   conséquence égal à
     selon zone sous forme
@@ -580,8 +528,7 @@ sous condition
 
   exception base
   définition plafond_loyer_d823_16_2
-  sous condition
-    nombre_personnes_à_charge >= 1
+  sous condition nombre_personnes_à_charge >= 1
   conséquence égal à
     selon zone sous forme
     -- Zone1 :
@@ -601,13 +548,9 @@ Couple sans personne à charge	   58,08
 Majoration par personne à charge 13,17
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2023-10-01| et date_courante < |2024-10-01| et colocation
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2023-10-01| et date_courante < |2024-10-01| et colocation:
   étiquette colocation_métropole exception base_outre_mer
-  définition montant_forfaitaire_charges_d823_16 égal à
-    (
+  définition montant_forfaitaire_charges_d823_16 égal à (
       selon situation_familiale_calcul_apl sous forme
       -- PersonneSeule : 29,03€
       -- Couple : 58,08€
@@ -639,14 +582,10 @@ TREL2321292A), ces dispositions sont applicables aux prestations dues à
 compter du 1er octobre 2023.
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementAccessionPropriété
-sous condition
-  date_courante >= |2023-10-01| et date_courante < |2024-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementAccessionPropriété sous condition date_courante >= |2023-10-01| et date_courante < |2024-10-01|:
 
   étiquette base
-  définition montant_forfaitaire_charges_d832_10 égal à
-    58,08 € + 13,17 € * (décimal de nombre_personnes_à_charge)
+  définition montant_forfaitaire_charges_d832_10 égal à 58,08 € + 13,17 € * (décimal de nombre_personnes_à_charge)
 ```
 
 ### Article 24 | LEGIARTI000048109290 [archive]
@@ -656,10 +595,7 @@ Dans le cas des copropriétaires prévus à l'article D. 832-16 du même code :
 1° Les plafonds de mensualités sont fixés à 75 % des plafonds de mensualités mentionnés aux articles 17 et 18 ;
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementAccessionPropriété
-sous condition
-  date_courante >= |2023-10-01| et date_courante < |2024-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementAccessionPropriété sous condition date_courante >= |2023-10-01| et date_courante < |2024-10-01|:
   définition plafond_mensualité_d832_10_3
     état copropriétaires
   égal à
@@ -678,14 +614,10 @@ Couple sans personne à charge	   58,08
 Majoration par personne à charge 13,17
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementAccessionPropriété
-sous condition
-  date_courante >= |2023-10-01| et date_courante < |2024-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementAccessionPropriété sous condition date_courante >= |2023-10-01| et date_courante < |2024-10-01|:
   exception base
   définition montant_forfaitaire_charges_d832_10
-  sous condition
-    copropriété
+  sous condition copropriété
   conséquence égal à
     (
       selon situation_familiale_calcul_apl sous forme
@@ -723,12 +655,8 @@ TREL2321292A), ces dispositions sont applicables aux prestations dues à
 compter du 1er octobre 2023.
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementFoyer
-sous condition
-  date_courante >= |2023-10-01| et date_courante < |2024-10-01|
-:
-  définition plafond_équivalence_loyer_éligible égal à
-    (
+champ d'application CalculAidePersonnaliséeLogementFoyer sous condition date_courante >= |2023-10-01| et date_courante < |2024-10-01|:
+  définition plafond_équivalence_loyer_éligible égal à (
       selon zone sous forme
       -- Zone1 :
         (
@@ -837,14 +765,10 @@ TREL2321292A), ces dispositions sont applicables aux prestations dues à
 compter du 1er octobre 2023.
 
 ```catala
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2023-10-01| et date_courante < |2024-10-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2023-10-01| et date_courante < |2024-10-01|:
 
   étiquette métropole
-  définition multiplicateur_majoration_charges égal à
-    décimal de nombre_personnes_à_charge
+  définition multiplicateur_majoration_charges égal à décimal de nombre_personnes_à_charge
 
   étiquette base
   définition montant_forfaitaire_charges égal à
@@ -859,15 +783,12 @@ Dans le cas des copropriétaires prévus à l'article D. 842-10 du même code :
 1° Les plafonds de mensualités sont fixés à 75 % des plafonds de mensualités mentionnés à l'article 33 ;
 
 ```catala
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2023-10-01| et date_courante < |2024-10-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2023-10-01| et date_courante < |2024-10-01|:
   exception
   définition calcul_plafond_mensualité_d842_6
-    de date_calcul, nombre_personnes_à_charge état avec_copropriété
-  sous condition
-    copropriété
+    de date_calcul, nombre_personnes_à_charge
+    état avec_copropriété
+  sous condition copropriété
   conséquence égal à
     (
       calcul_plafond_mensualité_d842_6 de
@@ -886,14 +807,10 @@ Couple sans personne à charge                            58,08
 Majoration par personne à charge                         13,17
 
 ```catala
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2023-10-01| et date_courante < |2024-10-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2023-10-01| et date_courante < |2024-10-01|:
   étiquette copropriété exception base
   définition montant_forfaitaire_charges
-  sous condition
-    copropriété
+  sous condition copropriété
   conséquence égal à
     (
       selon situation_familiale_calcul_apl sous forme
@@ -926,14 +843,10 @@ TREL2321292A), ces dispositions sont applicables aux prestations dues à
 compter du 1er octobre 2023.
 
 ```catala
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2023-10-01| et date_courante < |2024-10-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2023-10-01| et date_courante < |2024-10-01|:
 
   étiquette métropole
-  définition multiplicateur_majoration_charges égal à
-    décimal de nombre_personnes_à_charge
+  définition multiplicateur_majoration_charges égal à décimal de nombre_personnes_à_charge
 
   étiquette base
   définition montant_forfaitaire_charges égal à
@@ -953,13 +866,9 @@ a) 90,13 euros lorsqu'il s'agit d'une personne seule ;
 b) 140,34 euros euros lorsqu'il s'agit d'un couple ;
 
 ```catala
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2023-10-01| et date_courante < |2024-10-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2023-10-01| et date_courante < |2024-10-01|:
   définition équivalence_loyer
-  sous condition
-    catégorie_équivalence_loyer_d842_16 sous forme ÉtudiantLogéEnChambreCROUS
+  sous condition catégorie_équivalence_loyer_d842_16 sous forme ÉtudiantLogéEnChambreCROUS
   conséquence égal à
     selon situation_familiale_calcul_apl sous forme
     -- PersonneSeule : 90,13 €
@@ -973,13 +882,9 @@ a) 182,23 euros lorsqu'il s'agit d'une personne seule ;
 b) 283,23 euros lorsqu'il s'agit d'un couple ;
 
 ```catala
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2023-10-01| et date_courante < |2024-10-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2023-10-01| et date_courante < |2024-10-01|:
   définition équivalence_loyer
-  sous condition
-    catégorie_équivalence_loyer_d842_16 sous forme ÉtudiantLogéEnChambreCROUSRéhabilitée
+  sous condition catégorie_équivalence_loyer_d842_16 sous forme ÉtudiantLogéEnChambreCROUSRéhabilitée
   conséquence égal à
     selon situation_familiale_calcul_apl sous forme
     -- PersonneSeule : 182,23 €
@@ -993,13 +898,9 @@ a) 221,10 euros lorsqu'il s'agit d'une personne seule ;
 b) 343,58 euros lorsqu'il s'agit d'un couple ;
 
 ```catala
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2023-10-01| et date_courante < |2024-10-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2023-10-01| et date_courante < |2024-10-01|:
   définition équivalence_loyer
-  sous condition
-    catégorie_équivalence_loyer_d842_16 sous forme PersonnesÂgéesSelon3DeD842_16
+  sous condition catégorie_équivalence_loyer_d842_16 sous forme PersonnesÂgéesSelon3DeD842_16
   conséquence égal à
     selon situation_familiale_calcul_apl sous forme
     -- PersonneSeule : 221,10 €
@@ -1013,13 +914,9 @@ a) 182,23 euros lorsqu'il s'agit d'une personne seule ;
 b) 283,23 euros lorsqu'il s'agit d'un couple.
 
 ```catala
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2023-10-01| et date_courante < |2024-10-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2023-10-01| et date_courante < |2024-10-01|:
   définition équivalence_loyer
-  sous condition
-    catégorie_équivalence_loyer_d842_16 sous forme AutresPersonnes
+  sous condition catégorie_équivalence_loyer_d842_16 sous forme AutresPersonnes
   conséquence égal à
     selon situation_familiale_calcul_apl sous forme
     -- PersonneSeule : 182,23 €
@@ -1051,14 +948,10 @@ enfant à charge, est remplacée par " 8 574 euros " ;
 # en secteur locatif repose essentiellement sur la formue des APL en secteur
 # locatif. Notamment le paramètre R0 est défini dans le calcul des APL,
 # pas celui des AL.
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2024-10-01| et date_courante < |2025-01-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2024-10-01| et date_courante < |2025-01-01|:
   exception métropole
   définition abattement_forfaitaire_d823_17
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -1093,14 +986,10 @@ Par personne supplémentaire à charge                10,36
 # en secteur locatif repose essentiellement sur la formue des APL en secteur
 # locatif. Notamment le paramètre du montant des charges est défini dans le
 # calcul des APL pas celui des AL.
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2024-10-01| et date_courante < |2025-01-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2024-10-01| et date_courante < |2025-01-01|:
   étiquette base_outre_mer exception base_métropole
   définition montant_forfaitaire_charges_d823_16
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -1113,14 +1002,10 @@ sous condition
   conséquence égal à
     40,26€ + 10,36€ * multiplicateur_majoration_charges_d823_16
 
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2024-10-01| et date_courante < |2025-01-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2024-10-01| et date_courante < |2025-01-01|:
   étiquette outre_mer exception copropriété
   définition montant_forfaitaire_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -1133,14 +1018,10 @@ sous condition
   conséquence égal à
     40,26 € + 10,36 € * multiplicateur_majoration_charges
 
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2024-10-01| et date_courante < |2025-01-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2024-10-01| et date_courante < |2025-01-01|:
   exception base
   définition montant_forfaitaire_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -1172,14 +1053,10 @@ Majoration par personne à charge 10,36
 # en secteur locatif repose essentiellement sur la formue des APL en secteur
 # locatif. Notamment le paramètre du montant des charges colocation est défini
 # dans le calcul des APL pas celui des AL.
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2024-10-01| et date_courante < |2025-01-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2024-10-01| et date_courante < |2025-01-01|:
   exception colocation_métropole
   définition montant_forfaitaire_charges_d823_16
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -1198,14 +1075,10 @@ sous condition
     )
     + 10,36€ * multiplicateur_majoration_charges_d823_16
 
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2024-10-01| et date_courante < |2025-01-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2024-10-01| et date_courante < |2025-01-01|:
   exception outre_mer
   définition montant_forfaitaire_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -1266,14 +1139,10 @@ Majoration par personne à charge supplémentaire     -0,06 %
 # en secteur locatif repose essentiellement sur la formue des APL en secteur
 # locatif. Notamment le paramètre TF est défini
 # dans le calcul des APL pas celui des AL.
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2024-10-01| et date_courante < |2025-01-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2024-10-01| et date_courante < |2025-01-01|:
   exception base
   définition taux_composition_familiale
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -1343,14 +1212,10 @@ Personne seule ou couple ayant :
     -par personne à charge supplémentaire  343
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2024-01-01| et date_courante < |2025-01-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2024-01-01| et date_courante < |2025-01-01|:
 
   étiquette métropole
-  définition multiplicateur_majoration_r0 égal à
-    décimal de (nombre_personnes_à_charge - 6)
+  définition multiplicateur_majoration_r0 égal à décimal de (nombre_personnes_à_charge - 6)
 
   étiquette métropole
   définition abattement_forfaitaire_d823_17 égal à
@@ -1399,14 +1264,10 @@ enfant à charge, est remplacée par " 8 574 euros " ;
 # en secteur locatif repose essentiellement sur la formue des APL en secteur
 # locatif. Notamment le paramètre R0 est défini dans le calcul des APL,
 # pas celui des AL.
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2024-01-01| et date_courante < |2024-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2024-01-01| et date_courante < |2024-10-01|:
   exception métropole
   définition abattement_forfaitaire_d823_17
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -1441,14 +1302,10 @@ Par personne supplémentaire à charge                10,03
 # en secteur locatif repose essentiellement sur la formue des APL en secteur
 # locatif. Notamment le paramètre du montant des charges est défini dans le
 # calcul des APL pas celui des AL.
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2024-01-01| et date_courante < |2024-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2024-01-01| et date_courante < |2024-10-01|:
   étiquette base_outre_mer exception base_métropole
   définition montant_forfaitaire_charges_d823_16
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -1461,14 +1318,10 @@ sous condition
   conséquence égal à
     38,99€ + 10,03€ * multiplicateur_majoration_charges_d823_16
 
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2024-01-01| et date_courante < |2024-10-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2024-01-01| et date_courante < |2024-10-01|:
   étiquette outre_mer exception copropriété
   définition montant_forfaitaire_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -1481,14 +1334,10 @@ sous condition
   conséquence égal à
     38,99 € + 10,03 € * multiplicateur_majoration_charges
 
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2024-01-01| et date_courante < |2024-10-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2024-01-01| et date_courante < |2024-10-01|:
   exception base
   définition montant_forfaitaire_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -1520,14 +1369,10 @@ Majoration par personne à charge 10,03
 # en secteur locatif repose essentiellement sur la formue des APL en secteur
 # locatif. Notamment le paramètre du montant des charges colocation est défini
 # dans le calcul des APL pas celui des AL.
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2024-01-01| et date_courante < |2024-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2024-01-01| et date_courante < |2024-10-01|:
   exception colocation_métropole
   définition montant_forfaitaire_charges_d823_16
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -1546,14 +1391,10 @@ sous condition
     )
     + 10,03€ * multiplicateur_majoration_charges_d823_16
 
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2024-01-01| et date_courante < |2024-10-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2024-01-01| et date_courante < |2024-10-01|:
   exception outre_mer
   définition montant_forfaitaire_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -1614,14 +1455,10 @@ Majoration par personne à charge supplémentaire     -0,06 %
 # en secteur locatif repose essentiellement sur la formue des APL en secteur
 # locatif. Notamment le paramètre TF est défini
 # dans le calcul des APL pas celui des AL.
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2024-01-01| et date_courante < |2024-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2024-01-01| et date_courante < |2024-10-01|:
   exception base
   définition taux_composition_familiale
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -1712,14 +1549,10 @@ ces dispositions sont applicables aux prestations dues à compter du 1er janvier
 # en secteur locatif repose essentiellement sur la formue des APL en secteur
 # locatif. Notamment le paramètre RO est défini
 # dans le calcul des APL pas celui des AL.
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2024-01-01| et date_courante < |2025-01-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2024-01-01| et date_courante < |2025-01-01|:
   exception métropole
   définition abattement_forfaitaire_d823_17
-  sous condition
-    selon résidence sous forme
+  sous condition selon résidence sous forme
     -- SaintPierreEtMiquelon : vrai
     -- n'importe quel : faux
   conséquence égal à
@@ -1764,14 +1597,10 @@ enfant à charge, est remplacée par " 8 181 euros " ;
 # en secteur locatif repose essentiellement sur la formue des APL en secteur
 # locatif. Notamment le paramètre R0 est défini dans le calcul des APL,
 # pas celui des AL.
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2023-10-01| et date_courante <= |2023-12-31|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2023-10-01| et date_courante <= |2023-12-31|:
   exception métropole
   définition abattement_forfaitaire_d823_17
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -1806,14 +1635,10 @@ Par personne supplémentaire à charge                10,03
 # en secteur locatif repose essentiellement sur la formue des APL en secteur
 # locatif. Notamment le paramètre du montant des charges est défini dans le
 # calcul des APL pas celui des AL.
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2023-10-01| et date_courante <= |2023-12-31|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2023-10-01| et date_courante <= |2023-12-31|:
   étiquette base_outre_mer exception base_métropole
   définition montant_forfaitaire_charges_d823_16
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -1826,14 +1651,10 @@ sous condition
   conséquence égal à
     38,99€ + 10,03€ * multiplicateur_majoration_charges_d823_16
 
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2023-10-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2023-10-01|:
   étiquette outre_mer exception copropriété
   définition montant_forfaitaire_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -1846,14 +1667,10 @@ sous condition
   conséquence égal à
     38,99 € + 10,03 € * multiplicateur_majoration_charges
 
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2023-10-01| et date_courante <= |2023-12-31|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2023-10-01| et date_courante <= |2023-12-31|:
   exception base
   définition montant_forfaitaire_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -1885,14 +1702,10 @@ Majoration par personne à charge 10,03
 # en secteur locatif repose essentiellement sur la formue des APL en secteur
 # locatif. Notamment le paramètre du montant des charges colocation est défini
 # dans le calcul des APL pas celui des AL.
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2023-10-01| et date_courante <= |2023-12-31|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2023-10-01| et date_courante <= |2023-12-31|:
   exception colocation_métropole
   définition montant_forfaitaire_charges_d823_16
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -1911,14 +1724,10 @@ sous condition
     )
     + 10,03€ * multiplicateur_majoration_charges_d823_16
 
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2023-10-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2023-10-01|:
   exception outre_mer
   définition montant_forfaitaire_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -1979,14 +1788,10 @@ Majoration par personne à charge supplémentaire     -0,06 %
 # en secteur locatif repose essentiellement sur la formue des APL en secteur
 # locatif. Notamment le paramètre TF est défini
 # dans le calcul des APL pas celui des AL.
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2023-10-01| et date_courante <= |2023-12-31|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2023-10-01| et date_courante <= |2023-12-31|:
   exception base
   définition taux_composition_familiale
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -2055,14 +1860,10 @@ enfant à charge, est remplacée par " 8 181 euros " ;
 # en secteur locatif repose essentiellement sur la formue des APL en secteur
 # locatif. Notamment le paramètre R0 est défini dans le calcul des APL,
 # pas celui des AL.
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2023-01-01| et date_courante < |2023-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2023-01-01| et date_courante < |2023-10-01|:
   exception métropole
   définition abattement_forfaitaire_d823_17
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -2097,14 +1898,10 @@ Par personne supplémentaire à charge                9,69
 # en secteur locatif repose essentiellement sur la formue des APL en secteur
 # locatif. Notamment le paramètre du montant des charges est défini dans le
 # calcul des APL pas celui des AL.
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2023-01-01| et date_courante < |2023-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2023-01-01| et date_courante < |2023-10-01|:
   étiquette base_outre_mer exception base_métropole
   définition montant_forfaitaire_charges_d823_16
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -2117,14 +1914,10 @@ sous condition
   conséquence égal à
     37,67€ + 9,69€ * multiplicateur_majoration_charges_d823_16
 
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2023-01-01| et date_courante < |2023-10-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2023-01-01| et date_courante < |2023-10-01|:
   étiquette outre_mer exception copropriété
   définition montant_forfaitaire_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -2137,14 +1930,10 @@ sous condition
   conséquence égal à
     37,67 € + 9,69 € * multiplicateur_majoration_charges
 
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2023-01-01| et date_courante < |2023-10-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2023-01-01| et date_courante < |2023-10-01|:
   exception base
   définition montant_forfaitaire_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -2176,14 +1965,10 @@ Majoration par personne à charge 9,69
 # en secteur locatif repose essentiellement sur la formue des APL en secteur
 # locatif. Notamment le paramètre du montant des charges colocation est défini
 # dans le calcul des APL pas celui des AL.
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2023-01-01| et date_courante < |2023-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2023-01-01| et date_courante < |2023-10-01|:
   exception colocation_métropole
   définition montant_forfaitaire_charges_d823_16
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -2202,14 +1987,10 @@ sous condition
     )
     + 9,69€ * multiplicateur_majoration_charges_d823_16
 
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2023-01-01| et date_courante < |2023-10-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2023-01-01| et date_courante < |2023-10-01|:
   exception outre_mer
   définition montant_forfaitaire_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -2270,14 +2051,10 @@ Majoration par personne à charge supplémentaire     -0,06 %
 # en secteur locatif repose essentiellement sur la formue des APL en secteur
 # locatif. Notamment le paramètre TF est défini
 # dans le calcul des APL pas celui des AL.
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2023-01-01| et date_courante < |2023-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2023-01-01| et date_courante < |2023-10-01|:
   exception base
   définition taux_composition_familiale
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -2374,16 +2151,12 @@ Conformément à l’article 3 de l’arrêté du 16 août 2022 (TREL2220744A),
 ces dispositions sont applicables pour les prestations dues à compter du 1er juillet 2022.
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2022-07-01| et date_courante < |2023-10-01|:
 
   # Colonne 1
   étiquette base
   définition plafond_loyer_d823_16_2
-  sous condition
-    (situation_familiale_calcul_apl sous forme PersonneSeule)
+  sous condition (situation_familiale_calcul_apl sous forme PersonneSeule)
     et nombre_personnes_à_charge = 0
   conséquence égal à
     selon zone sous forme
@@ -2394,8 +2167,7 @@ sous condition
   # Colonne 2
   étiquette base
   définition plafond_loyer_d823_16_2
-  sous condition
-    (situation_familiale_calcul_apl sous forme Couple)
+  sous condition (situation_familiale_calcul_apl sous forme Couple)
     et nombre_personnes_à_charge = 0
   conséquence égal à
     selon zone sous forme
@@ -2404,14 +2176,12 @@ sous condition
     -- Zone3 : 305,48€
 
   étiquette métropole
-  définition multiplicateur_majoration_plafond_loyer_d823_16_2 égal à
-    décimal de (nombre_personnes_à_charge - 1)
+  définition multiplicateur_majoration_plafond_loyer_d823_16_2 égal à décimal de (nombre_personnes_à_charge - 1)
 
   # Colonnes 3 et 4
   étiquette base
   définition plafond_loyer_d823_16_2
-  sous condition
-    nombre_personnes_à_charge >= 1
+  sous condition nombre_personnes_à_charge >= 1
   conséquence égal à
     selon zone sous forme
     -- Zone1 :
@@ -2465,24 +2235,19 @@ Conformément à l’article 3 de l’arrêté du 16 août 2022 (TREL2220744A),
 ces dispositions sont applicables pour les prestations dues à compter du 1er juillet 2022.
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2022-07-01|
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2022-07-01|
   et date_courante < |2023-10-01|
-  et logement_est_chambre
-:
+  et logement_est_chambre:
 
   étiquette chambre exception base
-  définition plafond_loyer_d823_16_2 égal à
-    selon zone sous forme
+  définition plafond_loyer_d823_16_2 égal à selon zone sous forme
     -- Zone1 : 277,65€
     -- Zone2 : 241,98€
     -- Zone3 : 226,80€
 
   exception chambre
   définition plafond_loyer_d823_16_2
-  sous condition
-    âgées_ou_handicap_adultes_hébergées_onéreux_particuliers
+  sous condition âgées_ou_handicap_adultes_hébergées_onéreux_particuliers
   conséquence égal à
     selon zone sous forme
     -- Zone1 : 231,38€
@@ -2514,18 +2279,13 @@ ces dispositions sont applicables pour les prestations dues à compter du
 1er juillet 2022.
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2022-07-01| et date_courante < |2023-10-01|:
 
   étiquette métropole
-  définition multiplicateur_majoration_charges_d823_16 égal à
-    décimal de nombre_personnes_à_charge
+  définition multiplicateur_majoration_charges_d823_16 égal à décimal de nombre_personnes_à_charge
 
   étiquette base_métropole
-  définition montant_forfaitaire_charges_d823_16 égal à
-    56,12€ + 12,72€ * multiplicateur_majoration_charges_d823_16
+  définition montant_forfaitaire_charges_d823_16 égal à 56,12€ + 12,72€ * multiplicateur_majoration_charges_d823_16
 ```
 
 ### Article 13 | LEGIARTI000046206225 [archive]
@@ -2535,10 +2295,7 @@ La participation minimale P0 définie au 2° de l'article D. 823-17 du même cod
 défini au 2° de l'article D. 823-16 du même code et du forfait charge ou 36,63 euros.
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2022-07-01| et date_courante < |2023-10-01|:
   définition participation_minimale égal à
     si (loyer_éligible + montant_forfaitaire_charges_d823_16)
       * 8,5%
@@ -2583,10 +2340,7 @@ une personne à charge                                2,70 %
 Majoration par personne à charge supplémentaire     -0,06 %
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2022-07-01| et date_courante < |2023-10-01|:
   étiquette base
   définition taux_composition_familiale égal à
     si nombre_personnes_à_charge = 0 alors
@@ -2622,12 +2376,8 @@ RL entre le loyer retenu dans la limite du plafond L et un loyer de référence 
 RL est exprimé en pourcentage et arrondi à la deuxième décimale.
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-10-01|
-:
-  définition rapport_loyers égal à
-    arrondi de ((loyer_éligible / loyer_référence) * 100,0) / 100,0
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2022-07-01| et date_courante < |2023-10-01|:
+  définition rapport_loyers égal à arrondi de ((loyer_éligible / loyer_référence) * 100,0) / 100,0
 ```
 
 Pour la détermination de TL , les taux progressifs et les tranches successives de RL mentionnés
@@ -2647,10 +2397,7 @@ Si $\textrm{RL}<45\%$ Si $45\% < \textrm{RL} < 75\%$                 Si $\textrm
 $\textrm{TL}=0 \%$    $\textrm{TL}=0,45 \%\times (\textrm{RL}-45\%)$ $\textrm{TL}=0,45\%\times30 \%+0,68 \%\times(\textrm{RL}-75\%)$
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2022-07-01| et date_courante < |2023-10-01|:
   # Ici on choisit de mettre des >= pour inclure le résultat sur la crête
   # dans la case de droite ; nous avons bien vérifié que sur la crête le
   # résultat est le même à gauche et à droite.
@@ -2672,7 +2419,7 @@ sous condition
   définition taux_loyer_éligible
     état taux_arrondi
   égal à
-    # La troisième décimale en pourcentage est en fait la cinquième décimale
+  # La troisième décimale en pourcentage est en fait la cinquième décimale
     (arrondi de (taux_loyer_éligible * 100000,0)) / 100000,0
 ```
 
@@ -2686,14 +2433,10 @@ Personne seule ou couple ayant une personne à charge  370,32
 Majoration par personne à charge	                    53,90
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2022-07-01| et date_courante < |2023-10-01|:
 
   étiquette base
-  définition multiplicateur_majoration_loyer_référence égal à
-    décimal de (nombre_personnes_à_charge - 1)
+  définition multiplicateur_majoration_loyer_référence égal à décimal de (nombre_personnes_à_charge - 1)
 
   définition loyer_référence égal à
     si nombre_personnes_à_charge = 0 alors
@@ -2728,15 +2471,11 @@ Personne seule ou couple ayant :
     -par personne à charge supplémentaire  323
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2022-07-01|
-  et date_courante <= |2022-12-31|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2022-07-01|
+  et date_courante <= |2022-12-31|:
 
   étiquette métropole
-  définition multiplicateur_majoration_r0 égal à
-    décimal de (nombre_personnes_à_charge - 6)
+  définition multiplicateur_majoration_r0 égal à décimal de (nombre_personnes_à_charge - 6)
 
   étiquette métropole
   définition abattement_forfaitaire_d823_17 égal à
@@ -2790,12 +2529,9 @@ charge supplémentaire               45,76  40,43  36,82
 --------------------------------------------------------
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2022-07-01|
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2022-07-01|
   et date_courante < |2023-10-01|
-  et colocation
-:
+  et colocation:
 
   # Ici l'exception est rapportée au cas de base puisqu'on suppose
   # qu'on ne peut pas être en colocation dans un logement constitué
@@ -2803,8 +2539,7 @@ sous condition
 
   exception base
   définition plafond_loyer_d823_16_2
-  sous condition
-    (situation_familiale_calcul_apl sous forme PersonneSeule)
+  sous condition (situation_familiale_calcul_apl sous forme PersonneSeule)
     et nombre_personnes_à_charge = 0
   conséquence égal à
     selon zone sous forme
@@ -2814,8 +2549,7 @@ sous condition
 
   exception base
   définition plafond_loyer_d823_16_2
-  sous condition
-    (situation_familiale_calcul_apl sous forme Couple)
+  sous condition (situation_familiale_calcul_apl sous forme Couple)
     et nombre_personnes_à_charge = 0
   conséquence égal à
     selon zone sous forme
@@ -2825,8 +2559,7 @@ sous condition
 
   exception base
   définition plafond_loyer_d823_16_2
-  sous condition
-    nombre_personnes_à_charge >= 1
+  sous condition nombre_personnes_à_charge >= 1
   conséquence égal à
     selon zone sous forme
     -- Zone1 :
@@ -2846,15 +2579,11 @@ Couple sans personne à charge	   56,12
 Majoration par personne à charge 12,72
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2022-07-01|
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2022-07-01|
   et date_courante < |2023-10-01|
-  et colocation
-:
+  et colocation:
   étiquette colocation_métropole exception base_outre_mer
-  définition montant_forfaitaire_charges_d823_16 égal à
-    (
+  définition montant_forfaitaire_charges_d823_16 égal à (
       selon situation_familiale_calcul_apl sous forme
       -- PersonneSeule : 28,05€
       -- Couple : 56,12€
@@ -2886,14 +2615,10 @@ dispositions sont applicables pour les prestations dues à compter du 1er
 juillet 2022.
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementAccessionPropriété
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementAccessionPropriété sous condition date_courante >= |2022-07-01| et date_courante < |2023-10-01|:
 
   étiquette base
-  définition montant_forfaitaire_charges_d832_10 égal à
-    56,12 € + 12,72 € * (décimal de nombre_personnes_à_charge)
+  définition montant_forfaitaire_charges_d832_10 égal à 56,12 € + 12,72 € * (décimal de nombre_personnes_à_charge)
 ```
 
 ### Article 24 | LEGIARTI000046206202 [archive]
@@ -2903,10 +2628,7 @@ Dans le cas des copropriétaires prévus à l'article D. 832-16 du même code :
 1° Les plafonds de mensualités sont fixés à 75 % des plafonds de mensualités mentionnés aux articles 17 et 18 ;
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementAccessionPropriété
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementAccessionPropriété sous condition date_courante >= |2022-07-01| et date_courante < |2023-10-01|:
   définition plafond_mensualité_d832_10_3
     état copropriétaires
   égal à
@@ -2925,14 +2647,10 @@ Couple sans personne à charge	   56,12
 Majoration par personne à charge 12,72
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementAccessionPropriété
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementAccessionPropriété sous condition date_courante >= |2022-07-01| et date_courante < |2023-10-01|:
   exception base
   définition montant_forfaitaire_charges_d832_10
-  sous condition
-    copropriété
+  sous condition copropriété
   conséquence égal à
     (
       selon situation_familiale_calcul_apl sous forme
@@ -2971,12 +2689,8 @@ dispositions sont applicables pour les prestations dues à compter du
 1er juillet 2022.
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementFoyer
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-10-01|
-:
-  définition plafond_équivalence_loyer_éligible égal à
-    (
+champ d'application CalculAidePersonnaliséeLogementFoyer sous condition date_courante >= |2022-07-01| et date_courante < |2023-10-01|:
+  définition plafond_équivalence_loyer_éligible égal à (
       selon zone sous forme
       -- Zone1 :
         (
@@ -3085,14 +2799,10 @@ dispositions sont applicables pour les prestations dues à compter du 1er
 juillet 2022.
 
 ```catala
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-10-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2022-07-01| et date_courante < |2023-10-01|:
 
   étiquette métropole
-  définition multiplicateur_majoration_charges égal à
-    décimal de nombre_personnes_à_charge
+  définition multiplicateur_majoration_charges égal à décimal de nombre_personnes_à_charge
 
   étiquette base
   définition montant_forfaitaire_charges égal à
@@ -3107,15 +2817,12 @@ Dans le cas des copropriétaires prévus à l'article D. 842-10 du même code :
 1° Les plafonds de mensualités sont fixés à 75 % des plafonds de mensualités mentionnés à l'article 33 ;
 
 ```catala
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-10-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2022-07-01| et date_courante < |2023-10-01|:
   exception
   définition calcul_plafond_mensualité_d842_6
-    de date_calcul, nombre_personnes_à_charge état avec_copropriété
-  sous condition
-    copropriété
+    de date_calcul, nombre_personnes_à_charge
+    état avec_copropriété
+  sous condition copropriété
   conséquence égal à
     (
       calcul_plafond_mensualité_d842_6 de
@@ -3134,14 +2841,10 @@ Couple sans personne à charge                            56,12
 Majoration par personne à charge                         12,72
 
 ```catala
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-10-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2022-07-01| et date_courante < |2023-10-01|:
   étiquette copropriété exception base
   définition montant_forfaitaire_charges
-  sous condition
-    copropriété
+  sous condition copropriété
   conséquence égal à
     (
       selon situation_familiale_calcul_apl sous forme
@@ -3174,14 +2877,10 @@ dispositions sont applicables pour les prestations dues à compter du 1er
 juillet 2022.
 
 ```catala
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-10-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2022-07-01| et date_courante < |2023-10-01|:
 
   étiquette métropole
-  définition multiplicateur_majoration_charges égal à
-    décimal de nombre_personnes_à_charge
+  définition multiplicateur_majoration_charges égal à décimal de nombre_personnes_à_charge
 
   étiquette base
   définition montant_forfaitaire_charges égal à
@@ -3201,13 +2900,9 @@ a) 87,08 euros lorsqu'il s'agit d'une personne seule ;
 b) 135,59 euros euros lorsqu'il s'agit d'un couple ;
 
 ```catala
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-10-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2022-07-01| et date_courante < |2023-10-01|:
   définition équivalence_loyer
-  sous condition
-    catégorie_équivalence_loyer_d842_16 sous forme ÉtudiantLogéEnChambreCROUS
+  sous condition catégorie_équivalence_loyer_d842_16 sous forme ÉtudiantLogéEnChambreCROUS
   conséquence égal à
     selon situation_familiale_calcul_apl sous forme
     -- PersonneSeule : 87,08 €
@@ -3221,13 +2916,9 @@ a) 176,07 euros lorsqu'il s'agit d'une personne seule ;
 b) 273,65 euros lorsqu'il s'agit d'un couple ;
 
 ```catala
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-10-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2022-07-01| et date_courante < |2023-10-01|:
   définition équivalence_loyer
-  sous condition
-    catégorie_équivalence_loyer_d842_16 sous forme ÉtudiantLogéEnChambreCROUSRéhabilitée
+  sous condition catégorie_équivalence_loyer_d842_16 sous forme ÉtudiantLogéEnChambreCROUSRéhabilitée
   conséquence égal à
     selon situation_familiale_calcul_apl sous forme
     -- PersonneSeule : 176,07 €
@@ -3241,13 +2932,9 @@ a) 213,62 euros lorsqu'il s'agit d'une personne seule ;
 b) 331,96 euros lorsqu'il s'agit d'un couple ;
 
 ```catala
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-10-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2022-07-01| et date_courante < |2023-10-01|:
   définition équivalence_loyer
-  sous condition
-    catégorie_équivalence_loyer_d842_16 sous forme PersonnesÂgéesSelon3DeD842_16
+  sous condition catégorie_équivalence_loyer_d842_16 sous forme PersonnesÂgéesSelon3DeD842_16
   conséquence égal à
     selon situation_familiale_calcul_apl sous forme
     -- PersonneSeule : 213,62 €
@@ -3261,13 +2948,9 @@ a) 176,07 euros lorsqu'il s'agit d'une personne seule ;
 b) 273,65 euros lorsqu'il s'agit d'un couple.
 
 ```catala
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-10-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2022-07-01| et date_courante < |2023-10-01|:
   définition équivalence_loyer
-  sous condition
-    catégorie_équivalence_loyer_d842_16 sous forme AutresPersonnes
+  sous condition catégorie_équivalence_loyer_d842_16 sous forme AutresPersonnes
   conséquence égal à
     selon situation_familiale_calcul_apl sous forme
     -- PersonneSeule : 176,07 €
@@ -3292,14 +2975,10 @@ a) Les plafonds de loyers visés au 2° de l'article D. 823-16 du code de la
 construction et de l'habitation, dont les valeurs sont fixées à l'article 7 ;
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-01-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2022-07-01| et date_courante < |2023-01-01|:
   exception métropole
   définition multiplicateur_majoration_plafond_loyer_d823_16_2
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -3310,7 +2989,8 @@ sous condition
       -- n'importe quel : faux
     )
     et nombre_personnes_à_charge >= 6
-  conséquence égal à 5,0
+  conséquence égal à
+    5,0
 # Cette limitation à 6 personnes à charge s'applique également aux exceptions à
 # l'article 7 que sont les articles 8 et 16 de l'arrêté pour les chambres et la
 # colocation. Cependant le barème chambre ne dépend pas du nombre de personnes à
@@ -3345,14 +3025,10 @@ valeurs sont fixées respectivement aux articles 9, 34 et 40 ;
 # Le montant des valeurs de l'article 9 en outre-mer est donné explicitement
 # au 3° de cet article.
 
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-01-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2022-07-01| et date_courante < |2023-01-01|:
   exception métropole
   définition multiplicateur_majoration_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -3363,16 +3039,13 @@ sous condition
       -- n'importe quel : faux
     )
     et nombre_personnes_à_charge >= 6
-  conséquence égal à 6,0
+  conséquence égal à
+    6,0
 
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-01-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2022-07-01| et date_courante < |2023-01-01|:
   exception métropole
   définition multiplicateur_majoration_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -3383,7 +3056,8 @@ sous condition
       -- n'importe quel : faux
     )
     et nombre_personnes_à_charge >= 6
-  conséquence égal à 6,0
+  conséquence égal à
+    6,0
 ```
 
 c) Le loyer de référence " LR ", dont les valeurs sont fixées à l'article 14,
@@ -3391,14 +3065,10 @@ intervenant dans le calcul de " TL ", terme du taux de la participation
 personnelle (" Tp ") visé au 3° de l'article D. 823-17 du même code ;
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-01-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2022-07-01| et date_courante < |2023-01-01|:
   exception base
   définition multiplicateur_majoration_loyer_référence
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -3409,21 +3079,18 @@ sous condition
       -- n'importe quel : faux
     )
     et nombre_personnes_à_charge >= 6
-  conséquence égal à 5,0
+  conséquence égal à
+    5,0
 ```
 
 d) Le forfait " R0 ", visé au 5° de l'article D. 823-17 du même code, dont
 les valeurs sont fixées à l'article 15 ;
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-01-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2022-07-01| et date_courante < |2023-01-01|:
   exception métropole
   définition multiplicateur_majoration_r0
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -3434,22 +3101,20 @@ sous condition
       -- n'importe quel : faux
     )
     et nombre_personnes_à_charge >= 6
-  conséquence égal à 0,0
+  conséquence égal à
+    0,0
 ```
 
 e) Les mensualités plafonds visées à l'article D. 842-6 du même code, dont les
 valeurs sont fixées à l'article 33 ;
 
 ```catala
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-01-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2022-07-01| et date_courante < |2023-01-01|:
   exception
   définition calcul_plafond_mensualité_d842_6
-    de date_calcul, nombre_personnes_à_charge état avec_limitation_dom_tom
-  sous condition
-    nombre_personnes_à_charge >= 6
+    de date_calcul, nombre_personnes_à_charge
+    état avec_limitation_dom_tom
+  sous condition nombre_personnes_à_charge >= 6
     et selon résidence sous forme
     -- Guadeloupe : vrai
     -- Martinique : vrai
@@ -3466,14 +3131,10 @@ sous condition
 un ménage ayant un enfant à charge, est remplacée par " 8 051 euros " ;
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-01-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2022-07-01| et date_courante < |2023-01-01|:
   exception métropole
   définition abattement_forfaitaire_d823_17
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -3499,14 +3160,10 @@ Bénéficiaire isolé ou couple sans personne à charge                         
 Par personne supplémentaire à charge dans la limite de six personnes à charge  9,69
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-01-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2022-07-01| et date_courante < |2023-01-01|:
   étiquette base_outre_mer exception base_métropole
   définition montant_forfaitaire_charges_d823_16
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -3525,14 +3182,10 @@ sous condition
     dans
     si montant > limite alors limite sinon montant
 
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-01-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2022-07-01| et date_courante < |2023-01-01|:
   étiquette outre_mer exception copropriété
   définition montant_forfaitaire_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -3551,14 +3204,10 @@ sous condition
     dans
     si montant > limite alors limite sinon montant
 
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-01-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2022-07-01| et date_courante < |2023-01-01|:
   exception base
   définition montant_forfaitaire_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -3589,14 +3238,10 @@ Couple sans personne à charge                                             37,67
 Majoration par personne à charge dans la limite de six personnes à charge 9,69
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-01-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2022-07-01| et date_courante < |2023-01-01|:
   exception colocation_métropole
   définition montant_forfaitaire_charges_d823_16
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -3625,14 +3270,10 @@ sous condition
     dans
     si montant > limite alors limite sinon montant
 
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-01-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2022-07-01| et date_courante < |2023-01-01|:
   exception outre_mer
   définition montant_forfaitaire_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -3679,14 +3320,10 @@ Personne seule ou couple ayant 5 personnes à charge         1,69 %
 Personne seule ou couple ayant 6 personnes à charge et plus 1,62 %
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-01-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2022-07-01| et date_courante < |2023-01-01|:
   exception base
   définition taux_composition_familiale
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -3759,14 +3396,10 @@ NOTA : Conformément à l’article 3 de l’arrêté du 29 juillet 2022 (NOR : 
 sont applicables pour les prestations dues à compter du 1 er juillet 2022.
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2022-07-01| et date_courante < |2023-01-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2022-07-01| et date_courante < |2023-01-01|:
   exception métropole
   définition abattement_forfaitaire_d823_17
-  sous condition
-    selon résidence sous forme
+  sous condition selon résidence sous forme
     -- SaintPierreEtMiquelon : vrai
     -- n'importe quel : faux
   conséquence égal à
@@ -3811,14 +3444,10 @@ Personne seule ou couple ayant :
     -par personne à charge supplémentaire  328
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2023-01-01| et date_courante <= |2023-12-31|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2023-01-01| et date_courante <= |2023-12-31|:
 
   étiquette métropole
-  définition multiplicateur_majoration_r0 égal à
-    décimal de (nombre_personnes_à_charge - 6)
+  définition multiplicateur_majoration_r0 égal à décimal de (nombre_personnes_à_charge - 6)
 
   étiquette métropole
   définition abattement_forfaitaire_d823_17 égal à
@@ -3890,14 +3519,10 @@ dues à compter du 1er janvier 2023.
 # en secteur locatif repose essentiellement sur la formue des APL en secteur
 # locatif. Notamment le paramètre RO est défini
 # dans le calcul des APL pas celui des AL.
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2023-01-01| et date_courante <= |2023-12-31|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2023-01-01| et date_courante <= |2023-12-31|:
   exception métropole
   définition abattement_forfaitaire_d823_17
-  sous condition
-    selon résidence sous forme
+  sous condition selon résidence sous forme
     -- SaintPierreEtMiquelon : vrai
     -- n'importe quel : faux
   conséquence égal à
@@ -3964,15 +3589,11 @@ Personne seule ou couple ayant :
     -par personne à charge supplémentaire  311
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2022-01-01|
-  et date_courante < |2022-07-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2022-01-01|
+  et date_courante < |2022-07-01|:
 
   étiquette métropole
-  définition multiplicateur_majoration_r0 égal à
-    décimal de (nombre_personnes_à_charge - 6)
+  définition multiplicateur_majoration_r0 égal à décimal de (nombre_personnes_à_charge - 6)
 
   étiquette métropole
   définition abattement_forfaitaire_d823_17 égal à
@@ -4011,14 +3632,10 @@ a) Les plafonds de loyers visés au 2° de l'article D. 823-16 du code de la con
 dont les valeurs sont fixées à l'article 7 ;
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2022-01-01| et date_courante < |2022-07-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2022-01-01| et date_courante < |2022-07-01|:
   exception métropole
   définition multiplicateur_majoration_plafond_loyer_d823_16_2
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -4029,7 +3646,8 @@ sous condition
       -- n'importe quel : faux
     )
     et nombre_personnes_à_charge >= 6
-  conséquence égal à 5,0
+  conséquence égal à
+    5,0
 # Cette limitation à 6 personnes à charge s'applique également aux exceptions à
 # l'article 7 que sont les articles 8 et 16 de l'arrêté pour les chambres et la
 # colocation. Cependant le barème chambre ne dépend pas du nombre de personnes à
@@ -4063,14 +3681,10 @@ D. 842-6 et D. 842-15 du même code, dont les valeurs sont fixées respectivemen
 # Le montant des valeurs de l'article 9 en outre-mer est donné explicitement
 # au 3° de cet article.
 
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2022-01-01| et date_courante < |2022-07-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2022-01-01| et date_courante < |2022-07-01|:
   exception métropole
   définition multiplicateur_majoration_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -4081,16 +3695,13 @@ sous condition
       -- n'importe quel : faux
     )
     et nombre_personnes_à_charge >= 6
-  conséquence égal à 6,0
+  conséquence égal à
+    6,0
 
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2022-01-01| et date_courante < |2022-07-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2022-01-01| et date_courante < |2022-07-01|:
   exception métropole
   définition multiplicateur_majoration_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -4101,7 +3712,8 @@ sous condition
       -- n'importe quel : faux
     )
     et nombre_personnes_à_charge >= 6
-  conséquence égal à 6,0
+  conséquence égal à
+    6,0
 ```
 
 c) Le loyer de référence " LR ", dont les valeurs sont fixées à l'article 14, intervenant dans le calcul de
@@ -4109,14 +3721,10 @@ c) Le loyer de référence " LR ", dont les valeurs sont fixées à l'article 14
 code ;
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2022-01-01| et date_courante < |2022-07-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2022-01-01| et date_courante < |2022-07-01|:
   exception base
   définition multiplicateur_majoration_loyer_référence
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -4127,22 +3735,19 @@ sous condition
       -- n'importe quel : faux
     )
     et nombre_personnes_à_charge >= 6
-  conséquence égal à 5,0
+  conséquence égal à
+    5,0
 ```
 
 d) Le forfait " R0 ", visé au 5° de l'article D. 823-17 du même code, dont les valeurs sont fixées à
 l'article 15 ;
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2022-01-01| et date_courante < |2022-07-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2022-01-01| et date_courante < |2022-07-01|:
 
   exception métropole
   définition multiplicateur_majoration_r0
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -4153,22 +3758,20 @@ sous condition
       -- n'importe quel : faux
     )
     et nombre_personnes_à_charge >= 6
-  conséquence égal à 0,0
+  conséquence égal à
+    0,0
 ```
 
 e) Les mensualités plafonds visées à l'article D. 842-6 du même code, dont les valeurs sont fixées à
 l'article 33 ;
 
 ```catala
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2022-01-01| et date_courante < |2022-07-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2022-01-01| et date_courante < |2022-07-01|:
   exception
   définition calcul_plafond_mensualité_d842_6
-    de date_calcul, nombre_personnes_à_charge état avec_limitation_dom_tom
-  sous condition
-    nombre_personnes_à_charge >= 6
+    de date_calcul, nombre_personnes_à_charge
+    état avec_limitation_dom_tom
+  sous condition nombre_personnes_à_charge >= 6
     et selon résidence sous forme
     -- Guadeloupe : vrai
     -- Martinique : vrai
@@ -4185,14 +3788,10 @@ sous condition
 un ménage ayant un enfant à charge, est remplacée par " 7 742 euros " ;
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2022-01-01| et date_courante < |2022-07-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2022-01-01| et date_courante < |2022-07-01|:
   exception métropole
   définition abattement_forfaitaire_d823_17
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -4218,14 +3817,10 @@ Bénéficiaire isolé ou couple sans personne à charge                         
 Par personne supplémentaire à charge dans la limite de six personnes à charge  9,36
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2022-01-01| et date_courante < |2022-07-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2022-01-01| et date_courante < |2022-07-01|:
   étiquette base_outre_mer exception base_métropole
   définition montant_forfaitaire_charges_d823_16
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -4244,14 +3839,10 @@ sous condition
     dans
     si montant > limite alors limite sinon montant
 
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2022-01-01| et date_courante < |2022-07-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2022-01-01| et date_courante < |2022-07-01|:
   étiquette outre_mer exception copropriété
   définition montant_forfaitaire_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -4270,14 +3861,10 @@ sous condition
     dans
     si montant > limite alors limite sinon montant
 
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2022-01-01| et date_courante < |2022-07-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2022-01-01| et date_courante < |2022-07-01|:
   exception base
   définition montant_forfaitaire_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -4308,14 +3895,10 @@ Couple sans personne à charge                                             36,40
 Majoration par personne à charge dans la limite de six personnes à charge 9,36
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2022-01-01| et date_courante < |2022-07-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2022-01-01| et date_courante < |2022-07-01|:
   exception colocation_métropole
   définition montant_forfaitaire_charges_d823_16
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -4344,14 +3927,10 @@ sous condition
     dans
     si montant > limite alors limite sinon montant
 
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2022-01-01| et date_courante < |2022-07-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2022-01-01| et date_courante < |2022-07-01|:
   exception outre_mer
   définition montant_forfaitaire_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -4398,14 +3977,10 @@ Couple sans enfant                 2,99%
 6 enfants ou 6 personnes et plus   1,62%
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2022-01-01| et date_courante < |2022-07-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2022-01-01| et date_courante < |2022-07-01|:
   exception base
   définition taux_composition_familiale
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -4495,17 +4070,13 @@ Conformément au I de l’article 3 de l’arrêté du 23 septembre 2021, ces di
 pour les prestations dues à compter du 1er octobre 2021.
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2021-10-01|
-  et date_courante < |2022-07-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2021-10-01|
+  et date_courante < |2022-07-01|:
 
   # Colonne 1
   étiquette base
   définition plafond_loyer_d823_16_2
-  sous condition
-    (situation_familiale_calcul_apl sous forme PersonneSeule)
+  sous condition (situation_familiale_calcul_apl sous forme PersonneSeule)
     et nombre_personnes_à_charge = 0
   conséquence égal à
     selon zone sous forme
@@ -4516,8 +4087,7 @@ sous condition
   # Colonne 2
   étiquette base
   définition plafond_loyer_d823_16_2
-  sous condition
-    (situation_familiale_calcul_apl sous forme Couple)
+  sous condition (situation_familiale_calcul_apl sous forme Couple)
     et nombre_personnes_à_charge = 0
   conséquence égal à
     selon zone sous forme
@@ -4526,14 +4096,12 @@ sous condition
     -- Zone3 : 295,15€
 
   étiquette métropole
-  définition multiplicateur_majoration_plafond_loyer_d823_16_2 égal à
-    décimal de (nombre_personnes_à_charge - 1)
+  définition multiplicateur_majoration_plafond_loyer_d823_16_2 égal à décimal de (nombre_personnes_à_charge - 1)
 
   # Colonnes 3 et 4
   étiquette base
   définition plafond_loyer_d823_16_2
-  sous condition
-    nombre_personnes_à_charge >= 1
+  sous condition nombre_personnes_à_charge >= 1
   conséquence égal à
     selon zone sous forme
     -- Zone1 :
@@ -4588,24 +4156,19 @@ ces dispositions sont applicables pour les prestations dues à
 compter du 1er octobre 2021.
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2021-10-01|
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2021-10-01|
   et date_courante < |2022-07-01|
-  et logement_est_chambre
-:
+  et logement_est_chambre:
 
   étiquette chambre exception base
-  définition plafond_loyer_d823_16_2 égal à
-    selon zone sous forme
+  définition plafond_loyer_d823_16_2 égal à selon zone sous forme
     -- Zone1 : 268,26€
     -- Zone2 : 233,80€
     -- Zone3 : 219,13€
 
   exception chambre
   définition plafond_loyer_d823_16_2
-  sous condition
-    âgées_ou_handicap_adultes_hébergées_onéreux_particuliers
+  sous condition âgées_ou_handicap_adultes_hébergées_onéreux_particuliers
   conséquence égal à
     selon zone sous forme
     -- Zone1 : 223,55€
@@ -4637,19 +4200,14 @@ ces dispositions sont applicables pour les prestations dues à compter
 du 1er octobre 2021.
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2021-10-01|
-  et date_courante < |2022-07-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2021-10-01|
+  et date_courante < |2022-07-01|:
 
   étiquette métropole
-  définition multiplicateur_majoration_charges_d823_16 égal à
-    décimal de nombre_personnes_à_charge
+  définition multiplicateur_majoration_charges_d823_16 égal à décimal de nombre_personnes_à_charge
 
   étiquette base_métropole
-  définition montant_forfaitaire_charges_d823_16 égal à
-    54,22€ + 12,29€ * multiplicateur_majoration_charges_d823_16
+  définition montant_forfaitaire_charges_d823_16 égal à 54,22€ + 12,29€ * multiplicateur_majoration_charges_d823_16
 ```
 
 ### Article 13 | LEGIARTI000044137423 [archive]
@@ -4659,11 +4217,8 @@ La participation minimale P0 définie au 2° de l'article D. 823-17 du même cod
 défini au 2° de l'article D. 823-16 du même code et du forfait charge ou 35,39 euros.
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2021-10-01|
-  et date_courante < |2022-07-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2021-10-01|
+  et date_courante < |2022-07-01|:
   définition participation_minimale égal à
     si (loyer_éligible + montant_forfaitaire_charges_d823_16)
       * 8,5%
@@ -4704,11 +4259,8 @@ Personne seule ou couple ayant une personne à charge 2,70%
 Majoration par personne à charge                    -0,06%
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2021-10-01|
-  et date_courante < |2022-07-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2021-10-01|
+  et date_courante < |2022-07-01|:
   étiquette base
   définition taux_composition_familiale égal à
     si nombre_personnes_à_charge = 0 alors
@@ -4737,13 +4289,9 @@ RL entre le loyer retenu dans la limite du plafond L et un loyer de référence 
 RL est exprimé en pourcentage et arrondi à la deuxième décimale.
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2021-10-01|
-  et date_courante < |2022-07-01|
-:
-  définition rapport_loyers égal à
-    arrondi de ((loyer_éligible / loyer_référence) * 100,0) / 100,0
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2021-10-01|
+  et date_courante < |2022-07-01|:
+  définition rapport_loyers égal à arrondi de ((loyer_éligible / loyer_référence) * 100,0) / 100,0
 ```
 
 Pour la détermination de TL , les taux progressifs et les tranches successives de RL mentionnés
@@ -4763,11 +4311,8 @@ Si $\textrm{RL}<45\%$ Si $45\% < \textrm{RL} < 75\%$                 Si $\textrm
 $\textrm{TL}=0 \%$    $\textrm{TL}=0,45 \%\times (\textrm{RL}-45\%)$ $\textrm{TL}=0,45\%\times30 \%+0,68 \%\times(\textrm{RL}-75\%)$
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2021-10-01|
-  et date_courante < |2022-07-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2021-10-01|
+  et date_courante < |2022-07-01|:
   # Ici on choisit de mettre des >= pour inclure le résultat sur la crête
   # dans la case de droite ; nous avons bien vérifié que sur la crête le
   # résultat est le même à gauche et à droite.
@@ -4789,7 +4334,7 @@ sous condition
   définition taux_loyer_éligible
     état taux_arrondi
   égal à
-    # La troisième décimale en pourcentage est en fait la cinquième décimale
+  # La troisième décimale en pourcentage est en fait la cinquième décimale
     (arrondi de (taux_loyer_éligible * 100000,0)) / 100000,0
 ```
 
@@ -4803,15 +4348,11 @@ Personne seule ou couple ayant une personne à charge  357,80
 Majoration par personne à charge	                    52,08
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2021-10-01|
-  et date_courante < |2022-07-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2021-10-01|
+  et date_courante < |2022-07-01|:
 
   étiquette base
-  définition multiplicateur_majoration_loyer_référence égal à
-    décimal de (nombre_personnes_à_charge - 1)
+  définition multiplicateur_majoration_loyer_référence égal à décimal de (nombre_personnes_à_charge - 1)
 
   définition loyer_référence égal à
     si nombre_personnes_à_charge = 0 alors
@@ -4850,11 +4391,8 @@ charge supplémentaire               44,21  39,06  35,57
 --------------------------------------------------------
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2021-10-01|
-  et date_courante < |2022-07-01| et colocation
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2021-10-01|
+  et date_courante < |2022-07-01| et colocation:
 
   # Ici l'exception est rapportée au cas de base puisqu'on suppose
   # qu'on ne peut pas être en colocation dans un logement constitué
@@ -4862,8 +4400,7 @@ sous condition
 
   exception base
   définition plafond_loyer_d823_16_2
-  sous condition
-    (situation_familiale_calcul_apl sous forme PersonneSeule)
+  sous condition (situation_familiale_calcul_apl sous forme PersonneSeule)
     et nombre_personnes_à_charge = 0
   conséquence égal à
     selon zone sous forme
@@ -4873,8 +4410,7 @@ sous condition
 
   exception base
   définition plafond_loyer_d823_16_2
-  sous condition
-    (situation_familiale_calcul_apl sous forme Couple)
+  sous condition (situation_familiale_calcul_apl sous forme Couple)
     et nombre_personnes_à_charge = 0
   conséquence égal à
     selon zone sous forme
@@ -4883,13 +4419,11 @@ sous condition
     -- Zone3 : 221,36€
 
   étiquette métropole
-  définition multiplicateur_majoration_plafond_loyer_d823_16_2 égal à
-    décimal de (nombre_personnes_à_charge - 1)
+  définition multiplicateur_majoration_plafond_loyer_d823_16_2 égal à décimal de (nombre_personnes_à_charge - 1)
 
   exception base
   définition plafond_loyer_d823_16_2
-  sous condition
-    nombre_personnes_à_charge >= 1
+  sous condition nombre_personnes_à_charge >= 1
   conséquence égal à
     selon zone sous forme
     -- Zone1 :
@@ -4909,14 +4443,10 @@ Couple sans personne à charge	   54,22
 Majoration par personne à charge 12,29
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2021-10-01|
-  et date_courante < |2022-07-01| et colocation
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2021-10-01|
+  et date_courante < |2022-07-01| et colocation:
   étiquette colocation_métropole exception base_outre_mer
-  définition montant_forfaitaire_charges_d823_16 égal à
-    (
+  définition montant_forfaitaire_charges_d823_16 égal à (
       selon situation_familiale_calcul_apl sous forme
       -- PersonneSeule : 27,10€
       -- Couple : 54,22€
@@ -4946,15 +4476,11 @@ dispositions sont applicables pour les prestations dues à compter
 du 1er octobre 2021.
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementAccessionPropriété
-sous condition
-  date_courante >= |2021-10-01|
-  et date_courante < |2022-07-01|
-:
+champ d'application CalculAidePersonnaliséeLogementAccessionPropriété sous condition date_courante >= |2021-10-01|
+  et date_courante < |2022-07-01|:
 
   étiquette base
-  définition montant_forfaitaire_charges_d832_10 égal à
-    54,22 € + 12,29 € * (décimal de nombre_personnes_à_charge)
+  définition montant_forfaitaire_charges_d832_10 égal à 54,22 € + 12,29 € * (décimal de nombre_personnes_à_charge)
 ```
 
 ### Article 24 | LEGIARTI000044137409 [archive]
@@ -4964,11 +4490,8 @@ Dans le cas des copropriétaires prévus à l'article D. 832-16 du même code :
 1° Les plafonds de mensualités sont fixés à 75 % des plafonds de mensualités mentionnés aux articles 17 et 18 ;
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementAccessionPropriété
-sous condition
-  date_courante >= |2021-10-01|
-  et date_courante < |2022-07-01|
-:
+champ d'application CalculAidePersonnaliséeLogementAccessionPropriété sous condition date_courante >= |2021-10-01|
+  et date_courante < |2022-07-01|:
   définition plafond_mensualité_d832_10_3
     état copropriétaires
   égal à
@@ -4987,15 +4510,11 @@ Couple sans personne à charge	   54,22
 Majoration par personne à charge 12,29
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementAccessionPropriété
-sous condition
-  date_courante >= |2021-10-01|
-  et date_courante < |2022-07-01|
-:
+champ d'application CalculAidePersonnaliséeLogementAccessionPropriété sous condition date_courante >= |2021-10-01|
+  et date_courante < |2022-07-01|:
   exception base
   définition montant_forfaitaire_charges_d832_10
-  sous condition
-    copropriété
+  sous condition copropriété
   conséquence égal à
     (
       selon situation_familiale_calcul_apl sous forme
@@ -5029,13 +4548,9 @@ Conformément au I de l’article 3 de l’arrêté du 23 septembre 2021, ces di
 pour les prestations dues à compter du 1er octobre 2021.
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementFoyer
-sous condition
-  date_courante >= |2021-10-01|
-  et date_courante < |2022-07-01|
-:
-  définition plafond_équivalence_loyer_éligible égal à
-    selon zone sous forme
+champ d'application CalculAidePersonnaliséeLogementFoyer sous condition date_courante >= |2021-10-01|
+  et date_courante < |2022-07-01|:
+  définition plafond_équivalence_loyer_éligible égal à selon zone sous forme
     -- Zone1 :
       (
         si nombre_personnes_à_charge = 0 alors
@@ -5104,15 +4619,11 @@ Conformément au I de l’article 3 de l’arrêté du 23 septembre 2021, ces di
 les prestations dues à compter du 1er octobre 2021.
 
 ```catala
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2021-10-01|
-  et date_courante < |2022-07-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2021-10-01|
+  et date_courante < |2022-07-01|:
 
   étiquette métropole
-  définition multiplicateur_majoration_charges égal à
-    décimal de nombre_personnes_à_charge
+  définition multiplicateur_majoration_charges égal à décimal de nombre_personnes_à_charge
 
   étiquette base
   définition montant_forfaitaire_charges égal à
@@ -5127,16 +4638,13 @@ Dans le cas des copropriétaires prévus à l'article D. 842-10 du même code :
 1° Les plafonds de mensualités sont fixés à 75 % des plafonds de mensualités mentionnés à l'article 33 ;
 
 ```catala
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2021-10-01|
-  et date_courante < |2022-07-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2021-10-01|
+  et date_courante < |2022-07-01|:
   exception
   définition calcul_plafond_mensualité_d842_6
-    de date_calcul, nombre_personnes_à_charge état avec_copropriété
-  sous condition
-    copropriété
+    de date_calcul, nombre_personnes_à_charge
+    état avec_copropriété
+  sous condition copropriété
   conséquence égal à
     (
       calcul_plafond_mensualité_d842_6 de
@@ -5155,15 +4663,11 @@ Couple sans personne à charge                            54,22
 Majoration par personne à charge                         12,29
 
 ```catala
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2021-10-01|
-  et date_courante < |2022-07-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2021-10-01|
+  et date_courante < |2022-07-01|:
   étiquette copropriété exception base
   définition montant_forfaitaire_charges
-  sous condition
-    copropriété
+  sous condition copropriété
   conséquence égal à
     (
       selon situation_familiale_calcul_apl sous forme
@@ -5198,15 +4702,11 @@ Conformément au I de l’article 3 de l’arrêté du 23 septembre 2021, ces di
 sont applicables pour les prestations dues à compter du 1er octobre 2021.
 
 ```catala
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2021-10-01|
-  et date_courante < |2022-07-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2021-10-01|
+  et date_courante < |2022-07-01|:
 
   étiquette métropole
-  définition multiplicateur_majoration_charges égal à
-    décimal de nombre_personnes_à_charge
+  définition multiplicateur_majoration_charges égal à décimal de nombre_personnes_à_charge
 
   étiquette base
   définition montant_forfaitaire_charges égal à
@@ -5226,14 +4726,10 @@ a) 84,14 euros lorsqu'il s'agit d'une personne seule ;
 b) 131,00 euros lorsqu'il s'agit d'un couple ;
 
 ```catala
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2021-10-01|
-  et date_courante < |2022-07-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2021-10-01|
+  et date_courante < |2022-07-01|:
   définition équivalence_loyer
-  sous condition
-    catégorie_équivalence_loyer_d842_16 sous forme ÉtudiantLogéEnChambreCROUS
+  sous condition catégorie_équivalence_loyer_d842_16 sous forme ÉtudiantLogéEnChambreCROUS
   conséquence égal à
     selon situation_familiale_calcul_apl sous forme
     -- PersonneSeule : 84,14 €
@@ -5247,14 +4743,10 @@ a) 170,12 euros lorsqu'il s'agit d'une personne seule ;
 b) 264,40 euros lorsqu'il s'agit d'un couple ;
 
 ```catala
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2021-10-01|
-  et date_courante < |2022-07-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2021-10-01|
+  et date_courante < |2022-07-01|:
   définition équivalence_loyer
-  sous condition
-    catégorie_équivalence_loyer_d842_16 sous forme ÉtudiantLogéEnChambreCROUSRéhabilitée
+  sous condition catégorie_équivalence_loyer_d842_16 sous forme ÉtudiantLogéEnChambreCROUSRéhabilitée
   conséquence égal à
     selon situation_familiale_calcul_apl sous forme
     -- PersonneSeule : 170,12 €
@@ -5268,14 +4760,10 @@ a) 206,40 euros lorsqu'il s'agit d'une personne seule ;
 b) 320,73 euros lorsqu'il s'agit d'un couple ;
 
 ```catala
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2021-10-01|
-  et date_courante < |2022-07-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2021-10-01|
+  et date_courante < |2022-07-01|:
   définition équivalence_loyer
-  sous condition
-    catégorie_équivalence_loyer_d842_16 sous forme PersonnesÂgéesSelon3DeD842_16
+  sous condition catégorie_équivalence_loyer_d842_16 sous forme PersonnesÂgéesSelon3DeD842_16
   conséquence égal à
     selon situation_familiale_calcul_apl sous forme
     -- PersonneSeule : 206,40 €
@@ -5289,14 +4777,10 @@ a) 170,12 euros lorsqu'il s'agit d'une personne seule ;
 b) 264,40 euros lorsqu'il s'agit d'un couple.
 
 ```catala
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2021-10-01|
-  et date_courante < |2022-07-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2021-10-01|
+  et date_courante < |2022-07-01|:
   définition équivalence_loyer
-  sous condition
-    catégorie_équivalence_loyer_d842_16 sous forme AutresPersonnes
+  sous condition catégorie_équivalence_loyer_d842_16 sous forme AutresPersonnes
   conséquence égal à
     selon situation_familiale_calcul_apl sous forme
     -- PersonneSeule : 170,12 €
@@ -5318,14 +4802,10 @@ a) Les plafonds de loyers visés au 2° de l'article D. 823-16 du code de la con
 dont les valeurs sont fixées à l'article 7 ;
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2021-10-01| et date_courante < |2022-01-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2021-10-01| et date_courante < |2022-01-01|:
   exception métropole
   définition multiplicateur_majoration_plafond_loyer_d823_16_2
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -5336,7 +4816,8 @@ sous condition
       -- n'importe quel : faux
     )
     et nombre_personnes_à_charge >= 6
-  conséquence égal à 5,0
+  conséquence égal à
+    5,0
 # Cette limitation à 6 personnes à charge s'applique également aux exceptions à
 # l'article 7 que sont les articles 8 et 16 de l'arrêté pour les chambres et la
 # colocation. Cependant le barème chambre ne dépend pas du nombre de personnes à
@@ -5370,14 +4851,10 @@ D. 842-6 et D. 842-15 du même code, dont les valeurs sont fixées respectivemen
 # Le montant des valeurs de l'article 9 en outre-mer est donné explicitement
 # au 3° de cet article.
 
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2021-10-01| et date_courante < |2022-01-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2021-10-01| et date_courante < |2022-01-01|:
   exception métropole
   définition multiplicateur_majoration_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -5388,16 +4865,13 @@ sous condition
       -- n'importe quel : faux
     )
     et nombre_personnes_à_charge >= 6
-  conséquence égal à 6,0
+  conséquence égal à
+    6,0
 
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2021-10-01| et date_courante < |2022-01-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2021-10-01| et date_courante < |2022-01-01|:
   exception métropole
   définition multiplicateur_majoration_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -5408,7 +4882,8 @@ sous condition
       -- n'importe quel : faux
     )
     et nombre_personnes_à_charge >= 6
-  conséquence égal à 6,0
+  conséquence égal à
+    6,0
 ```
 
 c) Le loyer de référence " LR ", dont les valeurs sont fixées à l'article 14, intervenant dans le calcul
@@ -5416,14 +4891,10 @@ de " TL ", terme du taux de la participation personnelle (" Tp ") visé au 3° d
 code ;
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2021-10-01| et date_courante < |2022-01-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2021-10-01| et date_courante < |2022-01-01|:
   exception base
   définition multiplicateur_majoration_loyer_référence
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -5434,21 +4905,18 @@ sous condition
       -- n'importe quel : faux
     )
     et nombre_personnes_à_charge >= 6
-  conséquence égal à 5,0
+  conséquence égal à
+    5,0
 ```
 
 d) Le forfait " R0 ", visé au 5° de l'article D. 823-17 du même code, dont les valeurs sont fixées à
 l'article 15 ;
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2021-10-01| et date_courante < |2022-01-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2021-10-01| et date_courante < |2022-01-01|:
   exception métropole
   définition multiplicateur_majoration_r0
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -5459,22 +4927,20 @@ sous condition
       -- n'importe quel : faux
     )
     et nombre_personnes_à_charge >= 6
-  conséquence égal à 0,0
+  conséquence égal à
+    0,0
 ```
 
 e) Les mensualités plafonds visées à l'article D. 842-6 du même code, dont les valeurs sont fixées à
 l'article 33 ;
 
 ```catala
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2021-10-01| et date_courante < |2022-01-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2021-10-01| et date_courante < |2022-01-01|:
   exception
   définition calcul_plafond_mensualité_d842_6
-    de date_calcul, nombre_personnes_à_charge état avec_limitation_dom_tom
-  sous condition
-    nombre_personnes_à_charge >= 6
+    de date_calcul, nombre_personnes_à_charge
+    état avec_limitation_dom_tom
+  sous condition nombre_personnes_à_charge >= 6
     et selon résidence sous forme
     -- Guadeloupe : vrai
     -- Martinique : vrai
@@ -5491,14 +4957,10 @@ sous condition
 pour un ménage ayant un enfant à charge, est remplacée par " 7 584 euros " ;
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2021-10-01| et date_courante < |2022-01-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2021-10-01| et date_courante < |2022-01-01|:
   étiquette article_46 exception métropole
   définition abattement_forfaitaire_d823_17
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -5524,14 +4986,10 @@ Bénéficiaire isolé ou couple sans personne à charge                         
 Par personne supplémentaire à charge dans la limite de six personnes à charge 9,36
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2021-10-01| et date_courante < |2022-01-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2021-10-01| et date_courante < |2022-01-01|:
   étiquette base_outre_mer exception base_métropole
   définition montant_forfaitaire_charges_d823_16
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -5550,14 +5008,10 @@ sous condition
     dans
     si montant > limite alors limite sinon montant
 
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2021-10-01| et date_courante < |2022-01-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2021-10-01| et date_courante < |2022-01-01|:
   étiquette outre_mer exception copropriété
   définition montant_forfaitaire_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -5576,14 +5030,10 @@ sous condition
     dans
     si montant > limite alors limite sinon montant
 
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2021-10-01| et date_courante < |2022-01-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2021-10-01| et date_courante < |2022-01-01|:
   exception base
   définition montant_forfaitaire_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -5614,14 +5064,10 @@ Couple sans personne à charge                                              36,4
 Majoration par personne à charge dans la limite de six personnes à charge  9,36
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2021-10-01| et date_courante < |2022-01-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2021-10-01| et date_courante < |2022-01-01|:
   exception colocation_métropole
   définition montant_forfaitaire_charges_d823_16
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -5650,14 +5096,10 @@ sous condition
     dans
     si montant > limite alors limite sinon montant
 
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2021-10-01| et date_courante < |2022-01-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2021-10-01| et date_courante < |2022-01-01|:
   exception outre_mer
   définition montant_forfaitaire_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -5703,14 +5145,10 @@ Couple sans enfant                2,99%
 6 enfants ou 6 personnes et plus  1,62%
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2021-10-01| et date_courante < |2022-01-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2021-10-01| et date_courante < |2022-01-01|:
   exception base
   définition taux_composition_familiale
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -5769,17 +5207,13 @@ ces dispositions sont applicables pour les prestations dues à compter du 1er
 octobre 2020.
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante < |2021-10-01|
-  et date_courante >= |2020-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante < |2021-10-01|
+  et date_courante >= |2020-10-01|:
 
   # Colonne 1
   étiquette base
   définition plafond_loyer_d823_16_2
-  sous condition
-    (situation_familiale_calcul_apl sous forme PersonneSeule)
+  sous condition (situation_familiale_calcul_apl sous forme PersonneSeule)
     et nombre_personnes_à_charge = 0
   conséquence égal à
     selon zone sous forme
@@ -5790,8 +5224,7 @@ sous condition
   # Colonne 2
   étiquette base
   définition plafond_loyer_d823_16_2
-  sous condition
-    (situation_familiale_calcul_apl sous forme Couple)
+  sous condition (situation_familiale_calcul_apl sous forme Couple)
     et nombre_personnes_à_charge = 0
   conséquence égal à
     selon zone sous forme
@@ -5800,14 +5233,12 @@ sous condition
     -- Zone3 : 293,92€
 
   étiquette métropole
-  définition multiplicateur_majoration_plafond_loyer_d823_16_2 égal à
-    décimal de (nombre_personnes_à_charge - 1)
+  définition multiplicateur_majoration_plafond_loyer_d823_16_2 égal à décimal de (nombre_personnes_à_charge - 1)
 
   # Colonnes 3 et 4
   étiquette base
   définition plafond_loyer_d823_16_2
-  sous condition
-    nombre_personnes_à_charge >= 1
+  sous condition nombre_personnes_à_charge >= 1
   conséquence égal à
     selon zone sous forme
     -- Zone1 :
@@ -5861,24 +5292,19 @@ Conformément à l’article 3, I de l’arrêté du 25 septembre 2020, ces disp
 sont applicables pour les prestations dues à compter du 1er octobre 2020.
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante < |2021-10-01|
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante < |2021-10-01|
   et date_courante >= |2020-10-01|
-  et logement_est_chambre
-:
+  et logement_est_chambre:
 
   étiquette chambre exception base
-  définition plafond_loyer_d823_16_2 égal à
-    selon zone sous forme
+  définition plafond_loyer_d823_16_2 égal à selon zone sous forme
     -- Zone1 : 267,14€
     -- Zone2 : 232,82€
     -- Zone3 : 218,21€
 
   exception chambre
   définition plafond_loyer_d823_16_2
-  sous condition
-    âgées_ou_handicap_adultes_hébergées_onéreux_particuliers
+  sous condition âgées_ou_handicap_adultes_hébergées_onéreux_particuliers
   conséquence égal à
     selon zone sous forme
     -- Zone1 : 222,62€
@@ -5910,19 +5336,14 @@ ces dispositions sont applicables pour les prestations dues à
 compter du 1er octobre 2020.
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante < |2021-10-01|
-  et date_courante >= |2020-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante < |2021-10-01|
+  et date_courante >= |2020-10-01|:
 
   étiquette métropole
-  définition multiplicateur_majoration_charges_d823_16 égal à
-    décimal de nombre_personnes_à_charge
+  définition multiplicateur_majoration_charges_d823_16 égal à décimal de nombre_personnes_à_charge
 
   étiquette base_métropole
-  définition montant_forfaitaire_charges_d823_16 égal à
-    53,99€ + 12,24€ * multiplicateur_majoration_charges_d823_16
+  définition montant_forfaitaire_charges_d823_16 égal à 53,99€ + 12,24€ * multiplicateur_majoration_charges_d823_16
 ```
 
 ### Article 13 | LEGIARTI000042378442 [archive]
@@ -5932,11 +5353,8 @@ La participation minimale P0 définie au 2° de l'article D. 823-17 du même cod
 défini au 2° de l'article D. 823-16 du même code et du forfait charge ou 35,24 euros.
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante < |2021-10-01|
-  et date_courante >= |2020-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante < |2021-10-01|
+  et date_courante >= |2020-10-01|:
   définition participation_minimale égal à
     si (loyer_éligible + montant_forfaitaire_charges_d823_16)
       * 8,5%
@@ -5978,11 +5396,8 @@ Personne seule ou couple ayant une personne à charge 2,70%
 Majoration par personne à charge	                   -0,06%
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2020-10-01|
-  et date_courante < |2021-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2020-10-01|
+  et date_courante < |2021-10-01|:
   étiquette base
   définition taux_composition_familiale égal à
     si nombre_personnes_à_charge = 0 alors
@@ -6011,13 +5426,9 @@ RL entre le loyer retenu dans la limite du plafond L et un loyer de référence 
 RL est exprimé en pourcentage et arrondi à la deuxième décimale.
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2020-10-01|
-  et date_courante < |2021-10-01|
-:
-  définition rapport_loyers égal à
-    arrondi de ((loyer_éligible / loyer_référence) * 100,0) / 100,0
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2020-10-01|
+  et date_courante < |2021-10-01|:
+  définition rapport_loyers égal à arrondi de ((loyer_éligible / loyer_référence) * 100,0) / 100,0
 ```
 
 Pour la détermination de TL , les taux progressifs et les tranches successives de RL mentionnés
@@ -6037,11 +5448,8 @@ Si $\text{RL}<45\%$ Si $45\% < \text{RL} < 75\%$               Si $\text{RL} >75
 $\text{TL}=0 \%$    $\text{TL}=0,45 \%\times (\text{RL}-45\%)$ $\text{TL}=0,45\%\times30 \%+0,68 \%\times(\text{RL}-75\%)$
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2020-10-01|
-  et date_courante < |2021-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2020-10-01|
+  et date_courante < |2021-10-01|:
   définition taux_loyer_éligible
     état formule
   égal à
@@ -6060,7 +5468,7 @@ sous condition
   définition taux_loyer_éligible
     état taux_arrondi
   égal à
-    # La troisième décimale en pourcentage est en fait la cinquième décimale
+  # La troisième décimale en pourcentage est en fait la cinquième décimale
     (arrondi de (taux_loyer_éligible * 100000,0)) / 100000,0
 ```
 
@@ -6074,15 +5482,11 @@ Personne seule ou couple ayant une personne à charge  356,3
 Majoration par personne à charge	                    51,86
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2020-10-01|
-  et date_courante < |2021-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2020-10-01|
+  et date_courante < |2021-10-01|:
 
   étiquette base
-  définition multiplicateur_majoration_loyer_référence égal à
-    décimal de (nombre_personnes_à_charge - 1)
+  définition multiplicateur_majoration_loyer_référence égal à décimal de (nombre_personnes_à_charge - 1)
 
   définition loyer_référence égal à
     si nombre_personnes_à_charge = 0 alors
@@ -6123,16 +5527,12 @@ charge supplémentaire              44,03  38,90  35,42
 --------------------------------------------------------
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante < |2021-10-01|
-  et date_courante >= |2020-10-01| et colocation
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante < |2021-10-01|
+  et date_courante >= |2020-10-01| et colocation:
 
   exception base
   définition plafond_loyer_d823_16_2
-  sous condition
-    (situation_familiale_calcul_apl sous forme PersonneSeule)
+  sous condition (situation_familiale_calcul_apl sous forme PersonneSeule)
     et nombre_personnes_à_charge = 0
   conséquence égal à
     selon zone sous forme
@@ -6142,8 +5542,7 @@ sous condition
 
   exception base
   définition plafond_loyer_d823_16_2
-  sous condition
-    (situation_familiale_calcul_apl sous forme Couple)
+  sous condition (situation_familiale_calcul_apl sous forme Couple)
     et nombre_personnes_à_charge = 0
   conséquence égal à
     selon zone sous forme
@@ -6152,13 +5551,11 @@ sous condition
     -- Zone3 : 220,44€
 
   étiquette métropole
-  définition multiplicateur_majoration_plafond_loyer_d823_16_2 égal à
-    décimal de (nombre_personnes_à_charge - 1)
+  définition multiplicateur_majoration_plafond_loyer_d823_16_2 égal à décimal de (nombre_personnes_à_charge - 1)
 
   exception base
   définition plafond_loyer_d823_16_2
-  sous condition
-    nombre_personnes_à_charge >= 1
+  sous condition nombre_personnes_à_charge >= 1
   conséquence égal à
     selon zone sous forme
     -- Zone1 :
@@ -6178,14 +5575,10 @@ Couple sans personne à charge	   53,99
 Majoration par personne à charge 12,24
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante < |2021-10-01|
-  et date_courante >= |2020-10-01| et colocation
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante < |2021-10-01|
+  et date_courante >= |2020-10-01| et colocation:
   étiquette colocation_métropole exception base_outre_mer
-  définition montant_forfaitaire_charges_d823_16 égal à
-    (
+  définition montant_forfaitaire_charges_d823_16 égal à (
       selon situation_familiale_calcul_apl sous forme
       -- PersonneSeule : 26,99€
       -- Couple : 53,99€
@@ -6216,15 +5609,11 @@ Conformément à l’article 3, I de l’arrêté du 25 septembre 2020, ces disp
 sont applicables pour les prestations dues à compter du 1er octobre 2020.
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementAccessionPropriété
-sous condition
-  date_courante < |2021-10-01|
-  et date_courante >= |2020-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementAccessionPropriété sous condition date_courante < |2021-10-01|
+  et date_courante >= |2020-10-01|:
 
   étiquette base
-  définition montant_forfaitaire_charges_d832_10 égal à
-    53,99 € + 12,24 € * (décimal de nombre_personnes_à_charge)
+  définition montant_forfaitaire_charges_d832_10 égal à 53,99 € + 12,24 € * (décimal de nombre_personnes_à_charge)
 ```
 
 ### Article 24 | LEGIARTI000042378430 [archive]
@@ -6234,11 +5623,8 @@ Dans le cas des copropriétaires prévus à l'article D. 832-16 du même code :
 1° Les plafonds de mensualités sont fixés à 75 % des plafonds de mensualités mentionnés aux articles 17 et 18 ;
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementAccessionPropriété
-sous condition
-  date_courante < |2021-10-01|
-  et date_courante >= |2020-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementAccessionPropriété sous condition date_courante < |2021-10-01|
+  et date_courante >= |2020-10-01|:
   définition plafond_mensualité_d832_10_3
     état copropriétaires
   égal à
@@ -6257,15 +5643,11 @@ Couple sans personne à charge	   53,99
 Majoration par personne à charge 12,24
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementAccessionPropriété
-sous condition
-  date_courante < |2021-10-01|
-  et date_courante >= |2020-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementAccessionPropriété sous condition date_courante < |2021-10-01|
+  et date_courante >= |2020-10-01|:
   exception base
   définition montant_forfaitaire_charges_d832_10
-  sous condition
-    copropriété
+  sous condition copropriété
   conséquence égal à
     (
       selon situation_familiale_calcul_apl sous forme
@@ -6300,12 +5682,8 @@ Conformément à l’article 3, I de l’arrêté du 25 septembre 2020, ces disp
 sont applicables pour les prestations dues à compter du 1er octobre 2020.
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementFoyer
-sous condition
-  date_courante < |2021-10-01| et date_courante >= |2020-10-01|
-:
-  définition plafond_équivalence_loyer_éligible égal à
-    selon zone sous forme
+champ d'application CalculAidePersonnaliséeLogementFoyer sous condition date_courante < |2021-10-01| et date_courante >= |2020-10-01|:
+  définition plafond_équivalence_loyer_éligible égal à selon zone sous forme
     -- Zone1 :
       (
         si nombre_personnes_à_charge = 0 alors
@@ -6373,11 +5751,8 @@ NOTA : Conformément à l’article 3, I de l’arrêté du 25 septembre 2020, c
 applicables pour les prestations dues à compter du 1er octobre 2020.
 
 ```catala
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2020-10-01|
-  et date_courante < |2021-10-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2020-10-01|
+  et date_courante < |2021-10-01|:
   étiquette base
   définition montant_forfaitaire_charges égal à
     si nombre_personnes_à_charge = 0 alors 53,99 €
@@ -6399,16 +5774,13 @@ Dans le cas des copropriétaires prévus à l'article D. 842-10 du même code :
 l'article 33 ;
 
 ```catala
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2020-10-01|
-  et date_courante < |2021-10-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2020-10-01|
+  et date_courante < |2021-10-01|:
   exception
   définition calcul_plafond_mensualité_d842_6
-    de date_calcul, nombre_personnes_à_charge état avec_copropriété
-  sous condition
-    copropriété
+    de date_calcul, nombre_personnes_à_charge
+    état avec_copropriété
+  sous condition copropriété
   conséquence égal à
     (
       calcul_plafond_mensualité_d842_6 de
@@ -6427,15 +5799,11 @@ Couple sans personne à charge     53,99
 Majoration par personne à charge  12,24
 
 ```catala
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2020-10-01|
-  et date_courante < |2021-10-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2020-10-01|
+  et date_courante < |2021-10-01|:
   étiquette copropriété exception base
   définition montant_forfaitaire_charges
-  sous condition
-    copropriété
+  sous condition copropriété
   conséquence égal à
     (
       selon situation_familiale_calcul_apl sous forme
@@ -6464,11 +5832,8 @@ Bénéficiaire isolé ou couple sans personne à charge 53,99
 Par personne supplémentaire à charge                12,24
 
 ```catala
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2020-10-01|
-  et date_courante < |2021-10-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2020-10-01|
+  et date_courante < |2021-10-01|:
   étiquette base
   définition montant_forfaitaire_charges égal à
     si nombre_personnes_à_charge = 0 alors 53,99 €
@@ -6497,14 +5862,10 @@ a) 83,79 euros lorsqu'il s'agit d'une personne seule ;
 b) 130,45 euros lorsqu'il s'agit d'un couple ;
 
 ```catala
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2020-10-01|
-  et date_courante < |2021-10-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2020-10-01|
+  et date_courante < |2021-10-01|:
   définition équivalence_loyer
-  sous condition
-    catégorie_équivalence_loyer_d842_16 sous forme ÉtudiantLogéEnChambreCROUS
+  sous condition catégorie_équivalence_loyer_d842_16 sous forme ÉtudiantLogéEnChambreCROUS
   conséquence égal à
     selon situation_familiale_calcul_apl sous forme
     -- PersonneSeule : 83,79 €
@@ -6518,14 +5879,10 @@ a) 169,41 euros lorsqu'il s'agit d'une personne seule ;
 b) 263,29 euros lorsqu'il s'agit d'un couple ;
 
 ```catala
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2020-10-01|
-  et date_courante < |2021-10-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2020-10-01|
+  et date_courante < |2021-10-01|:
   définition équivalence_loyer
-  sous condition
-    catégorie_équivalence_loyer_d842_16 sous forme ÉtudiantLogéEnChambreCROUSRéhabilitée
+  sous condition catégorie_équivalence_loyer_d842_16 sous forme ÉtudiantLogéEnChambreCROUSRéhabilitée
   conséquence égal à
     selon situation_familiale_calcul_apl sous forme
     -- PersonneSeule : 169,41 €
@@ -6539,14 +5896,10 @@ a) 205,54 euros lorsqu'il s'agit d'une personne seule ;
 b) 319,39 euros lorsqu'il s'agit d'un couple ;
 
 ```catala
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2020-10-01|
-  et date_courante < |2021-10-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2020-10-01|
+  et date_courante < |2021-10-01|:
   définition équivalence_loyer
-  sous condition
-    catégorie_équivalence_loyer_d842_16 sous forme PersonnesÂgéesSelon3DeD842_16
+  sous condition catégorie_équivalence_loyer_d842_16 sous forme PersonnesÂgéesSelon3DeD842_16
   conséquence égal à
     selon situation_familiale_calcul_apl sous forme
     -- PersonneSeule : 205,54 €
@@ -6560,14 +5913,10 @@ a) 169,41 euros lorsqu'il s'agit d'une personne seule ;
 b) 263,29 euros lorsqu'il s'agit d'un couple.
 
 ```catala
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2020-10-01|
-  et date_courante < |2021-10-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2020-10-01|
+  et date_courante < |2021-10-01|:
   définition équivalence_loyer
-  sous condition
-    catégorie_équivalence_loyer_d842_16 sous forme AutresPersonnes
+  sous condition catégorie_équivalence_loyer_d842_16 sous forme AutresPersonnes
   conséquence égal à
     selon situation_familiale_calcul_apl sous forme
     -- PersonneSeule : 169,41 €
@@ -6590,14 +5939,10 @@ a) Les plafonds de loyers visés au 2° de l'article D. 823-16 du code de la con
 l'habitation , dont les valeurs sont fixées à l'article 7 ;
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2020-10-01| et date_courante < |2021-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2020-10-01| et date_courante < |2021-10-01|:
   exception métropole
   définition multiplicateur_majoration_plafond_loyer_d823_16_2
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -6608,7 +5953,8 @@ sous condition
       -- n'importe quel : faux
     )
     et nombre_personnes_à_charge >= 6
-  conséquence égal à 5,0
+  conséquence égal à
+    5,0
 # Cette limitation à 6 personnes à charge s'applique également aux exceptions à
 # l'article 7 que sont les articles 8 et 16 de l'arrêté pour les chambres et la
 # colocation. Cependant le barème chambre ne dépend pas du nombre de personnes à
@@ -6643,14 +5989,10 @@ articles 9, 34 et 40 ;
 # Le montant des valeurs de l'article 9 en outre-mer est donné explicitement
 # au 3° de cet article.
 
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2020-10-01| et date_courante < |2021-10-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2020-10-01| et date_courante < |2021-10-01|:
   exception métropole
   définition multiplicateur_majoration_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -6661,16 +6003,13 @@ sous condition
       -- n'importe quel : faux
     )
     et nombre_personnes_à_charge >= 6
-  conséquence égal à 6,0
+  conséquence égal à
+    6,0
 
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2020-10-01| et date_courante < |2021-10-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2020-10-01| et date_courante < |2021-10-01|:
   exception métropole
   définition multiplicateur_majoration_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -6681,7 +6020,8 @@ sous condition
       -- n'importe quel : faux
     )
     et nombre_personnes_à_charge >= 6
-  conséquence égal à 6,0
+  conséquence égal à
+    6,0
 ```
 
 c) Le loyer de référence " LR ", dont les valeurs sont fixées à l'article 14, intervenant dans
@@ -6689,14 +6029,10 @@ le calcul de " TL ", terme du taux de la participation personnelle (" Tp ") vis�
 D. 823-17 du même code ;
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2020-10-01| et date_courante < |2021-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2020-10-01| et date_courante < |2021-10-01|:
   exception base
   définition multiplicateur_majoration_loyer_référence
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -6707,21 +6043,18 @@ sous condition
       -- n'importe quel : faux
     )
     et nombre_personnes_à_charge >= 6
-  conséquence égal à 5,0
+  conséquence égal à
+    5,0
 ```
 
 d) Le forfait " R0 ", visé au 5° de l'article D. 823-17 du même code, dont les valeurs sont
 fixées à l'article 15 ;
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2020-10-01| et date_courante < |2021-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2020-10-01| et date_courante < |2021-10-01|:
   exception métropole
   définition multiplicateur_majoration_r0
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -6732,22 +6065,20 @@ sous condition
       -- n'importe quel : faux
     )
     et nombre_personnes_à_charge >= 6
-  conséquence égal à 0,0
+  conséquence égal à
+    0,0
 ```
 
 e) Les mensualités plafonds visées à l'article D. 842-6 du même code, dont les valeurs sont
 fixées à l'article 33 ;
 
 ```catala
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2020-10-01| et date_courante < |2021-10-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2020-10-01| et date_courante < |2021-10-01|:
   exception
   définition calcul_plafond_mensualité_d842_6
-    de date_calcul, nombre_personnes_à_charge état avec_limitation_dom_tom
-  sous condition
-    nombre_personnes_à_charge >= 6
+    de date_calcul, nombre_personnes_à_charge
+    état avec_limitation_dom_tom
+  sous condition nombre_personnes_à_charge >= 6
     et selon résidence sous forme
     -- Guadeloupe : vrai
     -- Martinique : vrai
@@ -6764,14 +6095,10 @@ sous condition
 code, pour un ménage ayant un enfant à charge, est remplacée par " 7 584 euros " ;
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2020-10-01| et date_courante < |2021-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2020-10-01| et date_courante < |2021-10-01|:
   étiquette article_46 exception métropole
   définition abattement_forfaitaire_d823_17
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -6798,14 +6125,10 @@ Bénéficiaire isolé ou couple sans personne à charge                         
 Par personne supplémentaire à charge dans la limite de six personnes à charge  9,32
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2020-10-01| et date_courante < |2021-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2020-10-01| et date_courante < |2021-10-01|:
   étiquette base_outre_mer exception base_métropole
   définition montant_forfaitaire_charges_d823_16
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -6824,14 +6147,10 @@ sous condition
     dans
     si montant > limite alors limite sinon montant
 
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2020-10-01| et date_courante < |2021-10-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2020-10-01| et date_courante < |2021-10-01|:
   étiquette outre_mer exception copropriété
   définition montant_forfaitaire_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -6850,14 +6169,10 @@ sous condition
     dans
     si montant > limite alors limite sinon montant
 
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2020-10-01| et date_courante < |2021-10-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2020-10-01| et date_courante < |2021-10-01|:
   exception base
   définition montant_forfaitaire_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -6888,14 +6203,10 @@ Couple sans personne à charge                                               36,
 Majoration par personne à charge dans la limite de six personnes à charge   9,32
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2020-10-01| et date_courante < |2021-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2020-10-01| et date_courante < |2021-10-01|:
   exception colocation_métropole
   définition montant_forfaitaire_charges_d823_16
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -6924,14 +6235,10 @@ sous condition
     dans
     si montant > limite alors limite sinon montant
 
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2020-10-01| et date_courante < |2021-10-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2020-10-01| et date_courante < |2021-10-01|:
   exception outre_mer
   définition montant_forfaitaire_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -6978,14 +6285,10 @@ Couple sans enfant                2,99%
 6 enfants ou 6 personnes et plus  1,62%
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2020-10-01| et date_courante < |2021-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2020-10-01| et date_courante < |2021-10-01|:
   exception base
   définition taux_composition_familiale
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -7105,10 +6408,7 @@ Personne seule ou couple ayant :
 -six personnes à charge ou plus        9 139
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2021-01-01| et date_courante < |2022-01-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2021-01-01| et date_courante < |2022-01-01|:
   exception article_46
   # Normalement la règle suivante aurait du être une exception à l'étiquette
   # "métropole". Cependant, la version de l'article 46 de l'arrêté du 27
@@ -7119,8 +6419,7 @@ sous condition
   # comme une exception au tableau de l'article 46 afin d'éviter le conflit
   # entre deux règles qui s'activent en même temps.
   définition abattement_forfaitaire_d823_17
-  sous condition
-    résidence sous forme Mayotte
+  sous condition résidence sous forme Mayotte
   conséquence égal à
     si nombre_personnes_à_charge = 0 alors
       selon situation_familiale_calcul_apl sous forme
@@ -7165,15 +6464,11 @@ Personne seule ou couple ayant :
     -par personne à charge supplémentaire  305
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante < |2022-01-01|
-  et date_courante >= |2020-01-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante < |2022-01-01|
+  et date_courante >= |2020-01-01|:
 
   étiquette métropole
-  définition multiplicateur_majoration_r0 égal à
-    décimal de (nombre_personnes_à_charge - 6)
+  définition multiplicateur_majoration_r0 égal à décimal de (nombre_personnes_à_charge - 6)
 
   étiquette métropole
   définition abattement_forfaitaire_d823_17 égal à
@@ -7225,14 +6520,10 @@ a) Les plafonds de loyers visés au 2° de l'article D. 823-16 du code de la con
 de l'habitation , dont les valeurs sont fixées à l'article 7 ;
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2020-01-01| et date_courante < |2020-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2020-01-01| et date_courante < |2020-10-01|:
   exception métropole
   définition multiplicateur_majoration_plafond_loyer_d823_16_2
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -7243,7 +6534,8 @@ sous condition
       -- n'importe quel : faux
     )
     et nombre_personnes_à_charge >= 6
-  conséquence égal à 5,0
+  conséquence égal à
+    5,0
 # Cette limitation à 6 personnes à charge s'applique également aux exceptions à
 # l'article 7 que sont les articles 8 et 16 de l'arrêté pour les chambres et la
 # colocation. Cependant le barème chambre ne dépend pas du nombre de personnes à
@@ -7278,14 +6570,10 @@ aux articles 9, 34 et 40 ;
 # Le montant des valeurs de l'article 9 en outre-mer est donné explicitement
 # au 3° de cet article.
 
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2020-01-01| et date_courante < |2020-10-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2020-01-01| et date_courante < |2020-10-01|:
   exception métropole
   définition multiplicateur_majoration_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -7296,16 +6584,13 @@ sous condition
       -- n'importe quel : faux
     )
     et nombre_personnes_à_charge >= 6
-  conséquence égal à 6,0
+  conséquence égal à
+    6,0
 
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2020-01-01| et date_courante < |2020-10-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2020-01-01| et date_courante < |2020-10-01|:
   exception métropole
   définition multiplicateur_majoration_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -7316,7 +6601,8 @@ sous condition
       -- n'importe quel : faux
     )
     et nombre_personnes_à_charge >= 6
-  conséquence égal à 6,0
+  conséquence égal à
+    6,0
 ```
 
 c) Le loyer de référence " LR ", dont les valeurs sont fixées à l'article 14, intervenant
@@ -7324,14 +6610,10 @@ dans le calcul de " TL ", terme du taux de la participation personnelle (" Tp ")
 de l'article D. 823-17 du même code ;
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2020-01-01| et date_courante < |2020-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2020-01-01| et date_courante < |2020-10-01|:
   exception base
   définition multiplicateur_majoration_loyer_référence
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -7342,22 +6624,19 @@ sous condition
       -- n'importe quel : faux
     )
     et nombre_personnes_à_charge >= 6
-  conséquence égal à 5,0
+  conséquence égal à
+    5,0
 ```
 
 d) Le forfait " R0 ", visé au 5° de l'article D. 823-17 du même code, dont les valeurs sont
 fixées à l'article 15 ;
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2020-01-01| et date_courante < |2020-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2020-01-01| et date_courante < |2020-10-01|:
 
   exception métropole
   définition multiplicateur_majoration_r0
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -7368,22 +6647,20 @@ sous condition
       -- n'importe quel : faux
     )
     et nombre_personnes_à_charge >= 6
-  conséquence égal à 0,0
+  conséquence égal à
+    0,0
 ```
 
 e) Les mensualités plafonds visées à l'article D. 842-6 du même code, dont les valeurs sont
 fixées à l'article 33 ;
 
 ```catala
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2020-01-01| et date_courante < |2020-10-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2020-01-01| et date_courante < |2020-10-01|:
   exception
   définition calcul_plafond_mensualité_d842_6
-    de date_calcul, nombre_personnes_à_charge état avec_limitation_dom_tom
-  sous condition
-    nombre_personnes_à_charge >= 6
+    de date_calcul, nombre_personnes_à_charge
+    état avec_limitation_dom_tom
+  sous condition nombre_personnes_à_charge >= 6
     et selon résidence sous forme
     -- Guadeloupe : vrai
     -- Martinique : vrai
@@ -7400,14 +6677,10 @@ sous condition
 même code, pour un ménage ayant un enfant à charge, est remplacée par " 7 584 euros " ;
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2020-01-01| et date_courante < |2020-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2020-01-01| et date_courante < |2020-10-01|:
   exception métropole
   définition abattement_forfaitaire_d823_17
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -7434,14 +6707,10 @@ Bénéficiaire isolé ou couple sans personne à charge                         
 Par personne supplémentaire à charge dans la limite de six personnes à charge  9,29
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2020-01-01| et date_courante < |2020-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2020-01-01| et date_courante < |2020-10-01|:
   étiquette base_outre_mer exception base_métropole
   définition montant_forfaitaire_charges_d823_16
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -7460,14 +6729,10 @@ sous condition
     dans
     si montant > limite alors limite sinon montant
 
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2020-01-01| et date_courante < |2020-10-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2020-01-01| et date_courante < |2020-10-01|:
   étiquette outre_mer exception copropriété
   définition montant_forfaitaire_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -7486,14 +6751,10 @@ sous condition
     dans
     si montant > limite alors limite sinon montant
 
-champ d'application CalculAllocationLogementFoyer
-sous condition
-  date_courante >= |2020-01-01| et date_courante < |2020-10-01|
-:
+champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2020-01-01| et date_courante < |2020-10-01|:
   exception base
   définition montant_forfaitaire_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -7524,14 +6785,10 @@ Couple sans personne à charge                                               36,
 Majoration par personne à charge dans la limite de six personnes à charge   9,29
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2020-01-01| et date_courante < |2020-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2020-01-01| et date_courante < |2020-10-01|:
   exception colocation_métropole
   définition montant_forfaitaire_charges_d823_16
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -7560,14 +6817,10 @@ sous condition
     dans
     si montant > limite alors limite sinon montant
 
-champ d'application CalculAllocationLogementAccessionPropriété
-sous condition
-  date_courante >= |2020-01-01| et date_courante < |2020-10-01|
-:
+champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2020-01-01| et date_courante < |2020-10-01|:
   exception outre_mer
   définition montant_forfaitaire_charges
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -7614,14 +6867,10 @@ Couple sans enfant                  2,99%
 6 enfants ou 6 personnes et plus    1,62%
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2020-01-01| et date_courante < |2020-10-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2020-01-01| et date_courante < |2020-10-01|:
   exception base
   définition taux_composition_familiale
-  sous condition
-    (
+  sous condition (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Martinique : vrai
@@ -7712,10 +6961,7 @@ NOTA : Conformément à l'article 2 de l'arrêté du 3 janvier 2020 ( NOR : LOGL
 dispositions sont applicables pour les prestations dues à compter du 1er janvier 2020.
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementLocatif
-sous condition
-  date_courante >= |2020-01-01| et date_courante < |2021-01-01|
-:
+champ d'application CalculAidePersonnaliséeLogementLocatif sous condition date_courante >= |2020-01-01| et date_courante < |2021-01-01|:
   exception article_46
   # Normalement la règle suivante aurait du être une exception à l'étiquette
   # "métropole". Cependant, la version de l'article 46 de l'arrêté du 27
@@ -7726,8 +6972,7 @@ sous condition
   # comme une exception au tableau de l'article 46 afin d'éviter le conflit
   # entre deux règles qui s'activent en même temps.
   définition abattement_forfaitaire_d823_17
-  sous condition
-    résidence sous forme Mayotte
+  sous condition résidence sous forme Mayotte
   conséquence égal à
     si nombre_personnes_à_charge = 0 alors
       selon situation_familiale_calcul_apl sous forme
@@ -7761,23 +7006,15 @@ L. 25 du code des pensions civiles et militaires de retraite est fixé à
 soixante-deux ans pour les assurés nés à compter du 1er janvier 1955.
 
 ```catala
-champ d'application OuvertureDroitsRetraite
-sous condition
-  date_courante < |2023-09-01|
-:
+champ d'application OuvertureDroitsRetraite sous condition date_courante < |2023-09-01|:
   définition âge_ouverture_droit
-  sous condition
-    date_naissance_assuré >= |1955-01-01|
-  conséquence égal à 62 an
+  sous condition date_naissance_assuré >= |1955-01-01|
+  conséquence égal à
+    62 an
 
-champ d'application ÉligibilitéAidesPersonnelleLogement
-sous condition
-  date_courante < |2023-09-01|
-:
-  définition ouverture_droits_retraite.date_naissance_assuré égal à
-    demandeur.date_naissance
-  définition âge_l161_17_2_sécu égal à
-    ouverture_droits_retraite.âge_ouverture_droit
+champ d'application ÉligibilitéAidesPersonnelleLogement sous condition date_courante < |2023-09-01|:
+  définition ouverture_droits_retraite.date_naissance_assuré égal à demandeur.date_naissance
+  définition âge_l161_17_2_sécu égal à ouverture_droits_retraite.âge_ouverture_droit
 ```
 
 Cet âge est fixé par décret dans la limite de l'âge mentionné au premier
@@ -7806,10 +7043,7 @@ plusieurs autres régimes obligatoires :
 de cinq années ;
 
 ```catala
-champ d'application ÉligibilitéAidesPersonnelleLogement
-sous condition
-  date_courante < |2023-09-01|
-:
+champ d'application ÉligibilitéAidesPersonnelleLogement sous condition date_courante < |2023-09-01|:
   définition âge_l351_8_1_sécu égal à âge_l161_17_2_sécu + 5 an
 ```
 
@@ -7863,68 +7097,53 @@ L'âge prévu au second alinéa de l'article L. 161-17-2 est fixé à :
 1° Soixante ans pour les assurés nés avant le 1er juillet 1951 ;
 
 ```catala
-champ d'application OuvertureDroitsRetraite
-sous condition
-  date_courante < |2023-09-01|
-:
+champ d'application OuvertureDroitsRetraite sous condition date_courante < |2023-09-01|:
   définition âge_ouverture_droit
-  sous condition
-    date_naissance_assuré < |1951-07-01|
-  conséquence égal à 60 an
+  sous condition date_naissance_assuré < |1951-07-01|
+  conséquence égal à
+    60 an
 ```
 
 2° Soixante ans et quatre mois pour les assurés nés entre le 1er juillet
 1951 et le 31 décembre 1951 inclus ;
 
 ```catala
-champ d'application OuvertureDroitsRetraite
-sous condition
-  date_courante < |2023-09-01|
-:
+champ d'application OuvertureDroitsRetraite sous condition date_courante < |2023-09-01|:
   définition âge_ouverture_droit
-  sous condition
-    date_naissance_assuré >= |1951-07-01|
+  sous condition date_naissance_assuré >= |1951-07-01|
     et date_naissance_assuré <= |1951-12-31|
-  conséquence égal à 60 an + 4 mois
+  conséquence égal à
+    60 an + 4 mois
 ```
 
 3° Soixante ans et neuf mois pour les assurés nés en 1952 ;
 
 ```catala
-champ d'application OuvertureDroitsRetraite
-sous condition
-  date_courante < |2023-09-01|
-:
+champ d'application OuvertureDroitsRetraite sous condition date_courante < |2023-09-01|:
   définition âge_ouverture_droit
-  sous condition
-    Date.accès_année de date_naissance_assuré = 1952
-  conséquence égal à 60 an + 9 mois
+  sous condition Date.accès_année de date_naissance_assuré = 1952
+  conséquence égal à
+    60 an + 9 mois
 ```
 
 4° Soixante et un ans et deux mois pour les assurés nés en 1953 ;
 
 ```catala
-champ d'application OuvertureDroitsRetraite
-sous condition
-  date_courante < |2023-09-01|
-:
+champ d'application OuvertureDroitsRetraite sous condition date_courante < |2023-09-01|:
   définition âge_ouverture_droit
-  sous condition
-    Date.accès_année de date_naissance_assuré = 1953
-  conséquence égal à 61 an + 2 mois
+  sous condition Date.accès_année de date_naissance_assuré = 1953
+  conséquence égal à
+    61 an + 2 mois
 ```
 
 5° Soixante et un ans et sept mois pour les assurés nés en 1954 ;
 
 ```catala
-champ d'application OuvertureDroitsRetraite
-sous condition
-  date_courante < |2023-09-01|
-:
+champ d'application OuvertureDroitsRetraite sous condition date_courante < |2023-09-01|:
   définition âge_ouverture_droit
-  sous condition
-    Date.accès_année de date_naissance_assuré = 1954
-  conséquence égal à 61 an + 7 mois
+  sous condition Date.accès_année de date_naissance_assuré = 1954
+  conséquence égal à
+    61 an + 7 mois
 ```
 
 6° Soixante deux ans pour les assurés nés à compter du 1er janvier 1955.

@@ -14,8 +14,7 @@ champ d'application Exemple1:
   définition éligible égal à éligibilité.éligibilité
   assertion éligible
   définition éligibilité.date_courante égal à |2020-03-10|
-  définition éligibilité.ménage égal à
-    AL.Ménage {
+  définition éligibilité.ménage égal à AL.Ménage {
       -- résidence: Métropole
       -- prestations_reçues:
         [
@@ -95,8 +94,7 @@ champ d'application Exemple1:
       -- enfant_à_naître_après_quatrième_mois_grossesse: faux
       -- personnes_âgées_handicapées_foyer_r844_4: faux
     }
-  définition éligibilité.demandeur égal à
-    AL.Demandeur {
+  définition éligibilité.demandeur égal à AL.Demandeur {
       -- date_naissance: |1970-05-02|
       -- est_non_salarié_agricole_l781_8_l_781_46_code_rural: faux
       -- magistrat_fonctionnaire_centre_intérêts_matériels_familiaux_hors_mayotte: faux
@@ -113,8 +111,7 @@ champ d'application Exemple2:
   définition éligible égal à éligibilité.éligibilité
   assertion éligible = AL.TypeÉligibilitéAllocationLogement.AllocationLogementFamiliale
   définition éligibilité.date_courante égal à |2022-05-01|
-  définition éligibilité.ménage égal à
-    AL.Ménage {
+  définition éligibilité.ménage égal à AL.Ménage {
       -- résidence: Métropole
       -- prestations_reçues:
         [ AL.PrestationReçue.AllocationsFamiliales ]
@@ -179,8 +176,7 @@ champ d'application Exemple2:
       -- enfant_à_naître_après_quatrième_mois_grossesse: faux
       -- personnes_âgées_handicapées_foyer_r844_4: faux
     }
-  définition éligibilité.demandeur égal à
-    AL.Demandeur {
+  définition éligibilité.demandeur égal à AL.Demandeur {
       -- est_non_salarié_agricole_l781_8_l_781_46_code_rural: faux
       -- magistrat_fonctionnaire_centre_intérêts_matériels_familiaux_hors_mayotte: faux
       -- date_naissance: |1992-01-01|
@@ -198,8 +194,7 @@ champ d'application Exemple3:
   définition éligible égal à éligibilité.éligibilité
   assertion éligible = AL.TypeÉligibilitéAllocationLogement.AllocationLogementFamiliale
   définition éligibilité.date_courante égal à |2023-04-01|
-  définition éligibilité.ménage égal à
-    AL.Ménage {
+  définition éligibilité.ménage égal à AL.Ménage {
       -- résidence: LaRéunion
       -- prestations_reçues:
         [ AL.PrestationReçue.AllocationsFamiliales ]
@@ -247,8 +242,7 @@ champ d'application Exemple3:
       -- enfant_à_naître_après_quatrième_mois_grossesse: faux
       -- personnes_âgées_handicapées_foyer_r844_4: faux
     }
-  définition éligibilité.demandeur égal à
-    AL.Demandeur {
+  définition éligibilité.demandeur égal à AL.Demandeur {
       -- est_non_salarié_agricole_l781_8_l_781_46_code_rural: faux
       -- magistrat_fonctionnaire_centre_intérêts_matériels_familiaux_hors_mayotte: faux
       -- date_naissance: |1992-01-01|

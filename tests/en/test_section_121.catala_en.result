@@ -19,43 +19,36 @@ scope Data:
   definition date_of_sale_or_exchange equals |2021-01-01|
   definition return_date equals |2021-01-01|
   definition gain_from_sale_or_exchange_of_property equals $350,000
-  definition period_four_years_recent equals
-    Period {
+  definition period_four_years_recent equals Period {
       -- begin: |2017-01-01|
       -- end: |2021-01-01|
     }
-  definition period_one_year_recent equals
-    Period {
+  definition period_one_year_recent equals Period {
       -- begin: |2019-01-01|
       -- end: |2020-01-01|
     }
-  definition period_two_years_middle equals
-    Period {
+  definition period_two_years_middle equals Period {
       -- begin: |2015-01-01|
       -- end: |2017-01-02|
     }
-  definition person_ok_1 equals
-    PersonalData {
+  definition person_ok_1 equals PersonalData {
       -- property_ownage: [ period_four_years_recent ]
       -- property_usage_as_principal_residence: [ period_four_years_recent ]
       -- other_section_121a_sale: NoOtherSaleWhereSection121aApplied
     }
-  definition person_ok_2 equals
-    PersonalData {
+  definition person_ok_2 equals PersonalData {
       -- property_ownage: [ period_four_years_recent ]
       -- property_usage_as_principal_residence:
         [ period_two_years_middle; period_one_year_recent ]
       -- other_section_121a_sale: NoOtherSaleWhereSection121aApplied
     }
-  definition person_ko_1 equals
-    PersonalData {
+  definition person_ko_1 equals PersonalData {
       -- property_ownage: [ period_four_years_recent ]
       -- property_usage_as_principal_residence: [ period_one_year_recent ]
       -- other_section_121a_sale: NoOtherSaleWhereSection121aApplied
     }
 
-  definition person_ko_2 equals
-    PersonalData {
+  definition person_ko_2 equals PersonalData {
       -- property_ownage: [ period_four_years_recent ]
       -- property_usage_as_principal_residence: [ period_two_years_middle ]
       -- other_section_121a_sale: NoOtherSaleWhereSection121aApplied
@@ -70,11 +63,9 @@ declaration scope Test1:
 
 scope Test1:
   definition scope121a.date_of_sale_or_exchange equals data_.date_of_sale_or_exchange
-  definition scope121a.gain_from_sale_or_exchange_of_property equals
-    data_.gain_from_sale_or_exchange_of_property
+  definition scope121a.gain_from_sale_or_exchange_of_property equals data_.gain_from_sale_or_exchange_of_property
   definition scope121a.property_ownage equals [ data_.period_four_years_recent ]
-  definition scope121a.property_usage_as_principal_residence equals
-    [ data_.period_four_years_recent ]
+  definition scope121a.property_usage_as_principal_residence equals [ data_.period_four_years_recent ]
   definition scope121a.other_section_121a_sale equals NoOtherSaleWhereSection121aApplied
   assertion scope121a.requirements_met
 
@@ -85,11 +76,9 @@ declaration scope Test2:
 
 scope Test2:
   definition scope121a.date_of_sale_or_exchange equals data_.date_of_sale_or_exchange
-  definition scope121a.gain_from_sale_or_exchange_of_property equals
-    data_.gain_from_sale_or_exchange_of_property
+  definition scope121a.gain_from_sale_or_exchange_of_property equals data_.gain_from_sale_or_exchange_of_property
   definition scope121a.property_ownage equals [ data_.period_four_years_recent ]
-  definition scope121a.property_usage_as_principal_residence equals
-    [ data_.period_one_year_recent ]
+  definition scope121a.property_usage_as_principal_residence equals [ data_.period_one_year_recent ]
   definition scope121a.other_section_121a_sale equals NoOtherSaleWhereSection121aApplied
   assertion not scope121a.requirements_met
 
@@ -100,11 +89,9 @@ declaration scope Test3:
 
 scope Test3:
   definition scope121a.date_of_sale_or_exchange equals data_.date_of_sale_or_exchange
-  definition scope121a.gain_from_sale_or_exchange_of_property equals
-    data_.gain_from_sale_or_exchange_of_property
+  definition scope121a.gain_from_sale_or_exchange_of_property equals data_.gain_from_sale_or_exchange_of_property
   definition scope121a.property_ownage equals [ data_.period_four_years_recent ]
-  definition scope121a.property_usage_as_principal_residence equals
-    [ data_.period_two_years_middle ]
+  definition scope121a.property_usage_as_principal_residence equals [ data_.period_two_years_middle ]
   definition scope121a.other_section_121a_sale equals NoOtherSaleWhereSection121aApplied
   assertion not scope121a.requirements_met
 
@@ -115,11 +102,9 @@ declaration scope Test4:
 
 scope Test4:
   definition scope121a.date_of_sale_or_exchange equals data_.date_of_sale_or_exchange
-  definition scope121a.gain_from_sale_or_exchange_of_property equals
-    data_.gain_from_sale_or_exchange_of_property
+  definition scope121a.gain_from_sale_or_exchange_of_property equals data_.gain_from_sale_or_exchange_of_property
   definition scope121a.property_ownage equals [ data_.period_four_years_recent ]
-  definition scope121a.property_usage_as_principal_residence equals
-    [ data_.period_two_years_middle; data_.period_one_year_recent ]
+  definition scope121a.property_usage_as_principal_residence equals [ data_.period_two_years_middle; data_.period_one_year_recent ]
   definition scope121a.other_section_121a_sale equals NoOtherSaleWhereSection121aApplied
   assertion scope121a.requirements_met
 
@@ -133,8 +118,7 @@ declaration scope Test5:
 scope Test5:
   definition scope121.date_of_sale_or_exchange equals data_.date_of_sale_or_exchange
   definition scope121.return_date equals data_.return_date
-  definition scope121.gain_from_sale_or_exchange_of_property equals
-    data_.gain_from_sale_or_exchange_of_property
+  definition scope121.gain_from_sale_or_exchange_of_property equals data_.gain_from_sale_or_exchange_of_property
   definition scope121.return_type equals SingleReturn content data_.person_ok_1
   assertion scope121.income_excluded_from_gross_income = $250,000
 
@@ -146,10 +130,8 @@ declaration scope Test6:
 scope Test6:
   definition scope121.date_of_sale_or_exchange equals data_.date_of_sale_or_exchange
   definition scope121.return_date equals data_.return_date
-  definition scope121.gain_from_sale_or_exchange_of_property equals
-    data_.gain_from_sale_or_exchange_of_property
-  definition scope121.return_type equals
-    JointReturn content (
+  definition scope121.gain_from_sale_or_exchange_of_property equals data_.gain_from_sale_or_exchange_of_property
+  definition scope121.return_type equals JointReturn content (
       JointReturn {
         -- person1: data_.person_ok_1
         -- person2: data_.person_ok_2

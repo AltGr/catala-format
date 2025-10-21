@@ -40,8 +40,7 @@ déclaration champ d'application BénéficesIndustrielsCommerciaux1:
   résultat sortie contenu IR.BénéficesIndustrielsCommerciauxFoyerFiscal
 
 champ d'application BénéficesIndustrielsCommerciaux1:
-  définition déclarant1.non_professionnels égal à
-    (
+  définition déclarant1.non_professionnels égal à (
       résultat de Interface.BénéficesIndustrielsCommerciauxNonProfessionnelsDéclarant avec {
         -- généraux:
           (
@@ -56,8 +55,7 @@ champ d'application BénéficesIndustrielsCommerciaux1:
       }
     ).sortie
 
-  définition déclarant1.professionnels égal à
-    (
+  définition déclarant1.professionnels égal à (
       résultat de Interface.BénéficesIndustrielsCommerciauxGénérauxDéclarant avec {
         -- revenus_imposables_réel: 60 000 €
         -- revenus_concession_brevets: 500 €
@@ -65,8 +63,7 @@ champ d'application BénéficesIndustrielsCommerciaux1:
       }
     ).sortie
 
-  définition sortie égal à
-    résultat de IR.BénéficesIndustrielsCommerciauxFoyerFiscal avec {
+  définition sortie égal à résultat de IR.BénéficesIndustrielsCommerciauxFoyerFiscal avec {
       -- déficits_réels_années_antérieures_non_professionnels_locations_meublées: []
       -- déficits_réels_années_antérieures_non_professionnels: []
       -- revenus: [ déclarant1.sortie ]
@@ -313,8 +310,7 @@ déclaration champ d'application BénéficesIndustrielsCommerciaux2:
   résultat sortie contenu IR.BénéficesIndustrielsCommerciauxFoyerFiscal
 
 champ d'application BénéficesIndustrielsCommerciaux2:
-  définition déclarant1.non_professionnels égal à
-    (
+  définition déclarant1.non_professionnels égal à (
       résultat de Interface.BénéficesIndustrielsCommerciauxNonProfessionnelsDéclarant avec {
         -- généraux:
           (
@@ -336,8 +332,7 @@ champ d'application BénéficesIndustrielsCommerciaux2:
       }
     ).sortie
 
-  définition sortie égal à
-    résultat de IR.BénéficesIndustrielsCommerciauxFoyerFiscal avec {
+  définition sortie égal à résultat de IR.BénéficesIndustrielsCommerciauxFoyerFiscal avec {
       -- déficits_réels_années_antérieures_non_professionnels_locations_meublées: []
       -- déficits_réels_années_antérieures_non_professionnels: []
       -- revenus: [ déclarant1.sortie ]
@@ -608,8 +603,7 @@ déclaration champ d'application BénéficesIndustrielsCommerciaux3:
   résultat sortie contenu IR.BénéficesIndustrielsCommerciauxFoyerFiscal
 
 champ d'application BénéficesIndustrielsCommerciaux3:
-  définition déclarant1.non_professionnels égal à
-    (
+  définition déclarant1.non_professionnels égal à (
       résultat de Interface.BénéficesIndustrielsCommerciauxNonProfessionnelsDéclarant avec {
         -- généraux:
           (
@@ -632,8 +626,7 @@ champ d'application BénéficesIndustrielsCommerciaux3:
       }
     ).sortie
 
-  définition déclarant1.professionnels égal à
-    (
+  définition déclarant1.professionnels égal à (
       résultat de Interface.BénéficesIndustrielsCommerciauxGénérauxDéclarant avec {
         -- revenus_imposables_micro_marchandises: 7847 €
         -- revenus_imposables_micro_services: 12444 €
@@ -642,8 +635,7 @@ champ d'application BénéficesIndustrielsCommerciaux3:
       }
     ).sortie
 
-  définition sortie égal à
-    résultat de IR.BénéficesIndustrielsCommerciauxFoyerFiscal avec {
+  définition sortie égal à résultat de IR.BénéficesIndustrielsCommerciauxFoyerFiscal avec {
       -- déficits_réels_années_antérieures_non_professionnels_locations_meublées: []
       -- déficits_réels_années_antérieures_non_professionnels: []
       -- revenus: [ déclarant1.sortie ]

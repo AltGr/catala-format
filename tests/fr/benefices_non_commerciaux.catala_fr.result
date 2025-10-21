@@ -130,8 +130,7 @@ déclaration champ d'application BénéficesNonCommerciaux1:
   résultat sortie contenu IR.BénéficesNonCommerciauxFoyerFiscal
 
 champ d'application BénéficesNonCommerciaux1:
-  définition déclarant1.non_professionnels égal à
-    (
+  définition déclarant1.non_professionnels égal à (
       résultat de Interface.BénéficesNonCommerciauxNonProfessionnelsDéclarant avec {
         -- généraux:
           (
@@ -143,8 +142,7 @@ champ d'application BénéficesNonCommerciaux1:
       }
     ).sortie
 
-  définition déclarant2.non_professionnels égal à
-    (
+  définition déclarant2.non_professionnels égal à (
       résultat de Interface.BénéficesNonCommerciauxNonProfessionnelsDéclarant avec {
         -- généraux:
           (
@@ -155,8 +153,7 @@ champ d'application BénéficesNonCommerciaux1:
       }
     ).sortie
 
-  définition sortie égal à
-    résultat de IR.BénéficesNonCommerciauxFoyerFiscal avec {
+  définition sortie égal à résultat de IR.BénéficesNonCommerciauxFoyerFiscal avec {
       -- déficits_réels_années_antérieures_non_professionnels: []
       -- revenus: [ déclarant1.sortie; déclarant2.sortie ]
       -- année_revenus: 2022
@@ -293,8 +290,7 @@ déclaration champ d'application BénéficesNonCommerciaux2:
   résultat sortie contenu IR.BénéficesNonCommerciauxFoyerFiscal
 
 champ d'application BénéficesNonCommerciaux2:
-  définition déclarant1.non_professionnels égal à
-    (
+  définition déclarant1.non_professionnels égal à (
       résultat de Interface.BénéficesNonCommerciauxNonProfessionnelsDéclarant avec {
         -- généraux:
           (
@@ -305,8 +301,7 @@ champ d'application BénéficesNonCommerciaux2:
       }
     ).sortie
 
-  définition sortie égal à
-    résultat de IR.BénéficesNonCommerciauxFoyerFiscal avec {
+  définition sortie égal à résultat de IR.BénéficesNonCommerciauxFoyerFiscal avec {
       -- déficits_réels_années_antérieures_non_professionnels:
         [
           Oracles.DéficitAntérieur {
@@ -538,8 +533,7 @@ déclaration champ d'application BénéficesNonCommerciaux3:
   résultat sortie contenu IR.BénéficesNonCommerciauxFoyerFiscal
 
 champ d'application BénéficesNonCommerciaux3:
-  définition déclarant1.non_professionnels égal à
-    (
+  définition déclarant1.non_professionnels égal à (
       résultat de Interface.BénéficesNonCommerciauxNonProfessionnelsDéclarant avec {
         -- généraux:
           (
@@ -551,8 +545,7 @@ champ d'application BénéficesNonCommerciaux3:
       }
     ).sortie
 
-  définition déclarant2.non_professionnels égal à
-    (
+  définition déclarant2.non_professionnels égal à (
       résultat de Interface.BénéficesNonCommerciauxNonProfessionnelsDéclarant avec {
         -- généraux:
           (
@@ -563,8 +556,7 @@ champ d'application BénéficesNonCommerciaux3:
       }
     ).sortie
 
-  définition déclarant3.non_professionnels égal à
-    (
+  définition déclarant3.non_professionnels égal à (
       résultat de Interface.BénéficesNonCommerciauxNonProfessionnelsDéclarant avec {
         -- généraux:
           (
@@ -577,8 +569,7 @@ champ d'application BénéficesNonCommerciaux3:
       }
     ).sortie
 
-  définition sortie égal à
-    résultat de IR.BénéficesNonCommerciauxFoyerFiscal avec {
+  définition sortie égal à résultat de IR.BénéficesNonCommerciauxFoyerFiscal avec {
       -- déficits_réels_années_antérieures_non_professionnels:
         [
           Oracles.DéficitAntérieur {
@@ -669,8 +660,7 @@ déclaration champ d'application BénéficesNonCommerciaux4:
   résultat sortie contenu IR.BénéficesNonCommerciauxFoyerFiscal
 
 champ d'application BénéficesNonCommerciaux4:
-  définition déclarant1.non_professionnels égal à
-    (
+  définition déclarant1.non_professionnels égal à (
       résultat de Interface.BénéficesNonCommerciauxNonProfessionnelsDéclarant avec {
         -- généraux:
           (
@@ -684,8 +674,7 @@ champ d'application BénéficesNonCommerciaux4:
       }
     ).sortie
 
-  définition sortie égal à
-    résultat de IR.BénéficesNonCommerciauxFoyerFiscal avec {
+  définition sortie égal à résultat de IR.BénéficesNonCommerciauxFoyerFiscal avec {
       -- déficits_réels_années_antérieures_non_professionnels: []
       -- revenus: [ déclarant1.sortie ]
       -- année_revenus: 2023

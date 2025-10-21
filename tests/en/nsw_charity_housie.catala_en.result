@@ -46,8 +46,7 @@ scope GamingAuthorized:
 exceed $10,000 and does not exceed 75% of the gross proceeds from the gaming activity
 ```catala
 scope GamingAuthorized:
-  definition prizesTotal equals
-    (charityHousie.totalValueOfThePrizes <= $10,000)
+  definition prizesTotal equals (charityHousie.totalValueOfThePrizes <= $10,000)
     and (charityHousie.totalValueOfThePrizes <= charityHousie.grossProceeds * 75%)
 #definition prizesTotal equals (charityHousie.totalValuePrizePerSession <= 10.000)
 #and (charityHousie.totalValuePrizePerSession <= (charityHousie.grossProceeds* 75%))
@@ -59,7 +58,6 @@ scope GamingAuthorized:
 
 scope GamingAuthorized:
   rule authorized
-  under condition
-    benefitingOrg and minimumProceeds and expenses and prizesTotal and maxTickets
+  under condition benefitingOrg and minimumProceeds and expenses and prizesTotal and maxTickets
   consequence fulfilled
 ```

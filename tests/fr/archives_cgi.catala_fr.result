@@ -115,8 +115,7 @@ la première tranche du barème de l'impôt sur le revenu.
 champ d'application TraitementsSalairesDéclarant:
   définition plafond_déduction_frais_professionnels
   sous condition année_revenus = 2022
-  conséquence égal à
-    13 522 €
+  conséquence égal à 13 522 €
 ```
 
 Le montant de la déduction forfaitaire pour frais professionnels ne peut être inférieur à 472 €,
@@ -131,8 +130,7 @@ champ d'application TraitementsSalairesDéclarant:
   # Ici la valeur de 472 € est implicitement valable pour 2022 comme le
   # plafond précédent
     année_revenus = 2022
-  conséquence égal à
-    472 €
+  conséquence égal à 472 €
 ```
 
 La somme figurant au troisième alinéa est révisée chaque année dans la même proportion que la
@@ -355,8 +353,7 @@ champ d'application TraitementsSalairesFoyerFiscal:
   # du plafond est remis à jour pour le millésime (N-1) en mai de l'année N
   # suivant les évolutions du barème de l'IR votées à la fin de l'année (N-1)
   # pour le millésime (N-1).
-  conséquence égal à
-    4 123€
+  conséquence égal à 4 123€
 ```
 
 L'abattement indiqué au deuxième alinéa ne peut être inférieur à 422 €, sans
@@ -371,8 +368,7 @@ champ d'application TraitementsSalairesDéclarant:
   définition minimum_abattement_pensions_retraites_rentes
   sous condition année_revenus = 2022
   # Voir commentaire sur le plafond ci-dessus.
-  conséquence égal à
-    422€
+  conséquence égal à 422€
 ```
 
 b. Les dispositions du a sont applicables aux allocations et indemnités

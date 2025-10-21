@@ -330,11 +330,9 @@
 
 ;; generic expression field
 
-( (expression)
-  @prepend_indent_start @append_indent_end
-  @prepend_begin_scope @append_end_scope
-  (#scope_id! "expr") )
-(expression (#multi_line_scope_only! "expr")) @prepend_spaced_softline
+(expression
+ ((_) (#multi_line_only!)) @prepend_spaced_softline
+) @prepend_indent_start @append_indent_end
 
 ;; generic variable definition
 ((LET)? @do_nothing
@@ -349,7 +347,7 @@
  (_
    [(DEFINITION) (RULE)] @prepend_begin_scope
    (scope_var) @prepend_indent_start @prepend_input_softline @append_indent_end
-   (DEFINED_AS) @append_end_scope @append_spaced_scoped_softline
+   (DEFINED_AS) @append_end_scope
  )
  (#scope_id! "scope_var_def")
 )

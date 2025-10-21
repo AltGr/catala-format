@@ -1013,7 +1013,8 @@ plus.
 
 ```catala
 champ d'application ÉligibilitéAidesPersonnelleLogement:
-  définition nombre_personnes_logement égal à (
+  définition nombre_personnes_logement égal à
+    (
       selon ménage.situation_familiale sous forme
       -- Célibataire : 1
       -- Mariés : 2
@@ -1027,7 +1028,8 @@ champ d'application ÉligibilitéAidesPersonnelleLogement:
 
   étiquette base
   règle condition_logement_surface
-  sous condition soit condition_logement_surface_minimale_sans_seuil_m_carrés égal à
+  sous condition
+    soit condition_logement_surface_minimale_sans_seuil_m_carrés égal à
       (
         selon ménage.situation_familiale sous forme
         -- Célibataire : 9
@@ -1123,7 +1125,8 @@ habituellement au foyer :
 
 ```catala
 champ d'application ÉligibilitéAidesPersonnelleLogement sous condition date_courante >= |2023-09-01|:
-  définition personnes_à_charge_prises_en_compte égal à liste de personne_à_charge parmi ménage.personnes_à_charge
+  définition personnes_à_charge_prises_en_compte égal à
+    liste de personne_à_charge parmi ménage.personnes_à_charge
       tel que prise_en_compte_personne_à_charge de personne_à_charge
 ```
 
@@ -1140,7 +1143,8 @@ champ d'application ÉligibilitéAidesPersonnelleLogement sous condition date_co
 
   étiquette r823_4_enfants
   règle prise_en_compte_personne_à_charge de personne_à_charge
-  sous condition selon personne_à_charge sous forme
+  sous condition
+    selon personne_à_charge sous forme
     -- EnfantÀCharge contenu enfant :
       # Pour être considéré à charge pour les aides personnelles au logement,
       # l'enfant doit en plus d'avoir moins de 21 ans mais aussi selon le
@@ -1175,7 +1179,8 @@ code ;
 ```catala
 champ d'application ÉligibilitéAidesPersonnelleLogement:
   règle condition_2_r823_4 de personne_à_charge
-  sous condition date_courante >= |2023-09-01|
+  sous condition
+    date_courante >= |2023-09-01|
     et selon personne_à_charge sous forme
     -- EnfantÀCharge contenu enfant : faux
     -- AutrePersonneÀCharge contenu parent :
@@ -1240,7 +1245,8 @@ au 31 décembre de l'année de référence multiplié par 1,25.
 champ d'application ÉligibilitéAidesPersonnelleLogement sous condition date_courante >= |2023-09-01|:
   exception r823_4_2
   règle prise_en_compte_personne_à_charge de personne_à_charge
-  sous condition selon personne_à_charge sous forme
+  sous condition
+    selon personne_à_charge sous forme
     -- EnfantÀCharge contenu enfant : faux
     -- AutrePersonneÀCharge contenu parent :
       (
@@ -1431,7 +1437,8 @@ et D. 842-6 à D. 842-13 .
 
 ```catala
 champ d'application CalculAllocationLogement:
-  définition catégorie_calcul_apl égal à selon mode_occupation sous forme
+  définition catégorie_calcul_apl égal à
+    selon mode_occupation sous forme
     -- Locataire contenu location : Location contenu location
     -- SousLocataire contenu location : Location contenu location
     -- RésidentLogementFoyer contenu logementfoyer :
@@ -1442,14 +1449,16 @@ champ d'application CalculAllocationLogement:
       AccessionPropriété contenu propriétaire
 
   définition aide_finale_formule égal à sous_calcul_traitement.aide_finale_formule
-  définition traitement_aide_finale de arg égal à (
+  définition traitement_aide_finale de arg égal à
+    (
       sous_calcul_traitement.
         Traitement_formule_aide_finale.traitement_aide_finale de
         arg
     )
 
 champ d'application CalculAidePersonnaliséeLogement:
-  définition catégorie_calcul_apl égal à selon mode_occupation sous forme
+  définition catégorie_calcul_apl égal à
+    selon mode_occupation sous forme
     -- Locataire contenu location : Location contenu location
     -- SousLocataire contenu location : Location contenu location
     -- RésidentLogementFoyer contenu logementfoyer :
@@ -1460,7 +1469,8 @@ champ d'application CalculAidePersonnaliséeLogement:
       AccessionPropriété contenu propriétaire
 
   définition aide_finale_formule égal à sous_calcul_traitement.aide_finale_formule
-  définition traitement_aide_finale de arg égal à (
+  définition traitement_aide_finale de arg égal à
+    (
       sous_calcul_traitement.
         Traitement_formule_aide_finale.traitement_aide_finale de
         arg
@@ -1472,7 +1482,8 @@ champ d'application CalculAidePersonnaliséeLogement:
 # en fonction du mode d'occupation, il nous faut donner à chacun des modes
 # de calcul les paramètres qu'il attend.
 champ d'application CalculAidePersonnaliséeLogement:
-  définition sous_calcul_traitement égal à selon catégorie_calcul_apl sous forme
+  définition sous_calcul_traitement égal à
+    selon catégorie_calcul_apl sous forme
     -- Location contenu location :
       (
         soit traitement_formule égal à
@@ -1569,7 +1580,8 @@ champ d'application CalculAidePersonnaliséeLogement:
       )
 
 champ d'application CalculAllocationLogement:
-  définition sous_calcul_traitement égal à selon catégorie_calcul_apl sous forme
+  définition sous_calcul_traitement égal à
+    selon catégorie_calcul_apl sous forme
     -- Location contenu location :
       (
         soit traitement_formule égal à
@@ -1795,7 +1807,8 @@ $$\textrm{Af} = \textrm{L} + \textrm{C}-\textrm{Pp}$$
 
 ```catala
 champ d'application CalculAidePersonnaliséeLogementLocatif:
-  définition aide_finale_formule égal à soit aide_finale égal à
+  définition aide_finale_formule égal à
+    soit aide_finale égal à
       loyer_éligible + montant_forfaitaire_charges_d823_16
       - participation_personnelle
     dans
@@ -1874,8 +1887,7 @@ champ d'application CalculAidePersonnaliséeLogementLocatif:
     de aide_finale
     état diminué
   sous condition bénéficiaire_aide_adulte_ou_enfant_handicapés
-  conséquence égal à
-    aide_finale
+  conséquence égal à aide_finale
 
   assertion plafond_dégressivité_d823_16 >= plafond_loyer_d823_16_2 * 2,5
 ```
@@ -1951,7 +1963,8 @@ $$\textrm{Pp} = \textrm{P0} + \textrm{Tp}\times (\textrm{R}-\textrm{R0})$$
 
 ```catala
 champ d'application CalculAidePersonnaliséeLogementLocatif:
-  définition participation_personnelle égal à soit participation_ressources égal à
+  définition participation_personnelle égal à
+    soit participation_ressources égal à
       (ressources_ménage_arrondies - abattement_forfaitaire_d823_17)
       * taux_prise_compte_ressources
     dans
@@ -2006,14 +2019,12 @@ déclaration arrondi_centaine_supérieure
 champ d'application CalculAidePersonnaliséeLogement:
   définition ressources_ménage
     état avec_arrondi
-  égal à
-    arrondi_centaine_supérieure de ressources_ménage
+  égal à arrondi_centaine_supérieure de ressources_ménage
 
 champ d'application CalculAllocationLogement:
   définition ressources_ménage
     état avec_arrondi
-  égal à
-    arrondi_centaine_supérieure de ressources_ménage
+  égal à arrondi_centaine_supérieure de ressources_ménage
 ```
 
 5° “ R0 ” est un abattement forfaitaire appliqué aux ressources du ménage. Il est fixé
@@ -2096,7 +2107,8 @@ de la date d'emménagement.
 ```catala
 champ d'application ÉligibilitéPrimeDeDéménagement:
   règle condition_rang_enfant
-  sous condition nombre de
+  sous condition
+    nombre de
       (
         liste de personne_à_charge parmi ménage.personnes_à_charge
           tel que (
@@ -2110,7 +2122,8 @@ champ d'application ÉligibilitéPrimeDeDéménagement:
   conséquence rempli
 
   règle condition_période_déménagement
-  sous condition (
+  sous condition
+    (
       selon informations.date_naissance_troisième_enfant_ou_dernier_si_plus sous forme
       -- MoinsDeTroisEnfants : faux
       -- PlusDeTroisEnfants contenu date_naissance_ou_grossesse :
@@ -2270,7 +2283,8 @@ montant de l'aide personnelle au logement.
 
 ```catala
 champ d'application ImpayéDépenseLogement sous condition mode_occupation_impayé sous forme ImpayéLoyer:
-  définition dépense_logement_nette égal à selon dépense_logement_brute sous forme
+  définition dépense_logement_nette égal à
+    selon dépense_logement_brute sous forme
     -- Loyer contenu montant_loyer : Loyer contenu (montant_loyer - montant_apl)
     -- Mensualité contenu mensualité : Mensualité contenu mensualité
     # Ne devrait pas arriver
@@ -2356,7 +2370,8 @@ personnelle au logement.
 
 ```catala
 champ d'application ImpayéDépenseLogement sous condition mode_occupation_impayé sous forme ImpayéPrêt:
-  définition dépense_logement_nette égal à selon dépense_logement sous forme
+  définition dépense_logement_nette égal à
+    selon dépense_logement sous forme
     -- Loyer contenu loyer : Loyer contenu loyer # ne devrait pas arriver
     -- Mensualité contenu mensualité :
       Mensualité contenu (mensualité - montant_apl)
@@ -2377,7 +2392,8 @@ charges ou à une échéance.
 # Oui car le deuxième alinéa de L822-4 s'applique ici, comme rappelé par
 # DGALN/DHUP/FE4 le 25/05/2022.
 champ d'application ImpayéDépenseLogement:
-  définition mode_occupation_impayé égal à selon mode_occupation sous forme
+  définition mode_occupation_impayé égal à
+    selon mode_occupation sous forme
     -- Locataire : ImpayéLoyer
     -- AccessionPropriétéLocalUsageExclusifHabitation : ImpayéPrêt
     -- RésidentLogementFoyer : ImpayéPrêt
@@ -3017,7 +3033,8 @@ par l'article D. 331-64.
 ```catala
 champ d'application ÉligibilitéAidePersonnaliséeLogement:
   règle caractéristiques_prêt_l831_1_1 de prêt
-  sous condition prêt.titulaire_prêt sous forme Demandeur
+  sous condition
+    prêt.titulaire_prêt sous forme Demandeur
     et (
       prêt.type_prêt sous forme D331_32
       ou prêt.type_prêt sous forme D331_63_64
@@ -3054,7 +3071,8 @@ défini par les articles D. 331-76-1 et suivants et que ce dernier supporte les 
 ```catala
 champ d'application ÉligibilitéAidePersonnaliséeLogement:
   règle caractéristiques_prêt_l831_1_1 de prêt
-  sous condition prêt.titulaire_prêt sous forme VendeurQuandDemandeurAContratLocationAccession
+  sous condition
+    prêt.titulaire_prêt sous forme VendeurQuandDemandeurAContratLocationAccession
     et (
       prêt.type_prêt sous forme D331_59_8
       ou prêt.type_prêt sous forme D331_76_1
@@ -3119,7 +3137,8 @@ $$\textrm{Af} = \textrm{K} \times (\textrm{L} + \textrm{C}-\textrm{L0})$$
 
 ```catala
 champ d'application CalculAidePersonnaliséeLogementAccessionPropriété:
-  définition aide_finale_formule égal à soit aide_finale égal à
+  définition aide_finale_formule égal à
+    soit aide_finale égal à
       (
         mensualité_éligible + montant_forfaitaire_charges_d832_10
         - mensualité_minimale
@@ -3397,8 +3416,7 @@ l'article D. 832-12 a été établi.
 champ d'application CalculAidePersonnaliséeLogementAccessionPropriété:
   définition plafond_mensualité_d832_10_3
     état base
-  égal à
-    calcul_plafond_mensualité_d832_10_3 de date_signature_prêt
+  égal à calcul_plafond_mensualité_d832_10_3 de date_signature_prêt
 ```
 
 Le plafond ainsi retenu ne peut, en aucun cas, être inférieur à celui applicable au
@@ -3449,7 +3467,8 @@ selon la date de signature du contrat de prêt ou de location-accession ;
 ```catala
 champ d'application CalculAidePersonnaliséeLogementAccessionPropriété:
   définition mensualité_minimale
-  sous condition type_travaux_logement sous forme TravauxPourAcquisitionD832_15_1
+  sous condition
+    type_travaux_logement sous forme TravauxPourAcquisitionD832_15_1
     ou
     # Comment interpetéter le R832-5 dans
     # le cas d'un prêt conventionné D331-63 alinéa 3° où le prêt finance
@@ -3519,14 +3538,12 @@ charges " E0 ".
 champ d'application CalculAidePersonnaliséeLogementAccessionPropriété:
   définition mensualité_minimale
   sous condition type_travaux_logement sous forme TravauxSurLogementDéjàAcquisD832_15_2
-  conséquence égal à
-    calcul_équivalence_loyer_minimale.montant
+  conséquence égal à calcul_équivalence_loyer_minimale.montant
 
   # Mettre la condition à "faux" permet d'activer le premier alinéa de D832-26
   définition calcul_équivalence_loyer_minimale.condition_2_du_832_25 égal à faux
   définition
-    calcul_équivalence_loyer_minimale.ressources_ménage_arrondies égal à
-    ressources_ménage_arrondies
+    calcul_équivalence_loyer_minimale.ressources_ménage_arrondies égal à ressources_ménage_arrondies
   définition calcul_équivalence_loyer_minimale.n_nombre_parts_d832_25 égal à n_nombre_parts_d832_11
 ```
 
@@ -3632,8 +3649,7 @@ champ d'application CalculAidePersonnaliséeLogementAccessionPropriété:
   exception
   définition ressources_ménage_avec_d832_18
   sous condition situation_r822_11_13_17
-  conséquence égal à
-    ressources_ménage_arrondies
+  conséquence égal à ressources_ménage_arrondies
 ```
 
 ####### Article D832-19 | LEGIARTI000038878728
@@ -3684,7 +3700,8 @@ déclaration énumération TypeLogementFoyer:
 champ d'application ÉligibilitéAidePersonnaliséeLogement:
   exception logement_foyer
   règle condition_logement_bailleur
-  sous condition selon ménage.logement.mode_occupation sous forme
+  sous condition
+    selon ménage.logement.mode_occupation sous forme
     -- RésidentLogementFoyer contenu logement_foyer :
       logement_foyer.type_logement sous forme TypeLogementFoyer.Autre
     -- n'importe quel : faux
@@ -3743,7 +3760,8 @@ remplacée par la convention prévue au III de l'article R. 353-159 .
 champ d'application ÉligibilitéAidePersonnaliséeLogement:
   étiquette logement_foyer
   règle condition_logement_bailleur
-  sous condition selon ménage.logement.mode_occupation sous forme
+  sous condition
+    selon ménage.logement.mode_occupation sous forme
     -- RésidentLogementFoyer contenu logement_foyer :
       logement_foyer.remplit_conditions_r832_21
     # On a regroupé toutes les conditions au dessus dans une seule
@@ -3786,7 +3804,8 @@ $$\textrm{Af} = \textrm{K} \times (\textrm{E}-\textrm{E0})$$
 
 ```catala
 champ d'application CalculAidePersonnaliséeLogementFoyer:
-  définition aide_finale_formule égal à soit aide_finale égal à
+  définition aide_finale_formule égal à
+    soit aide_finale égal à
       (équivalence_loyer_éligible - équivalence_loyer_minimale)
       * coefficient_prise_en_charge_d832_25
     dans
@@ -3821,8 +3840,7 @@ champ d'application CalculAidePersonnaliséeLogementFoyer:
   définition équivalence_loyer_minimale égal à calcul_équivalence_loyer_minimale.montant
   définition calcul_équivalence_loyer_minimale.condition_2_du_832_25 égal à condition_2_du_832_25
   définition
-    calcul_équivalence_loyer_minimale.ressources_ménage_arrondies égal à
-    ressources_ménage_arrondies
+    calcul_équivalence_loyer_minimale.ressources_ménage_arrondies égal à ressources_ménage_arrondies
   définition calcul_équivalence_loyer_minimale.n_nombre_parts_d832_25 égal à n_nombre_parts_d832_25
 ```
 
@@ -3903,7 +3921,8 @@ selon la formule et les modalités précisées au 2° du présent article.
 
 ```catala
 champ d'application CalculAidePersonnaliséeLogementFoyer:
-  définition condition_2_du_832_25 égal à (
+  définition condition_2_du_832_25 égal à
+    (
       logement_foyer_jeunes_travailleurs
       et date_conventionnement >= |1990-09-30|
     )
@@ -4127,7 +4146,8 @@ par douze.
 # décimal plutôt que argent qui arrondi systématiquement au centime près
 # à chaque étape de calcul.
 champ d'application CalculÉquivalenceLoyerMinimale:
-  définition tranches_revenus_d832_26_multipliées égal à transforme chaque tranche parmi tranches_revenus_d832_26 en
+  définition tranches_revenus_d832_26_multipliées égal à
+    transforme chaque tranche parmi tranches_revenus_d832_26 en
       TrancheRevenuDécimal {
         -- haut:
           (
@@ -4142,7 +4162,8 @@ champ d'application CalculÉquivalenceLoyerMinimale:
         -- taux: tranche.taux
       }
 
-  définition montant égal à soit ressources_ménage_arrondies égal à
+  définition montant égal à
+    soit ressources_ménage_arrondies égal à
       décimal de ressources_ménage_arrondies
     dans
     argent de
@@ -4244,8 +4265,7 @@ l'aide est égal à la différence constatée.
 champ d'application CalculAidePersonnaliséeLogementFoyer:
   définition
     dépense_nette_minimale_d832_27
-  de allocation_mensuelle égal à
-    équivalence_loyer_éligible - allocation_mensuelle
+  de allocation_mensuelle égal à équivalence_loyer_éligible - allocation_mensuelle
 
   définition
     abattement_dépense_nette_minimale_d832_27
@@ -4305,8 +4325,7 @@ champ d'application CalculAllocationLogementLocatif:
   définition calcul_apl_locatif.loyer_principal égal à loyer_principal
   définition calcul_apl_locatif.ressources_ménage_arrondies égal à ressources_ménage_arrondies
   définition
-    calcul_apl_locatif.bénéficiaire_aide_adulte_ou_enfant_handicapés égal à
-    bénéficiaire_aide_adulte_ou_enfant_handicapés
+    calcul_apl_locatif.bénéficiaire_aide_adulte_ou_enfant_handicapés égal à bénéficiaire_aide_adulte_ou_enfant_handicapés
   définition calcul_apl_locatif.date_courante égal à date_courante
   définition calcul_apl_locatif.nombre_personnes_à_charge égal à nombre_personnes_à_charge
   définition calcul_apl_locatif.situation_familiale_calcul_apl égal à situation_familiale_calcul_apl
@@ -4314,8 +4333,7 @@ champ d'application CalculAllocationLogementLocatif:
   définition calcul_apl_locatif.logement_est_chambre égal à logement_est_chambre
   définition
     calcul_apl_locatif.
-      âgées_ou_handicap_adultes_hébergées_onéreux_particuliers égal à
-    âgées_ou_handicap_adultes_hébergées_onéreux_particuliers
+      âgées_ou_handicap_adultes_hébergées_onéreux_particuliers égal à âgées_ou_handicap_adultes_hébergées_onéreux_particuliers
   définition calcul_apl_locatif.type_aide égal à type_aide
   définition calcul_apl_locatif.colocation égal à colocation
   définition calcul_apl_locatif.réduction_loyer_solidarité égal à réduction_loyer_solidarité
@@ -4395,13 +4413,15 @@ nouveau loyer principal qui leur est réclamé, dans la limite du plafond fixé 
 du 3° de l'article L. 823-1 .
 
 ```catala
-champ d'application CalculAllocationLogementLocatif sous condition selon changement_logement_d842_4 sous forme
+champ d'application CalculAllocationLogementLocatif sous condition
+  selon changement_logement_d842_4 sous forme
   -- Changement contenu infos :
     loyer_principal >= infos.ancien_loyer_principal
   -- PasDeChangement : faux:
 
   exception
-  définition aide_finale_formule égal à selon changement_logement_d842_4 sous forme
+  définition aide_finale_formule égal à
+    selon changement_logement_d842_4 sous forme
     -- Changement contenu infos :
       loyer_principal
       - (infos.ancien_loyer_principal - infos.ancienne_allocation_logement)
@@ -4428,7 +4448,8 @@ L'allocation de logement est accordée au titre de la résidence principale :
 # TODO juridique: vérifier si cela s'applique à la location-accession ou pas
 champ d'application ÉligibilitéAllocationLogement:
   règle condition_accession_propriété
-  sous condition selon ménage.logement.mode_occupation sous forme
+  sous condition
+    selon ménage.logement.mode_occupation sous forme
     -- AccessionPropriétéLocalUsageExclusifHabitation : faux
     -- n'importe quel : vrai
   conséquence rempli
@@ -4459,7 +4480,8 @@ conditions de décence ;
 champ d'application ÉligibilitéAllocationLogement:
   exception
   règle condition_accession_propriété
-  sous condition selon ménage.logement.mode_occupation sous forme
+  sous condition
+    selon ménage.logement.mode_occupation sous forme
     -- AccessionPropriétéLocalUsageExclusifHabitation contenu propriétaire :
       propriétaire.prêt.titulaire_prêt sous forme Demandeur
       et (
@@ -4477,7 +4499,8 @@ figurant sur la liste mentionnée à l'article R. 321-15 ;
 champ d'application ÉligibilitéAllocationLogement:
   exception
   règle condition_accession_propriété
-  sous condition selon ménage.logement.mode_occupation sous forme
+  sous condition
+    selon ménage.logement.mode_occupation sous forme
     -- AccessionPropriétéLocalUsageExclusifHabitation contenu propriétaire :
       propriétaire.prêt.titulaire_prêt sous forme Demandeur
       et propriétaire.type_travaux_logement_r842_5 sous forme PrévuDansListeR321_15
@@ -4494,7 +4517,8 @@ mentionnés à l'article D. 331-63 .
 champ d'application ÉligibilitéAllocationLogement:
   exception
   règle condition_accession_propriété
-  sous condition selon ménage.logement.mode_occupation sous forme
+  sous condition
+    selon ménage.logement.mode_occupation sous forme
     -- AccessionPropriétéLocalUsageExclusifHabitation contenu propriétaire :
       propriétaire.prêt.titulaire_prêt sous forme Demandeur
       et propriétaire.type_travaux_logement_r842_5 sous forme AgrandirOuRendreHabitableD331_63
@@ -4511,7 +4535,8 @@ $$\textrm{Af} = \textrm{K} \times (\textrm{L} + \textrm{C}-\textrm{L0})$$
 
 ```catala
 champ d'application CalculAllocationLogementAccessionPropriété:
-  définition aide_finale_formule égal à (
+  définition aide_finale_formule égal à
+    (
       mensualité_éligible + montant_forfaitaire_charges
       - mensualité_minimale
     )
@@ -4562,8 +4587,7 @@ champ d'application CalculAllocationLogementAccessionPropriété:
   # Mettre la condition à "faux" permet d'activer le deuxième alinéa de D832-26
   définition calcul_équivalence_loyer_minimale.condition_2_du_832_25 égal à vrai
   définition
-    calcul_équivalence_loyer_minimale.ressources_ménage_arrondies égal à
-    ressources_ménage_arrondies
+    calcul_équivalence_loyer_minimale.ressources_ménage_arrondies égal à ressources_ménage_arrondies
   définition calcul_équivalence_loyer_minimale.n_nombre_parts_d832_25 égal à calcul_nombre_parts.n_nombre_parts_d832_11
   définition calcul_nombre_parts.nombre_personnes_à_charge égal à nombre_personnes_à_charge
   définition calcul_nombre_parts.situation_familiale_calcul_apl égal à situation_familiale_calcul_apl
@@ -4691,7 +4715,8 @@ l'article D. 842-7 a été établi.
 
 ```catala
 champ d'application CalculAllocationLogementAccessionPropriété:
-  définition plafond_mensualité_d842_6 égal à calcul_plafond_mensualité_d842_6 de
+  définition plafond_mensualité_d842_6 égal à
+    calcul_plafond_mensualité_d842_6 de
       date_signature_prêt,
       nombre_personnes_à_charge
 ```
@@ -4800,7 +4825,8 @@ par arrêté.
 ```catala
 champ d'application CalculAllocationLogementAccessionPropriété:
   règle condition_d842_11_3
-  sous condition (
+  sous condition
+    (
       type_travaux_logement sous forme TypeTravauxLogementR842_5.PasDeTravaux
       ou type_travaux_logement sous forme ObjectifDécenceLogement
       ou type_travaux_logement sous forme AgrandirOuRendreHabitableD331_63
@@ -4811,8 +4837,7 @@ champ d'application CalculAllocationLogementAccessionPropriété:
   exception
   définition seuil_minimal_dépense_nette_minimale
   sous condition condition_d842_11_3
-  conséquence égal à
-    ressources_ménage_arrondies * coefficient_d842_11
+  conséquence égal à ressources_ménage_arrondies * coefficient_d842_11
 ```
 
 Les ressources sont appréciées selon les modalités prévues à la section 2 du chapitre II
@@ -4832,7 +4857,8 @@ de l'article R. 842-5 ;
 ```catala
 champ d'application CalculAllocationLogementAccessionPropriété:
   définition seuil_minimal_ressources_ménage
-  sous condition (
+  sous condition
+    (
       (
         date_signature_prêt >= |1992-09-30|
         et date_signature_prêt <= |1994-09-30|
@@ -4846,8 +4872,7 @@ champ d'application CalculAllocationLogementAccessionPropriété:
         )
       )
     )
-  conséquence égal à
-    mensualité_principale * coefficient_d842_12
+  conséquence égal à mensualité_principale * coefficient_d842_12
 ```
 
 2° A un montant forfaitaire, fixé par arrêté, s'agissant des prêts signés après le
@@ -4857,10 +4882,10 @@ l'article R. 842-5 ;
 ```catala
 champ d'application CalculAllocationLogementAccessionPropriété:
   définition seuil_minimal_ressources_ménage
-  sous condition date_signature_prêt > |1994-09-30|
+  sous condition
+    date_signature_prêt > |1994-09-30|
     et type_travaux_logement sous forme PrévuDansListeR321_15
-  conséquence égal à
-    montant_forfaitaire_d842_12
+  conséquence égal à montant_forfaitaire_d842_12
 ```
 
 Ces ressources sont portées à ce montant sauf lorsque les intéressés se trouvent
@@ -4883,8 +4908,7 @@ champ d'application CalculAllocationLogementAccessionPropriété:
   définition ressources_ménage_arrondies
     état seuil
   sous condition situation_r822_11_13_17
-  conséquence égal à
-    ressources_ménage_arrondies
+  conséquence égal à ressources_ménage_arrondies
 ```
 
 ####### Article D842-13 | LEGIARTI000038878661
@@ -4909,7 +4933,8 @@ application du III de l'article 12 de la loi n° 57-908 du 7 août 1957 tendant
 à favoriser la construction de logements et les équipements collectifs.
 
 ```catala
-champ d'application ÉligibilitéAllocationLogement sous condition selon ménage.logement.mode_occupation sous forme
+champ d'application ÉligibilitéAllocationLogement sous condition
+  selon ménage.logement.mode_occupation sous forme
   -- RésidentLogementFoyer contenu logement_foyer :
     logement_foyer.construit_application_loi_1957_12_III
   -- n'importe quel : faux:
@@ -4930,7 +4955,8 @@ $$\textrm{Af} = \textrm{K} \times (\textrm{L} + \textrm{C}-\textrm{L0})$$
 
 ```catala
 champ d'application CalculAllocationLogementFoyer:
-  définition aide_finale_formule égal à (
+  définition aide_finale_formule égal à
+    (
       équivalence_loyer
       + montant_forfaitaire_charges
       - loyer_minimal
@@ -4971,8 +4997,7 @@ champ d'application CalculAllocationLogementFoyer:
   # des renvois).
   définition calcul_équivalence_loyer_minimale.condition_2_du_832_25 égal à vrai
   définition
-    calcul_équivalence_loyer_minimale.ressources_ménage_arrondies égal à
-    ressources_ménage_arrondies
+    calcul_équivalence_loyer_minimale.ressources_ménage_arrondies égal à ressources_ménage_arrondies
 
   définition calcul_nombre_parts.nombre_personnes_à_charge égal à nombre_personnes_à_charge
   définition calcul_nombre_parts.situation_familiale_calcul_apl égal à situation_familiale_calcul_apl
@@ -5421,14 +5446,16 @@ plus de deux personnes.
 champ d'application ÉligibilitéAidesPersonnelleLogement:
   étiquette r_844_4 exception base
   règle condition_logement_surface
-  sous condition ménage.personnes_âgées_handicapées_foyer_r844_4
+  sous condition
+    ménage.personnes_âgées_handicapées_foyer_r844_4
     et ménage.logement.surface_m_carrés
     >= (si nombre_personnes_logement = 1 alors 9 sinon 16)
   conséquence rempli
 
   exception r_844_4
   règle condition_logement_surface
-  sous condition ménage.personnes_âgées_handicapées_foyer_r844_4
+  sous condition
+    ménage.personnes_âgées_handicapées_foyer_r844_4
     et nombre_personnes_logement > 2
   conséquence non rempli
 ```
@@ -5502,7 +5529,8 @@ personnes et plus.
 champ d'application ÉligibilitéAidesPersonnelleLogement:
   exception base
   règle condition_logement_surface
-  sous condition ménage.résidence sous forme Mayotte
+  sous condition
+    ménage.résidence sous forme Mayotte
     et soit condition_logement_surface_minimale_sans_seuil_m_carrés égal à
       (
         selon ménage.situation_familiale sous forme
@@ -5668,7 +5696,8 @@ logements très sociaux, en accession à la propriété aidée par l'Etat ;
 champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2023-04-05|:
   exception
   règle condition_d842_11_3
-  sous condition (
+  sous condition
+    (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Guyane : vrai
@@ -5702,10 +5731,10 @@ du 2° de l'article D. 832-25 est limitée à six enfants ;
 champ d'application CalculNombrePartLogementFoyer sous condition date_courante >= |2019-09-01| et date_courante < |2023-04-05|:
   exception d832_25_2
   définition n_nombre_parts_d832_25_majoration
-  sous condition limitation_majoration_personnes_à_charge
+  sous condition
+    limitation_majoration_personnes_à_charge
     et nombre_personnes_à_charge > 6
-  conséquence égal à
-    1,0
+  conséquence égal à 1,0
 
 # Ci-dessus, nous avons modifié le calcul de CalculNombrePartLogementFoyer
 # lorsque la "limitation_majoration_personnes_à_charge" est activée. Mais il
@@ -5726,7 +5755,8 @@ champ d'application CalculAidePersonnaliséeLogementFoyer sous condition date_co
 # C'est chose faite ci-dessous.
 champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2019-09-01| et date_courante < |2023-04-05|:
   règle calcul_apl_logement_foyer.limitation_majoration_personnes_à_charge
-  sous condition selon résidence sous forme
+  sous condition
+    selon résidence sous forme
     -- Guadeloupe : vrai
     -- Guyane : vrai
     -- Martinique : vrai
@@ -5744,7 +5774,8 @@ logements très sociaux, en accession à la propriété aidée par l'Etat ;
 champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2019-09-01| et date_courante < |2023-04-05|:
   exception
   règle condition_d842_11_3
-  sous condition (
+  sous condition
+    (
       selon résidence sous forme
       -- Guadeloupe : vrai
       -- Guyane : vrai
@@ -5771,7 +5802,8 @@ du 2° de l'article D. 832-25 est limitée à six enfants.
 ```catala
 champ d'application CalculAllocationLogementFoyer sous condition date_courante >= |2019-09-01| et date_courante < |2023-04-05|:
   règle calcul_apl_logement_foyer.limitation_majoration_personnes_à_charge
-  sous condition selon résidence sous forme
+  sous condition
+    selon résidence sous forme
     -- Guadeloupe : vrai
     -- Guyane : vrai
     -- Martinique : vrai
@@ -5803,7 +5835,8 @@ fixé à vingt-deux ans.
 champ d'application ÉligibilitéAidesPersonnelleLogement:
   exception r823_4_enfants
   définition prestations_familiales.âge_l512_3_2
-  sous condition (
+  sous condition
+    (
       selon ménage.résidence sous forme
       -- Guadeloupe : vrai
       -- Guyane : vrai
@@ -5812,8 +5845,7 @@ champ d'application ÉligibilitéAidesPersonnelleLogement:
       -- Mayotte : vrai
       -- n'importe quel : faux
     )
-  conséquence égal à
-    22 an
+  conséquence égal à 22 an
 ```
 
 ###### Article D861-10 | LEGIARTI000047985420
@@ -5871,7 +5903,8 @@ Pour leur application en Guadeloupe, en Guyane, en Martinique, à La Réunion et
 # l'objet d'une convention, prévue à l'article L. 353-2, signée avant le 1er
 # janvier 1995. On vient donc raffiner la condition d'exclusion de
 # "condition_logement_bailleur".
-champ d'application ÉligibilitéAidePersonnaliséeLogement sous condition date_courante >= |2023-04-05|
+champ d'application ÉligibilitéAidePersonnaliséeLogement sous condition
+  date_courante >= |2023-04-05|
   et selon ménage.résidence sous forme
   -- Guadeloupe : vrai
   -- Guyane : vrai
@@ -5881,7 +5914,8 @@ champ d'application ÉligibilitéAidePersonnaliséeLogement sous condition date_
   -- n'importe quel : faux:
   exception logement_foyer
   règle condition_logement_bailleur
-  sous condition selon ménage.logement.mode_occupation sous forme
+  sous condition
+    selon ménage.logement.mode_occupation sous forme
     -- RésidentLogementFoyer contenu logement_foyer :
       logement_foyer.type_logement sous forme FoyerJeunesTravailleursOuMigrantsConventionnéL353_2Avant1995
     -- n'importe quel : faux
@@ -5934,7 +5968,8 @@ Pour leur application en Guadeloupe, en Guyane, en Martinique, à La Réunion et
 1° A l'article D. 832-25 , le deuxième alinéa et le 2° ne sont pas applicables ;
 
 ```catala
-champ d'application CalculAidePersonnaliséeLogementFoyer sous condition date_courante >= |2023-04-05|
+champ d'application CalculAidePersonnaliséeLogementFoyer sous condition
+  date_courante >= |2023-04-05|
   et selon résidence sous forme
   -- Guadeloupe : vrai
   -- Guyane : vrai
@@ -6018,12 +6053,12 @@ champ d'application ÉligibilitéAidesPersonnelleLogement sous condition date_co
 
   exception r823_4_enfants
   définition prestations_familiales.âge_l512_3_2
-  sous condition selon ménage.résidence sous forme
+  sous condition
+    selon ménage.résidence sous forme
     -- SaintBarthélemy : vrai
     -- SaintMartin : vrai
     -- n'importe quel : faux
-  conséquence égal à
-    22 an
+  conséquence égal à 22 an
 ```
 
 3° Au 2° de l'article R. 823-11 , les mots : " définies au I de l'article L. 521-2 du
@@ -6074,8 +6109,7 @@ champ d'application ÉligibilitéAidesPersonnelleLogement:
 champ d'application ÉligibilitéAidePersonnaliséeLogement:
   définition éligibilité_commune.date_entrée_vigueur_différée_cch
   sous condition ménage.logement.mode_occupation sous forme AccessionPropriétéLocalUsageExclusifHabitation
-  conséquence égal à
-    |2021-05-01|
+  conséquence égal à |2021-05-01|
 ```
 
 ###### Article R862-3 | LEGIARTI000039621265
@@ -6216,7 +6250,8 @@ logements très sociaux, en accession à la propriété aidée par l'Etat ;
 champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2023-04-05|:
   exception
   règle condition_d842_11_3
-  sous condition (
+  sous condition
+    (
       selon résidence sous forme
       -- SaintBarthélemy : vrai
       -- SaintMartin : vrai
@@ -6249,7 +6284,8 @@ au d du 2° de l'article D. 832-25 est limitée à six enfants ;
 # Dispositif déjà codé dans D861-8, ici on l'active succintement.
 champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2019-09-01| et date_courante < |2023-04-05|:
   règle calcul_apl_logement_foyer.limitation_majoration_personnes_à_charge
-  sous condition selon résidence sous forme
+  sous condition
+    selon résidence sous forme
     -- SaintBarthélemy : vrai
     -- SaintMartin : vrai
     -- n'importe quel : faux
@@ -6264,7 +6300,8 @@ logements très sociaux, en accession à la propriété aidée par l'Etat ;
 champ d'application CalculAllocationLogementAccessionPropriété sous condition date_courante >= |2019-09-01| et date_courante < |2023-04-05|:
   exception
   règle condition_d842_11_3
-  sous condition (
+  sous condition
+    (
       selon résidence sous forme
       -- SaintBarthélemy : vrai
       -- SaintMartin : vrai

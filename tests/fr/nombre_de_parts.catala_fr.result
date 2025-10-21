@@ -112,7 +112,8 @@ déclaration champ d'application NombreDeParts1:
   résultat sortie contenu IR.NombreDeParts
 
 champ d'application NombreDeParts1:
-  définition sortie égal à (
+  définition sortie égal à
+    (
       résultat de IR.NombreDeParts avec {
         -- foyer_fiscal:
           (
@@ -154,7 +155,8 @@ déclaration champ d'application NombreDeParts2:
   résultat sortie contenu IR.NombreDeParts
 
 champ d'application NombreDeParts2:
-  définition sortie égal à (
+  définition sortie égal à
+    (
       résultat de IR.NombreDeParts avec {
         -- foyer_fiscal:
           (
@@ -325,7 +327,8 @@ déclaration champ d'application NombreDeParts3:
   résultat sortie contenu IR.NombreDeParts
 
 champ d'application NombreDeParts3:
-  définition sortie égal à (
+  définition sortie égal à
+    (
       résultat de Interface .IR.NombreDeParts avec {
         -- foyer_fiscal:
           (
@@ -552,7 +555,8 @@ déclaration champ d'application NombreDeParts4:
   résultat sortie contenu IR.NombreDeParts
 
 champ d'application NombreDeParts4:
-  définition sortie égal à (
+  définition sortie égal à
+    (
       résultat de Interface .IR.NombreDeParts avec {
         -- foyer_fiscal:
           (
@@ -704,7 +708,8 @@ déclaration champ d'application NombreDeParts5:
   résultat sortie contenu IR.NombreDeParts
 
 champ d'application NombreDeParts5:
-  définition sortie égal à (
+  définition sortie égal à
+    (
       résultat de IR.NombreDeParts avec {
         -- foyer_fiscal:
           (

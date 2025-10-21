@@ -33,7 +33,8 @@ son montant est porté à 10,03 € l'heure.
 ```catala
 champ d'application Smic:
   définition brut_horaire
-  sous condition date_courante >= |2019-01-01|
+  sous condition
+    date_courante >= |2019-01-01|
     et date_courante <= |2019-12-31|
     et (
       (résidence = Métropole)
@@ -45,8 +46,7 @@ champ d'application Smic:
       ou (résidence = SaintMartin)
       ou (résidence = SaintPierreEtMiquelon)
     )
-  conséquence égal à
-    10,03 €
+  conséquence égal à 10,03 €
 ```
 
 2° A Mayotte, son montant est fixé à 7,57 € l'heure.
@@ -54,13 +54,13 @@ champ d'application Smic:
 ```catala
 champ d'application Smic:
   définition brut_horaire
-  sous condition date_courante >= |2019-01-01|
+  sous condition
+    date_courante >= |2019-01-01|
     et date_courante <= |2019-12-31|
     et (
       (résidence = Mayotte)
     )
-  conséquence égal à
-    7,57 €
+  conséquence égal à 7,57 €
 ```
 
 ## Décret n° 2019-1387 du 18 décembre 2019 portant relèvement du salaire minimum de croissance
@@ -78,7 +78,8 @@ son montant est porté à 10,15 € l'heure ;
 ```catala
 champ d'application Smic:
   définition brut_horaire
-  sous condition date_courante >= |2020-01-01|
+  sous condition
+    date_courante >= |2020-01-01|
     et date_courante <= |2020-12-31|
     et (
       (résidence = Métropole)
@@ -90,8 +91,7 @@ champ d'application Smic:
       ou (résidence = SaintMartin)
       ou (résidence = SaintPierreEtMiquelon)
     )
-  conséquence égal à
-    10,15 €
+  conséquence égal à 10,15 €
 ```
 
 2° A Mayotte, son montant est fixé à 7,66 € l'heure.
@@ -99,13 +99,13 @@ champ d'application Smic:
 ```catala
 champ d'application Smic:
   définition brut_horaire
-  sous condition date_courante >= |2020-01-01|
+  sous condition
+    date_courante >= |2020-01-01|
     et date_courante <= |2020-12-31|
     et (
       (résidence = Mayotte)
     )
-  conséquence égal à
-    7,66 €
+  conséquence égal à 7,66 €
 ```
 
 ## Décret n° 2020-1598 du 16 décembre 2020 portant relèvement du salaire minimum de croissance
@@ -123,7 +123,8 @@ son montant est porté à 10,25 € l'heure ;
 ```catala
 champ d'application Smic:
   définition brut_horaire
-  sous condition date_courante >= |2021-01-01|
+  sous condition
+    date_courante >= |2021-01-01|
     et date_courante <= |2021-12-31|
     et (
       (résidence = Métropole)
@@ -135,8 +136,7 @@ champ d'application Smic:
       ou (résidence = SaintMartin)
       ou (résidence = SaintPierreEtMiquelon)
     )
-  conséquence égal à
-    10,25 €
+  conséquence égal à 10,25 €
 ```
 
 2° A Mayotte, son montant est fixé à 7,74 € l'heure.
@@ -144,13 +144,13 @@ champ d'application Smic:
 ```catala
 champ d'application Smic:
   définition brut_horaire
-  sous condition date_courante >= |2021-01-01|
+  sous condition
+    date_courante >= |2021-01-01|
     et date_courante <= |2021-12-31|
     et (
       (résidence = Mayotte)
     )
-  conséquence égal à
-    7,74 €
+  conséquence égal à 7,74 €
 ```
 
 ## Décret n° 2021-1741 du 22 décembre 2021 portant relèvement du salaire minimum de croissance
@@ -168,7 +168,8 @@ porté à 10,57 euros l'heure.
 ```catala
 champ d'application Smic:
   définition brut_horaire
-  sous condition date_courante >= |2022-01-01|
+  sous condition
+    date_courante >= |2022-01-01|
     et date_courante <= |2022-04-30|
     et (
       (résidence = Métropole)
@@ -180,8 +181,7 @@ champ d'application Smic:
       ou (résidence = SaintMartin)
       ou (résidence = SaintPierreEtMiquelon)
     )
-  conséquence égal à
-    10,57 €
+  conséquence égal à 10,57 €
 ```
 
 2° A Mayotte, son montant est fixé à 7,98 euros l'heure.
@@ -189,13 +189,13 @@ champ d'application Smic:
 ```catala
 champ d'application Smic:
   définition brut_horaire
-  sous condition date_courante >= |2022-01-01|
+  sous condition
+    date_courante >= |2022-01-01|
     et date_courante <= |2022-04-30|
     et (
       (résidence = Mayotte)
     )
-  conséquence égal à
-    7,98 €
+  conséquence égal à 7,98 €
 ```
 
 ## Arrêté du 19 avril 2022 relatif au relèvement du salaire minimum de croissance
@@ -213,7 +213,8 @@ est porté à 10,85 € l'heure ;
 ```catala
 champ d'application Smic:
   définition brut_horaire
-  sous condition date_courante >= |2022-05-01|
+  sous condition
+    date_courante >= |2022-05-01|
     et date_courante <= |2022-07-31|
     et (
       (résidence = Métropole)
@@ -225,8 +226,7 @@ champ d'application Smic:
       ou (résidence = SaintMartin)
       ou (résidence = SaintPierreEtMiquelon)
     )
-  conséquence égal à
-    10,85 €
+  conséquence égal à 10,85 €
 ```
 
 2° A Mayotte, son montant est fixé à 8,19 € l'heure.
@@ -234,13 +234,13 @@ champ d'application Smic:
 ```catala
 champ d'application Smic:
   définition brut_horaire
-  sous condition date_courante >= |2022-05-01|
+  sous condition
+    date_courante >= |2022-05-01|
     et date_courante <= |2022-07-31|
     et (
       (résidence = Mayotte)
     )
-  conséquence égal à
-    8,19 €
+  conséquence égal à 8,19 €
 ```
 
 ## Arrêté du 29 juillet 2022 relatif au relèvement du salaire minimum de croissance
@@ -258,7 +258,8 @@ son montant est porté à 11,07 € l'heure ;
 ```catala
 champ d'application Smic:
   définition brut_horaire
-  sous condition date_courante >= |2022-08-01|
+  sous condition
+    date_courante >= |2022-08-01|
     et date_courante <= |2022-12-31|
     et (
       (résidence = Métropole)
@@ -270,8 +271,7 @@ champ d'application Smic:
       ou (résidence = SaintMartin)
       ou (résidence = SaintPierreEtMiquelon)
     )
-  conséquence égal à
-    11,07 €
+  conséquence égal à 11,07 €
 ```
 
 2° A Mayotte, son montant est fixé à 8,35 € l'heure.
@@ -279,13 +279,13 @@ champ d'application Smic:
 ```catala
 champ d'application Smic:
   définition brut_horaire
-  sous condition date_courante >= |2022-08-01|
+  sous condition
+    date_courante >= |2022-08-01|
     et date_courante <= |2022-12-31|
     et (
       (résidence = Mayotte)
     )
-  conséquence égal à
-    8,35 €
+  conséquence égal à 8,35 €
 ```
 
 ## Décret n° 2022-1608 du 22 décembre 2022 portant relèvement du salaire minimum de croissance
@@ -304,7 +304,8 @@ son montant est porté à 11,27 euros l'heure ;
 ```catala
 champ d'application Smic:
   définition brut_horaire
-  sous condition date_courante >= |2023-01-01|
+  sous condition
+    date_courante >= |2023-01-01|
     et date_courante < |2023-05-01|
     et (
       (résidence = Métropole)
@@ -316,8 +317,7 @@ champ d'application Smic:
       ou (résidence = SaintMartin)
       ou (résidence = SaintPierreEtMiquelon)
     )
-  conséquence égal à
-    11,27 €
+  conséquence égal à 11,27 €
 ```
 
 2° A Mayotte, son montant est fixé à 8,51 euros l'heure.
@@ -325,13 +325,13 @@ champ d'application Smic:
 ```catala
 champ d'application Smic:
   définition brut_horaire
-  sous condition date_courante >= |2023-01-01|
+  sous condition
+    date_courante >= |2023-01-01|
     et date_courante < |2023-05-01|
     et (
       (résidence = Mayotte)
     )
-  conséquence égal à
-    8,51 €
+  conséquence égal à 8,51 €
 ```
 
 ## Arrêté du 26 avril 2023 relatif au relèvement du salaire minimum de croissance
@@ -349,7 +349,8 @@ est porté à 11,52 € l'heure ;
 ```catala
 champ d'application Smic:
   définition brut_horaire
-  sous condition date_courante >= |2023-05-01|
+  sous condition
+    date_courante >= |2023-05-01|
     et date_courante < |2024-01-01|
     et (
       (résidence = Métropole)
@@ -361,8 +362,7 @@ champ d'application Smic:
       ou (résidence = SaintMartin)
       ou (résidence = SaintPierreEtMiquelon)
     )
-  conséquence égal à
-    11,52 €
+  conséquence égal à 11,52 €
 ```
 
 2° A Mayotte, son montant est fixé à 8,70 € l'heure.
@@ -370,13 +370,13 @@ champ d'application Smic:
 ```catala
 champ d'application Smic:
   définition brut_horaire
-  sous condition date_courante >= |2023-05-01|
+  sous condition
+    date_courante >= |2023-05-01|
     et date_courante < |2024-01-01|
     et (
       (résidence = Mayotte)
     )
-  conséquence égal à
-    8,70 €
+  conséquence égal à 8,70 €
 ```
 
 ## Décret n° 2023-1216 du 20 décembre 2023 portant relèvement du salaire minimum de croissance
@@ -395,7 +395,8 @@ est porté à 11,65 euros l'heure ;
 ```catala
 champ d'application Smic:
   définition brut_horaire
-  sous condition date_courante >= |2024-01-01|
+  sous condition
+    date_courante >= |2024-01-01|
     et (
       (résidence = Métropole)
       ou (résidence = Guadeloupe)
@@ -406,8 +407,7 @@ champ d'application Smic:
       ou (résidence = SaintMartin)
       ou (résidence = SaintPierreEtMiquelon)
     )
-  conséquence égal à
-    11,65 €
+  conséquence égal à 11,65 €
 ```
 
 2° A Mayotte, son montant est fixé à 8,80 euros l'heure.
@@ -415,10 +415,10 @@ champ d'application Smic:
 ```catala
 champ d'application Smic:
   définition brut_horaire
-  sous condition date_courante >= |2024-01-01|
+  sous condition
+    date_courante >= |2024-01-01|
     et (
       (résidence = Mayotte)
     )
-  conséquence égal à
-    8,80 €
+  conséquence égal à 8,80 €
 ```

@@ -12,7 +12,8 @@ déclaration champ d'application Données:
   résultat enfant5 contenu AF.EnfantEntrée
 
 champ d'application Données:
-  définition enfant1 égal à AF.EnfantEntrée {
+  définition enfant1 égal à
+    AF.EnfantEntrée {
       -- d_identifiant: 1
       -- d_date_de_naissance: |2007-01-01|
       -- d_rémuneration_mensuelle: 0€
@@ -20,7 +21,8 @@ champ d'application Données:
       -- d_a_déjà_ouvert_droit_aux_allocations_familiales: vrai
       -- d_bénéficie_titre_personnel_aide_personnelle_logement: faux
     }
-  définition enfant2 égal à AF.EnfantEntrée {
+  définition enfant2 égal à
+    AF.EnfantEntrée {
       -- d_identifiant: 2
       -- d_date_de_naissance: |2009-01-01|
       -- d_rémuneration_mensuelle: 0€
@@ -28,7 +30,8 @@ champ d'application Données:
       -- d_a_déjà_ouvert_droit_aux_allocations_familiales: vrai
       -- d_bénéficie_titre_personnel_aide_personnelle_logement: faux
     }
-  définition enfant3 égal à AF.EnfantEntrée {
+  définition enfant3 égal à
+    AF.EnfantEntrée {
       -- d_identifiant: 3
       -- d_date_de_naissance: |2003-01-01|
       -- d_rémuneration_mensuelle: 400€
@@ -36,7 +39,8 @@ champ d'application Données:
       -- d_a_déjà_ouvert_droit_aux_allocations_familiales: vrai
       -- d_bénéficie_titre_personnel_aide_personnelle_logement: faux
     }
-  définition enfant4 égal à AF.EnfantEntrée {
+  définition enfant4 égal à
+    AF.EnfantEntrée {
       -- d_identifiant: 4
       -- d_date_de_naissance: |2001-01-01|
       -- d_rémuneration_mensuelle: 1100€
@@ -44,7 +48,8 @@ champ d'application Données:
       -- d_a_déjà_ouvert_droit_aux_allocations_familiales: vrai
       -- d_bénéficie_titre_personnel_aide_personnelle_logement: faux
     }
-  définition enfant5 égal à AF.EnfantEntrée {
+  définition enfant5 égal à
+    AF.EnfantEntrée {
       -- d_identifiant: 5
       -- d_date_de_naissance: |2000-01-01|
       -- d_rémuneration_mensuelle: 0€
@@ -123,7 +128,8 @@ déclaration champ d'application Test6:
   f champ d'application AF.InterfaceAllocationsFamiliales
 
 champ d'application Test6:
-  définition f.i_enfants égal à [
+  définition f.i_enfants égal à
+    [
       AF.EnfantEntrée {
         -- d_identifiant: 0
         -- d_date_de_naissance: |2009-11-10|
@@ -164,7 +170,8 @@ déclaration champ d'application Test8:
   f champ d'application AF.InterfaceAllocationsFamiliales
 
 champ d'application Test8:
-  définition f.i_enfants égal à [
+  définition f.i_enfants égal à
+    [
       AF.EnfantEntrée {
         -- d_identifiant: 0
         -- d_date_de_naissance: |2004-01-01|
@@ -192,7 +199,8 @@ déclaration champ d'application Test9:
   f champ d'application AF.InterfaceAllocationsFamiliales
 
 champ d'application Test9:
-  définition f.i_enfants égal à [
+  définition f.i_enfants égal à
+    [
       AF.EnfantEntrée {
         -- d_identifiant: 0
         -- d_date_de_naissance: |2001-07-27|
@@ -220,7 +228,8 @@ déclaration champ d'application Test10:
   f champ d'application AF.InterfaceAllocationsFamiliales
 
 champ d'application Test10:
-  définition f.i_enfants égal à [
+  définition f.i_enfants égal à
+    [
       AF.EnfantEntrée {
         -- d_identifiant: 0
         -- d_date_de_naissance: |2003-02-22|
@@ -248,7 +257,8 @@ déclaration champ d'application Test11:
   f champ d'application AF.InterfaceAllocationsFamiliales
 
 champ d'application Test11:
-  définition f.i_enfants égal à [
+  définition f.i_enfants égal à
+    [
       AF.EnfantEntrée {
         -- d_identifiant: 0
         -- d_date_de_naissance: |2003-02-22|
@@ -284,7 +294,8 @@ déclaration champ d'application Test12:
   f champ d'application AF.InterfaceAllocationsFamiliales
 
 champ d'application Test12:
-  définition f.i_enfants égal à [
+  définition f.i_enfants égal à
+    [
       AF.EnfantEntrée {
         -- d_identifiant: 0
         -- d_date_de_naissance: |2003-02-22|
@@ -329,7 +340,8 @@ déclaration champ d'application Test13:
   f champ d'application AF.InterfaceAllocationsFamiliales
 
 champ d'application Test13:
-  définition f.i_enfants égal à [
+  définition f.i_enfants égal à
+    [
       AF.EnfantEntrée {
         -- d_identifiant: 0
         -- d_date_de_naissance: |2008-02-22|
@@ -350,7 +362,8 @@ déclaration champ d'application Test14:
   f champ d'application AF.InterfaceAllocationsFamiliales
 
 champ d'application Test14:
-  définition f.i_enfants égal à [
+  définition f.i_enfants égal à
+    [
       AF.EnfantEntrée {
         -- d_identifiant: 0
         -- d_date_de_naissance: |2004-12-22|

@@ -41,6 +41,7 @@ déclaration accès_jour
 déclaration premier_jour_du_mois
   contenu date
   dépend de d contenu date
-  égal à soit ymd égal à vers_année_mois_jour de d dans
+  égal à
+    soit ymd égal à vers_année_mois_jour de d dans
     depuis_année_mois_jour de (ymd.1, ymd.2, 1)
 ```

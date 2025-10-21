@@ -28,7 +28,8 @@ scope GamingAuthorized:
   in accordance with the authority.
 ```catala
 scope GamingAuthorized:
-  definition amountOfPrizesGreaterThan30000 equals (
+  definition amountOfPrizesGreaterThan30000 equals
+    (
       progressiveLottery.totalValueOfThePrizes < $30000
       or progressiveLottery.holdsAuthority
     )

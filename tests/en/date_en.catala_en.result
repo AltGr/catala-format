@@ -59,6 +59,7 @@ declaration get_day
 declaration first_day_of_month
   content date
   depends on d content date
-  equals let ymd equals to_year_month_day of d in
+  equals
+    let ymd equals to_year_month_day of d in
     of_year_month_day of (ymd.1, ymd.2, 1)
 ```

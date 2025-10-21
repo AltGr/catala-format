@@ -101,7 +101,8 @@ of the taxpayer begins.
 ```catala
 scope BaseChildTaxpayerQualification:
   rule is_qualifying
-  under condition relationship_requirement
+  under condition
+    relationship_requirement
     and residence_requirement
     and age_requirement
     and self_support_requirement

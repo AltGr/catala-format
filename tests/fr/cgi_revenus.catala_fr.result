@@ -39,8 +39,7 @@ sociétés de capitaux ;
 champ d'application TraitementsSalairesDéclarant:
   définition traitements_salaires_avec_déduction_frais_professionnels
     état base
-  égal à
-    revenus.traitements_salaires
+  égal à revenus.traitements_salaires
 # Les traitements et salaires comprennent aussi d'autres revenus qui seront
 # ajoutés dans les articles correspondants.
 ```
@@ -125,7 +124,8 @@ champ d'application TraitementsSalairesFoyerFiscal:
     # fraction inférieure à 300 000 € (article 80 quaterdecies)
     + revenus.acquisition_d_actions_gratuites_gain_imposable
 
-  définition revenu_brut_global égal à plancher de
+  définition revenu_brut_global égal à
+    plancher de
       solde_revenu_brut_global_hors_quotient_avant_déficit_quotient,
       0 €
 
@@ -133,8 +133,7 @@ champ d'application BénéficesNonCommerciauxDéclarant:
   # Régime de l'article 93
   définition revenus_imposables_réel_professionnels
     état base
-  égal à
-    revenus.professionnels.généraux.revenus_imposables
+  égal à revenus.professionnels.généraux.revenus_imposables
 
   définition solde_net_professionnel
     état revenus_imposables_réel
@@ -144,8 +143,7 @@ champ d'application BénéficesNonCommerciauxDéclarant:
 
   définition revenus_imposables_réel_non_professionnels
     état base
-  égal à
-    revenus.non_professionnels.généraux.revenus_imposables
+  égal à revenus.non_professionnels.généraux.revenus_imposables
 
   définition solde_net_non_professionnel
     état revenus_imposables_réel
@@ -169,7 +167,8 @@ champ d'application BénéficesNonCommerciauxDéclarant:
     - abattement_forfaitaire_micro_non_professionnel
 
 champ d'application BénéficesNonCommerciauxFoyerFiscal:
-  définition résultats_liquidation_bénéfices_non_commerciaux égal à transforme chaque revenus_déclarant parmi revenus en
+  définition résultats_liquidation_bénéfices_non_commerciaux égal à
+    transforme chaque revenus_déclarant parmi revenus en
       résultat de BénéficesNonCommerciauxDéclarant avec {
         -- année_revenus: année_revenus
         -- revenus: revenus_déclarant
@@ -183,7 +182,8 @@ champ d'application BénéficesNonCommerciauxFoyerFiscal:
     parmi résultats_liquidation_bénéfices_non_commerciaux en
       résultat_liquidation.solde_net_non_professionnel
 
-  définition solde_net_global_professionnel égal à somme argent de
+  définition solde_net_global_professionnel égal à
+    somme argent de
     transforme chaque résultat_liquidation
     parmi résultats_liquidation_bénéfices_non_commerciaux en
       résultat_liquidation.solde_net_professionnel
@@ -200,7 +200,8 @@ champ d'application BénéficesNonCommerciauxFoyerFiscal:
     + plancher de (solde_net_global_professionnel, 0 €)
 
 champ d'application BénéficesIndustrielsCommerciauxFoyerFiscal:
-  définition résultats_liquidation_bénéfices_industriels_commerciaux égal à transforme chaque revenus_déclarant parmi revenus en
+  définition résultats_liquidation_bénéfices_industriels_commerciaux égal à
+    transforme chaque revenus_déclarant parmi revenus en
       résultat de BénéficesIndustrielsCommerciauxDéclarant avec {
         -- année_revenus: année_revenus
         -- revenus: revenus_déclarant
@@ -214,7 +215,8 @@ champ d'application BénéficesIndustrielsCommerciauxFoyerFiscal:
     parmi résultats_liquidation_bénéfices_industriels_commerciaux en
       résultat_liquidation.solde_net_non_professionnel_hors_locations_meublées
 
-  définition solde_net_global_professionnel égal à somme argent de
+  définition solde_net_global_professionnel égal à
+    somme argent de
     transforme chaque résultat_liquidation
     parmi résultats_liquidation_bénéfices_industriels_commerciaux en
       résultat_liquidation.solde_net_professionnel
@@ -329,8 +331,7 @@ n° 2010-462 du 6 mai 2010.
 champ d'application BénéficesIndustrielsCommerciauxDéclarant:
   définition revenus_imposables_réel_professionnels
     état base
-  égal à
-    revenus.professionnels.revenus_imposables_réel
+  égal à revenus.professionnels.revenus_imposables_réel
 
   définition solde_net_professionnel
     état revenus_imposables_réel
@@ -340,8 +341,7 @@ champ d'application BénéficesIndustrielsCommerciauxDéclarant:
 
   définition revenus_imposables_réel_non_professionnels
     état base
-  égal à
-    revenus.non_professionnels.généraux.revenus_imposables_réel
+  égal à revenus.non_professionnels.généraux.revenus_imposables_réel
 
   définition solde_net_non_professionnel_hors_locations_meublées
     état revenus_imposables_réel
@@ -514,8 +514,7 @@ séparée au taux de 12,8 %.
 champ d'application PrélèvementPlusMoinsValueLongTermeBénéficesIndustrielsCommerciaux:
   définition prélèvement_libératoire
     état base
-  égal à
-    (plancher de (plus_values_nettes - moins_values_nettes), 0 €) * 12,8%
+  égal à (plancher de (plus_values_nettes - moins_values_nettes), 0 €) * 12,8%
 
 champ d'application BénéficesIndustrielsCommerciauxDéclarant:
   définition prélèvement_libératoire_plus_values_long_terme égal à
@@ -555,7 +554,8 @@ champ d'application BénéficesIndustrielsCommerciauxDéclarant:
 # s'applique aussi aux plus-values nettes à long terme des bénéfices non
 # commerciaux (BNC).
 champ d'application BénéficesNonCommerciauxDéclarant:
-  définition prélèvement_libératoire_plus_values_long_terme égal à (
+  définition prélèvement_libératoire_plus_values_long_terme égal à
+    (
       résultat de PrélèvementPlusMoinsValueLongTermeBénéficesIndustrielsCommerciaux avec {
         -- plus_values_nettes:
           revenus.professionnels.généraux.plus_values_nettes_long_terme_micro
@@ -844,7 +844,8 @@ champ d'application BénéficesIndustrielsCommerciauxDéclarant:
   # de l'abattement sur tous les revenus micro BIC du déclarant. Il nous faut
   # donc sommer les différentes composantes de l'abattement pour avoir
   # l'assiette du plancher.
-  définition plancher_abattement_forfaitaire_micro_total égal à soit abattement_total égal à abattement_forfaitaire_micro_total_marchandises état arrondissement
+  définition plancher_abattement_forfaitaire_micro_total égal à
+    soit abattement_total égal à abattement_forfaitaire_micro_total_marchandises état arrondissement
     + abattement_forfaitaire_micro_total_services état arrondissement
     + abattement_spécial_micro_total_location_meublées_rurales_spéciales
       état arrondissement
@@ -880,18 +881,15 @@ champ d'application BénéficesIndustrielsCommerciauxDéclarant:
 
   définition abattement_forfaitaire_micro_total_marchandises
     état plancher
-  égal à
-    pro_rata_plancher_abattement_forfaitaire_total.valeur_proratisée_1
+  égal à pro_rata_plancher_abattement_forfaitaire_total.valeur_proratisée_1
 
   définition abattement_forfaitaire_micro_total_services
     état plancher
-  égal à
-    pro_rata_plancher_abattement_forfaitaire_total.valeur_proratisée_2
+  égal à pro_rata_plancher_abattement_forfaitaire_total.valeur_proratisée_2
 
   définition abattement_spécial_micro_total_location_meublées_rurales_spéciales
     état plancher
-  égal à
-    pro_rata_plancher_abattement_forfaitaire_total.valeur_proratisée_3
+  égal à pro_rata_plancher_abattement_forfaitaire_total.valeur_proratisée_3
 ```
 
 -71 % pour le chiffre d'affaires provenant d'activités de la catégorie
@@ -931,7 +929,8 @@ champ d'application BénéficesIndustrielsCommerciauxDéclarant:
         vrai
       -- n'importe quel : faux
 
-  définition assiette_abattement_forfaitaire_micro_marchandises égal à revenus.professionnels.revenus_imposables_micro_marchandises
+  définition assiette_abattement_forfaitaire_micro_marchandises égal à
+    revenus.professionnels.revenus_imposables_micro_marchandises
     + (
       somme argent de
       transforme chaque revenu_exceptionnel_ou_différé
@@ -957,20 +956,17 @@ champ d'application BénéficesIndustrielsCommerciauxDéclarant:
 
   définition abattement_forfaitaire_micro_total_marchandises
     état base
-  égal à
-    assiette_abattement_forfaitaire_micro_marchandises * 71%
+  égal à assiette_abattement_forfaitaire_micro_marchandises * 71%
 
   # Ensuite, on pro-ratise cet abattement sur les revenus quotientés,
   # et les BIC professionnels et non-professionnels. Voir le calcul pour
   # les revenus quotientés dans l'article 163-0 A.
 
   définition
-    pro_rata_abattement_forfaitaire_micro_marchandises.montant_à_distribuer égal à
-    abattement_forfaitaire_micro_total_marchandises
+    pro_rata_abattement_forfaitaire_micro_marchandises.montant_à_distribuer égal à abattement_forfaitaire_micro_total_marchandises
 
   définition
-    pro_rata_abattement_forfaitaire_micro_marchandises.base_prorata_1 égal à
-    revenus.professionnels.revenus_imposables_micro_marchandises
+    pro_rata_abattement_forfaitaire_micro_marchandises.base_prorata_1 égal à revenus.professionnels.revenus_imposables_micro_marchandises
   définition abattement_forfaitaire_micro_professionnel_marchandises égal à pro_rata_abattement_forfaitaire_micro_marchandises.valeur_proratisée_1
 
   définition
@@ -980,12 +976,10 @@ champ d'application BénéficesIndustrielsCommerciauxDéclarant:
     + revenus.non_professionnels.locations_meublées_micro_cotisations_hôtes_classées
     + revenus.non_professionnels.locations_meublées_micro_cotisations_classées_rurales_spéciales
   définition
-    abattement_forfaitaire_micro_non_professionnel_marchandises_locations_meublées égal à
-    pro_rata_abattement_forfaitaire_micro_marchandises.valeur_proratisée_2
+    abattement_forfaitaire_micro_non_professionnel_marchandises_locations_meublées égal à pro_rata_abattement_forfaitaire_micro_marchandises.valeur_proratisée_2
 
   définition
-    pro_rata_abattement_forfaitaire_micro_marchandises.base_prorata_3 égal à
-    revenus.non_professionnels.généraux.revenus_imposables_micro_marchandises
+    pro_rata_abattement_forfaitaire_micro_marchandises.base_prorata_3 égal à revenus.non_professionnels.généraux.revenus_imposables_micro_marchandises
   définition abattement_forfaitaire_micro_non_professionnel_marchandises égal à pro_rata_abattement_forfaitaire_micro_marchandises.valeur_proratisée_3
 ```
 
@@ -1022,7 +1016,8 @@ champ d'application BénéficesIndustrielsCommerciauxDéclarant:
       -- MicroBénéficesIndustrielsCommerciauxLocationsMeubléesGénéral : vrai
       -- n'importe quel : faux
 
-  définition assiette_abattement_forfaitaire_micro_services égal à revenus.professionnels.revenus_imposables_micro_services
+  définition assiette_abattement_forfaitaire_micro_services égal à
+    revenus.professionnels.revenus_imposables_micro_services
     + (
       somme argent de
       transforme chaque revenu_exceptionnel_ou_différé
@@ -1040,20 +1035,17 @@ champ d'application BénéficesIndustrielsCommerciauxDéclarant:
 
   définition abattement_forfaitaire_micro_total_services
     état base
-  égal à
-    assiette_abattement_forfaitaire_micro_services * 50%
+  égal à assiette_abattement_forfaitaire_micro_services * 50%
 
   # Ensuite, on pro-ratise cet abattement sur les revenus quotientés, et les BIC
   # professionnels et non-professionnels. Voir le calcul pour les revenus
   # quotientés dans l'article 163-0 A.
 
   définition
-    pro_rata_abattement_forfaitaire_micro_services.montant_à_distribuer égal à
-    abattement_forfaitaire_micro_total_services
+    pro_rata_abattement_forfaitaire_micro_services.montant_à_distribuer égal à abattement_forfaitaire_micro_total_services
 
   définition
-    pro_rata_abattement_forfaitaire_micro_services.base_prorata_1 égal à
-    revenus.professionnels.revenus_imposables_micro_services
+    pro_rata_abattement_forfaitaire_micro_services.base_prorata_1 égal à revenus.professionnels.revenus_imposables_micro_services
   définition abattement_forfaitaire_micro_professionnel_services égal à pro_rata_abattement_forfaitaire_micro_services.valeur_proratisée_1
 
   définition
@@ -1061,12 +1053,10 @@ champ d'application BénéficesIndustrielsCommerciauxDéclarant:
     revenus.non_professionnels.locations_meublées_micro_général
     + revenus.non_professionnels.locations_meublées_micro_cotisations_général
   définition
-    abattement_forfaitaire_micro_non_professionnel_services_locations_meublées égal à
-    pro_rata_abattement_forfaitaire_micro_services.valeur_proratisée_2
+    abattement_forfaitaire_micro_non_professionnel_services_locations_meublées égal à pro_rata_abattement_forfaitaire_micro_services.valeur_proratisée_2
 
   définition
-    pro_rata_abattement_forfaitaire_micro_services.base_prorata_3 égal à
-    revenus.non_professionnels.généraux.revenus_imposables_micro_services
+    pro_rata_abattement_forfaitaire_micro_services.base_prorata_3 égal à revenus.non_professionnels.généraux.revenus_imposables_micro_services
   définition abattement_forfaitaire_micro_non_professionnel_services égal à pro_rata_abattement_forfaitaire_micro_services.valeur_proratisée_3
 ```
 
@@ -1115,8 +1105,7 @@ champ d'application BénéficesIndustrielsCommerciauxDéclarant:
 
   définition abattement_spécial_micro_total_location_meublées_rurales_spéciales
     état base
-  égal à
-    assiette_abattement_spécial_micro_location_meublées_rurales_spéciales * 21%
+  égal à assiette_abattement_spécial_micro_location_meublées_rurales_spéciales * 21%
 
   # Ensuite, il faut pro-ratiser cet abattement sur les différentes composantes
   # de l'assiette. Voir l'article 163-0 A pour la pro-ratisation sur les
@@ -1124,8 +1113,7 @@ champ d'application BénéficesIndustrielsCommerciauxDéclarant:
 
   définition
     pro_rata_abattement_spécial_micro_location_meublées_rurales_spéciales.
-      montant_à_distribuer égal à
-    abattement_spécial_micro_total_location_meublées_rurales_spéciales
+      montant_à_distribuer égal à abattement_spécial_micro_total_location_meublées_rurales_spéciales
 
   définition
     pro_rata_abattement_spécial_micro_location_meublées_rurales_spéciales.
@@ -1133,7 +1121,8 @@ champ d'application BénéficesIndustrielsCommerciauxDéclarant:
     revenus.non_professionnels.locations_meublées_micro_classées_rurales_spéciales
     + revenus.non_professionnels.locations_meublées_micro_cotisations_classées_rurales_spéciales
 
-  définition abattement_spécial_micro_location_meublées_rurales_spéciales égal à pro_rata_abattement_spécial_micro_location_meublées_rurales_spéciales.
+  définition abattement_spécial_micro_location_meublées_rurales_spéciales égal à
+    pro_rata_abattement_spécial_micro_location_meublées_rurales_spéciales.
       valeur_proratisée_1
 
   # Enfin, nous définissons les catégories de revenus exceptionnels et différés
@@ -2114,12 +2103,10 @@ au même article L. 241-17 et dans une limite annuelle égale à 7 500 €.
 champ d'application TraitementsSalairesDéclarant:
   définition assiette_exonérations_81_quater
     état art_81_quater
-  égal à
-    revenus.heures_supplémentaires_et_rtt_exonérées
+  égal à revenus.heures_supplémentaires_et_rtt_exonérées
   définition exonérations_81_quater
   sous condition année_revenus >= 2022
-  conséquence égal à
-    plafond de assiette_exonérations_81_quater, 7500€
+  conséquence égal à plafond de assiette_exonérations_81_quater, 7500€
   # Ce plafond n'est pas systématiquement revu chaque année donc pas de date
   # d'expiration prédéfinie. Il a été modifié pour la dernière fois par
   # l'article 4 de la loi n° 2022-1157 du 16 août 2022 de finances rectificative
@@ -2335,8 +2322,7 @@ champ d'application TraitementsSalairesDéclarant:
 
   définition plafond_déduction_frais_professionnels
   sous condition année_revenus = 2023
-  conséquence égal à
-    14 171 €
+  conséquence égal à 14 171 €
 
   # Enfin, on déduit le montant de la déduction pour les traitements et
   # salaires en faisant le solde des déductions déjà accordées pour
@@ -2395,8 +2381,7 @@ champ d'application TraitementsSalairesDéclarant:
   # Ici la valeur de 495 € est implicitement valable pour 2023 comme le
   # plafond précédent
     année_revenus = 2023
-  conséquence égal à
-    495 €
+  conséquence égal à 495 €
 ```
 
 La somme figurant au troisième alinéa est révisée chaque année dans la même proportion que la
@@ -2916,27 +2901,32 @@ champ d'application BénéficesNonCommerciauxDéclarant:
   # D'après l'article 163-0 A et BOI-IR-LIQ-20-30-20, paragraphe 100, il peut
   # exister des revenus micro-BNC exceptionnels ou différés et donc soumis au
   # quotient.
-  définition revenus_exceptionnels_professionnels_abattement_micro égal à liste de revenu_exceptionnel_ou_différé parmi revenus.professionnels.généraux.revenus_exceptionnels_ou_différés
+  définition revenus_exceptionnels_professionnels_abattement_micro égal à
+    liste de revenu_exceptionnel_ou_différé parmi revenus.professionnels.généraux.revenus_exceptionnels_ou_différés
       tel que selon revenu_exceptionnel_ou_différé.catégorie sous forme
       -- MicroBénéficesNonCommerciaux : vrai
       -- n'importe quel : faux
 
-  définition revenus_exceptionnels_professionnels_sans_abattement égal à liste de revenu_exceptionnel_ou_différé parmi revenus.professionnels.généraux.revenus_exceptionnels_ou_différés
+  définition revenus_exceptionnels_professionnels_sans_abattement égal à
+    liste de revenu_exceptionnel_ou_différé parmi revenus.professionnels.généraux.revenus_exceptionnels_ou_différés
       tel que selon revenu_exceptionnel_ou_différé.catégorie sous forme
       -- MicroBénéficesNonCommerciaux : faux
       -- n'importe quel : vrai
 
-  définition revenus_exceptionnels_non_professionnels_abattement_micro égal à liste de revenu_exceptionnel_ou_différé parmi revenus.non_professionnels.généraux.revenus_exceptionnels_ou_différés
+  définition revenus_exceptionnels_non_professionnels_abattement_micro égal à
+    liste de revenu_exceptionnel_ou_différé parmi revenus.non_professionnels.généraux.revenus_exceptionnels_ou_différés
       tel que selon revenu_exceptionnel_ou_différé.catégorie sous forme
       -- MicroBénéficesNonCommerciaux : vrai
       -- n'importe quel : faux
 
-  définition revenus_exceptionnels_non_professionnels_sans_abattement égal à liste de revenu_exceptionnel_ou_différé parmi revenus.non_professionnels.généraux.revenus_exceptionnels_ou_différés
+  définition revenus_exceptionnels_non_professionnels_sans_abattement égal à
+    liste de revenu_exceptionnel_ou_différé parmi revenus.non_professionnels.généraux.revenus_exceptionnels_ou_différés
       tel que selon revenu_exceptionnel_ou_différé.catégorie sous forme
       -- MicroBénéficesNonCommerciaux : faux
       -- n'importe quel : vrai
 
-  définition assiette_abattement_forfaitaire_micro_total égal à revenus.professionnels.généraux.revenus_imposables_micro
+  définition assiette_abattement_forfaitaire_micro_total égal à
+    revenus.professionnels.généraux.revenus_imposables_micro
     + (somme argent de transforme chaque revenu parmi revenus_exceptionnels_professionnels_abattement_micro en revenu.valeur)
     + revenus.non_professionnels.généraux.revenus_imposables_micro
     + somme argent de transforme chaque revenu
@@ -2945,8 +2935,7 @@ champ d'application BénéficesNonCommerciauxDéclarant:
 
   définition abattement_forfaitaire_micro_total
     état base
-  égal à
-    assiette_abattement_forfaitaire_micro_total * 34%
+  égal à assiette_abattement_forfaitaire_micro_total * 34%
 
   définition abattement_forfaitaire_micro_total
     état plancher
@@ -3151,8 +3140,7 @@ concernés par le seuil prévu au 1 du même article 102 ter.
 champ d'application BénéficesNonCommerciauxDéclarant:
   définition prélèvement_libératoire_auto_entreprise
     état base
-  égal à
-    revenus.recettes_prélèvement_libératoire_éxonérées_cotisations * 2,2%
+  égal à revenus.recettes_prélèvement_libératoire_éxonérées_cotisations * 2,2%
 ```
 
 III.-Les versements libèrent de l'impôt sur le revenu établi sur la base du
@@ -3335,7 +3323,8 @@ champ d'application ImputationDéficitSurRevenusQuotientés:
   # TODO juridique : faut-il prendre cette base là ou bien le solde des revenus
   # quotients au global prenant également les revenus au quotients nettement
   # négatifs ? [Denis : normalement pas de revenu négatif...]
-  définition base_d_imputation_déficit_catégoriel égal à somme argent de
+  définition base_d_imputation_déficit_catégoriel égal à
+    somme argent de
     transforme chaque revenus_quotientés_catégoriels_déclarant
     parmi revenus_quotientés_catégoriels en
       (
@@ -3356,7 +3345,8 @@ champ d'application ImputationDéficitSurRevenusQuotientés:
 
   # Maintenant, nous allons répartir le déficit à imputer sur chaque revenu
   # quotienté de chaque déclarant.
-  définition revenus_quotientés_catégoriels_imputés égal à soit déficits_à_imputer_aux_revenus_quotientés_catégoriels égal à (
+  définition revenus_quotientés_catégoriels_imputés égal à
+    soit déficits_à_imputer_aux_revenus_quotientés_catégoriels égal à (
       résultat de Oracles.ProRataArrondiEuroListes avec {
         -- montant_à_distribuer: déficit_catégoriel_imputé
         -- bases_prorata:
@@ -3404,7 +3394,8 @@ champ d'application ImputationDéficitSurRevenusQuotientés:
 
 # Nous commençons donc par les traitements et salaires.
 champ d'application TraitementsSalairesFoyerFiscal:
-  définition déficit_brut_global égal à -(
+  définition déficit_brut_global égal à
+    -(
       plafond de
         (solde_revenu_brut_global_hors_quotient_avant_déficit_quotient),
         0 €
@@ -3536,7 +3527,8 @@ champ d'application BénéficesIndustrielsCommerciauxFoyerFiscal:
     + imputation_déficit_sur_revenu_quotientés_non_professionnels.
       déficit_catégoriel_imputé
 
-  définition imputation_aux_déficits_les_plus_anciens.revenu_déclaré égal à solde_net_global_non_professionnel_hors_locations_meublées
+  définition imputation_aux_déficits_les_plus_anciens.revenu_déclaré égal à
+    solde_net_global_non_professionnel_hors_locations_meublées
       état imputation_déficit_revenus_quotient
 
   définition
@@ -3547,13 +3539,11 @@ champ d'application BénéficesIndustrielsCommerciauxFoyerFiscal:
     )
 
   définition
-    déficits_réels_années_antérieures_non_professionnels_mis_à_jour égal à
-    imputation_aux_déficits_les_plus_anciens.déficits_antérieurs_restants
+    déficits_réels_années_antérieures_non_professionnels_mis_à_jour égal à imputation_aux_déficits_les_plus_anciens.déficits_antérieurs_restants
 
   définition solde_net_global_non_professionnel_hors_locations_meublées
     état imputation_déficits_années_antérieures_non_professionnels
-  égal à
-    imputation_aux_déficits_les_plus_anciens.revenu_imputé
+  égal à imputation_aux_déficits_les_plus_anciens.revenu_imputé
 
   définition
     déficit_brut_global_non_professionnel_hors_locations_meublées égal à
@@ -3591,8 +3581,7 @@ champ d'application BénéficesIndustrielsCommerciauxFoyerFiscal:
 
   définition
     imputation_déficit_sur_revenu_quotientés_non_professionnels_locations_meublées.
-      solde_catégoriel_à_imputer égal à
-    solde_net_global_non_professionnel_locations_meublées état agrégation
+      solde_catégoriel_à_imputer égal à solde_net_global_non_professionnel_locations_meublées état agrégation
 
   définition
     imputation_déficit_sur_revenu_quotientés_non_professionnels_locations_meublées.
@@ -3650,8 +3639,7 @@ champ d'application BénéficesIndustrielsCommerciauxFoyerFiscal:
 
   définition solde_net_global_non_professionnel_locations_meublées
     état imputation_déficits_années_antérieures_non_professionnels
-  égal à
-    imputation_aux_déficits_les_plus_anciens_locations_meublées.revenu_imputé
+  égal à imputation_aux_déficits_les_plus_anciens_locations_meublées.revenu_imputé
 
   définition déficit_brut_global_non_professionnel_locations_meublées égal à -(plafond de (solde_net_global_non_professionnel_locations_meublées, 0 €))
 ```
@@ -3673,8 +3661,7 @@ champ d'application BénéficesNonCommerciauxFoyerFiscal:
 
   définition
     imputation_déficit_sur_revenu_quotientés_non_professionnels.
-      solde_catégoriel_à_imputer égal à
-    solde_net_global_non_professionnel état agrégation
+      solde_catégoriel_à_imputer égal à solde_net_global_non_professionnel état agrégation
 
   définition
     imputation_déficit_sur_revenu_quotientés_non_professionnels.
@@ -3711,13 +3698,11 @@ champ d'application BénéficesNonCommerciauxFoyerFiscal:
     )
 
   définition
-    déficits_réels_années_antérieures_non_professionnels_mis_à_jour égal à
-    imputation_aux_déficits_les_plus_anciens.déficits_antérieurs_restants
+    déficits_réels_années_antérieures_non_professionnels_mis_à_jour égal à imputation_aux_déficits_les_plus_anciens.déficits_antérieurs_restants
 
   définition solde_net_global_non_professionnel
     état imputation_déficits_années_antérieures_non_professionnels
-  égal à
-    imputation_aux_déficits_les_plus_anciens.revenu_imputé
+  égal à imputation_aux_déficits_les_plus_anciens.revenu_imputé
 
   définition déficit_brut_global_non_professionnel égal à -(plafond de (solde_net_global_non_professionnel, 0 €))
 ```
@@ -4063,8 +4048,7 @@ champ d'application TraitementsSalairesFoyerFiscal:
   # du plafond est remis à jour pour le millésime (N-1) en mai de l'année N
   # suivant les évolutions du barème de l'IR votées à la fin de l'année (N-1)
   # pour le millésime (N-1).
-  conséquence égal à
-    4 321€
+  conséquence égal à 4 321€
 
 champ d'application TraitementsSalairesDéclarant:
   # D'après un exemple donné par BOI-RSA-PENS-30-10-10, paragraphe 180,
@@ -4076,8 +4060,7 @@ champ d'application TraitementsSalairesDéclarant:
   définition calcul_abattement_pensions_retraites_rentes
     de pension_retraite_rente
     état base
-  égal à
-    pension_retraite_rente * 10%
+  égal à pension_retraite_rente * 10%
 
   # Ensuite, l'abattement total pour un déclarant est la somme des abattements
   # obtenus sur ces revenus, classiques ou exceptionnels ou différés.
@@ -4147,7 +4130,8 @@ champ d'application TraitementsSalairesDéclarant:
 # Ensuite, il nous faut coder la logique qui lance la double liquidation
 # sur l'ensemble du foyer fiscal.
 champ d'application TraitementsSalairesFoyerFiscal:
-  définition résultats_liquidations_plafond_pensions_retraites_rentes égal à (
+  définition résultats_liquidations_plafond_pensions_retraites_rentes égal à
+    (
       transforme chaque déclaration_revenus parmi déclarations_revenus en
         soit résultats_liquidation égal à
           résultat de TraitementsSalairesDéclarant avec {
@@ -4163,7 +4147,8 @@ champ d'application TraitementsSalairesFoyerFiscal:
 
   # Une fois la liquidation faite, nous pouvons aggréger les abattements
   # sur tout le foyer fiscal.
-  définition abbattement_total_déplafonné_pensions_retraites_rentes égal à somme argent de
+  définition abbattement_total_déplafonné_pensions_retraites_rentes égal à
+    somme argent de
     transforme chaque résultats
     parmi résultats_liquidations_plafond_pensions_retraites_rentes en
       résultats.abattement_pensions_retraites_rentes
@@ -4232,8 +4217,7 @@ champ d'application TraitementsSalairesDéclarant:
   définition minimum_abattement_pensions_retraites_rentes
   sous condition année_revenus = 2023
   # Voir commentaire sur le plafond ci-dessus.
-  conséquence égal à
-    442€
+  conséquence égal à 442€
 
   # Puisqu'on calcule "abattement_pensions_retraites_rentes" à partir de
   # "calcul_abattement_pensions_retraites_rentes", il suit de notre code que
@@ -4317,8 +4301,7 @@ champ d'application TraitementsSalairesDéclarant:
   définition abattement_selon_158_5_a
   de type_retraite
   sous condition type_retraite = PensionEnCapitalPlansÉpargneRetraite
-  conséquence égal à
-    faux
+  conséquence égal à faux
 ```
 
 2° Sont imposées selon les modalités prévues aux 1 ou 2 de l'article 200 A pour
@@ -4514,7 +4497,8 @@ global ou du revenu net global négatif.
 # Des précisions sur ce mode de calcul sont disponibles sur BOI-IR-LIQ-20-30-20
 # à partir du paragraphe 300.
 champ d'application CalculRevenuQuotienté:
-  définition revenu_quotienté égal à RevenuQuotienté {
+  définition revenu_quotienté égal à
+    RevenuQuotienté {
       -- catégorie: revenu.catégorie
       -- valeur_nette: revenu.valeur - déduction
       -- déduction: déduction
@@ -4567,7 +4551,8 @@ champ d'application TraitementsSalairesDéclarant:
   # soit la valeur nette du revenu (moins la déduction), la valeur de
   # la déduction, et le coefficient de quotientemment calculé à partir
   # de l'échéance du revenu.
-  définition revenus_quotientés égal à (
+  définition revenus_quotientés égal à
+    (
       transforme chaque revenu parmi revenus.revenus_exceptionnels_ou_différés en
         (
           soit déduction égal à
@@ -4591,7 +4576,8 @@ champ d'application TraitementsSalairesDéclarant:
     )
 
 champ d'application TraitementsSalairesFoyerFiscal:
-  définition revenus_quotientés égal à (
+  définition revenus_quotientés égal à
+    (
       transforme chaque revenu parmi revenus.revenus_exceptionnels_ou_différés en
         (
           soit déduction égal à
@@ -4631,7 +4617,8 @@ champ d'application BénéficesNonCommerciauxDéclarant:
     parmi revenus_exceptionnels_non_professionnels_abattement_micro en
       revenu.valeur
 
-  définition revenus_quotientés_professionnels égal à (
+  définition revenus_quotientés_professionnels égal à
+    (
       transforme chaque (revenu, déduction)
       parmi (
         revenus_exceptionnels_professionnels_abattement_micro,
@@ -4658,7 +4645,8 @@ champ d'application BénéficesNonCommerciauxDéclarant:
         ).revenu_quotienté
     )
 
-  définition revenus_quotientés_non_professionnels égal à (
+  définition revenus_quotientés_non_professionnels égal à
+    (
       transforme chaque (revenu, déduction)
       parmi (
         revenus_exceptionnels_non_professionnels_abattement_micro,
@@ -4725,7 +4713,8 @@ champ d'application BénéficesIndustrielsCommerciauxDéclarant:
     parmi revenus_exceptionnels_non_professionnels_locations_meublées_rurales_spéciales en
       revenu_exceptionnel_ou_différé.valeur
 
-  définition revenus_quotientés_professionnels égal à (
+  définition revenus_quotientés_professionnels égal à
+    (
       transforme chaque (revenu, déduction)
       parmi (
         revenus_exceptionnels_professionnels_abattement_micro_services,
@@ -4765,7 +4754,8 @@ champ d'application BénéficesIndustrielsCommerciauxDéclarant:
         }
       ).revenu_quotienté
 
-  définition revenus_quotientés_non_professionnels égal à (
+  définition revenus_quotientés_non_professionnels égal à
+    (
       transforme chaque (revenu, déduction)
       parmi (
         revenus_exceptionnels_non_professionnels_abattement_micro_services,
@@ -4854,8 +4844,7 @@ champ d'application CalculRevenuQuotienté:
   exception
   définition décalage_échéance_prise_en_compte
   sous condition revenu.régime sous forme Article163_0_A_bis
-  conséquence égal à
-    0
+  conséquence égal à 0
 ```
 
 NOTA :
@@ -4876,7 +4865,8 @@ prélèvement est assis sur le montant du capital diminué d'un abattement de 10
 
 ```catala
 champ d'application TraitementsSalairesDéclarant:
-  définition prélèvement_libératoire égal à soit abattement égal à
+  définition prélèvement_libératoire égal à
+    soit abattement égal à
       revenus.pensions_retraites_en_capital_7_5pct * 10%
     dans
     7,5% * (revenus.pensions_retraites_en_capital_7_5pct - abattement)
@@ -4887,8 +4877,7 @@ champ d'application TraitementsSalairesDéclarant:
   définition abattement_selon_158_5_a
   de type_retraite
   sous condition type_retraite = PensionEnCapital_7_5pct
-  conséquence égal à
-    faux
+  conséquence égal à faux
 
 # TODO informatique: ajouter d'éventuels autres prélèvements libératoires à la
 # variable à travers des états
@@ -4943,8 +4932,7 @@ le plus proche. La fraction d'euro égale à 0,50 est comptée pour 1.
 champ d'application TraitementsSalairesDéclarant:
   définition déduction_frais_professionnels_traitements_salaires_avant_prorata
     état arrondissement
-  égal à
-    arrondi de déduction_frais_professionnels_traitements_salaires_avant_prorata
+  égal à arrondi de déduction_frais_professionnels_traitements_salaires_avant_prorata
 
   définition calcul_abattement_pensions_retraites_rentes
     de pension_retraite_rente
@@ -4979,18 +4967,15 @@ champ d'application TraitementsSalairesDéclarant:
 champ d'application BénéficesNonCommerciauxDéclarant:
   définition abattement_forfaitaire_micro_total
     état arrondissement
-  égal à
-    arrondi de abattement_forfaitaire_micro_total
+  égal à arrondi de abattement_forfaitaire_micro_total
 
 champ d'application BénéficesIndustrielsCommerciauxDéclarant:
   définition abattement_forfaitaire_micro_total_marchandises
     état arrondissement
-  égal à
-    arrondi de abattement_forfaitaire_micro_total_marchandises
+  égal à arrondi de abattement_forfaitaire_micro_total_marchandises
   définition abattement_forfaitaire_micro_total_services
     état arrondissement
-  égal à
-    arrondi de abattement_forfaitaire_micro_total_services
+  égal à arrondi de abattement_forfaitaire_micro_total_services
   définition abattement_spécial_micro_total_location_meublées_rurales_spéciales
     état arrondissement
   égal à
@@ -5000,20 +4985,17 @@ champ d'application BénéficesIndustrielsCommerciauxDéclarant:
 champ d'application BénéficesIndustrielsCommerciauxDéclarant:
   définition prélèvement_libératoire_auto_entreprise
     état arrondissement
-  égal à
-    arrondi de prélèvement_libératoire_auto_entreprise
+  égal à arrondi de prélèvement_libératoire_auto_entreprise
 
 champ d'application BénéficesNonCommerciauxDéclarant:
   définition prélèvement_libératoire_auto_entreprise
     état arrondissement
-  égal à
-    arrondi de prélèvement_libératoire_auto_entreprise
+  égal à arrondi de prélèvement_libératoire_auto_entreprise
 
 champ d'application PrélèvementPlusMoinsValueLongTermeBénéficesIndustrielsCommerciaux:
   définition prélèvement_libératoire
     état arrondissement
-  égal à
-    arrondi de prélèvement_libératoire
+  égal à arrondi de prélèvement_libératoire
 ```
 
 ######## Article 193 bis | LEGIARTI000006303119
@@ -5274,7 +5256,8 @@ champ d'application NombreDeParts sous condition année_revenus >= 2021:
   définition nombre_de_parts
     état parent_isolé_194
   # Dernier état du calcul après application de l'article 194
-  sous condition (
+  sous condition
+    (
       selon situation_familiale sous forme
       -- Célibataire : vrai
       -- DivorcéeSéparées : vrai
@@ -5284,8 +5267,7 @@ champ d'application NombreDeParts sous condition année_revenus >= 2021:
     et foyer_fiscal.nombre_enfants_à_charge_mineurs_et_non_mariés = 0
     et foyer_fiscal.nombre_enfants_à_charge_résidence_alternée = 0
     et situation_195_1_applicable
-  conséquence égal à
-    1,5
+  conséquence égal à 1,5
 ```
 
 a. Vivent seuls et ont un ou plusieurs enfants majeurs ou faisant l'objet
@@ -5506,7 +5488,8 @@ bénéficier des dispositions du premier alinéa.
 champ d'application NombreDeParts sous condition année_revenus >= 2021:
   exception paragraphe_1_195
   règle situation_195_1_applicable
-  sous condition (
+  sous condition
+    (
       selon situation_familiale sous forme
       -- Mariées : vrai
       -- Pacsées : vrai
@@ -5893,7 +5876,8 @@ ultérieurs.
 
 ```catala
 champ d'application BénéficesIndustrielsCommerciauxDéclarant:
-  définition prélèvement_libératoire_revenus_concession_brevets égal à (
+  définition prélèvement_libératoire_revenus_concession_brevets égal à
+    (
       revenus.professionnels.revenus_concession_brevets
       + revenus.non_professionnels.généraux.revenus_concession_brevets
     )

@@ -9,7 +9,8 @@ la fonction du bloc de code ci-dessous.
 
 ```catala-metadata
 champ d'application EnfantLePlusÂgé:
-  définition le_plus_âgé égal à contenu de potentiel_plus_âgé parmi enfants
+  définition le_plus_âgé égal à
+    contenu de potentiel_plus_âgé parmi enfants
       tel que potentiel_plus_âgé.date_de_naissance est minimum
       ou si liste vide alors Enfant {
         -- identifiant: -1
@@ -25,8 +26,7 @@ champ d'application AllocationsFamiliales:
   définition montant_initial_métropole_majoration
   de enfant
   sous condition non (droit_ouvert_majoration de enfant)
-  conséquence égal à
-    0 €
+  conséquence égal à 0 €
 
   règle droit_ouvert_complément rempli
 
@@ -110,7 +110,8 @@ particulières imposant une scolarité plus longue.
 
 ```catala
 champ d'application InterfaceAllocationsFamiliales:
-  définition enfants_à_charge égal à transforme chaque enfant parmi i_enfants en
+  définition enfants_à_charge égal à
+    transforme chaque enfant parmi i_enfants en
       Enfant {
         -- identifiant: enfant.d_identifiant
         -- rémuneration_mensuelle: enfant.d_rémuneration_mensuelle

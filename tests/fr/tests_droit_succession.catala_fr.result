@@ -7,7 +7,8 @@ déclaration champ d'application Enfants:
   résultat base contenu DS.Enfant dépend de identifiant contenu entier
 
 champ d'application Enfants:
-  définition base de identifiant égal à DS.Enfant {
+  définition base de identifiant égal à
+    DS.Enfant {
       -- identifiant: 0
       -- a_renoncé_à_la_succession: faux
       -- est_représenté: faux

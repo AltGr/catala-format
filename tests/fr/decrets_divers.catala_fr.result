@@ -181,7 +181,8 @@ prévue à l'article L. 551-1 du code de la sécurité sociale, ainsi qu'il suit
 champ d'application AllocationsFamiliales sous condition résidence = Mayotte:
   # La formule change à Mayotte par rapport au cas général.
   exception
-  définition montant_initial_base égal à montant_initial_base_premier_enfant
+  définition montant_initial_base égal à
+    montant_initial_base_premier_enfant
     + montant_initial_base_deuxième_enfant
     + montant_initial_base_troisième_enfant_mayotte
     + montant_initial_base_quatrième_enfant_et_plus_mayotte
@@ -284,7 +285,8 @@ champ d'application AllocationsFamiliales sous condition résidence = Mayotte:
   # Premier enfant
   exception mayotte
   définition montant_initial_base_premier_enfant
-  sous condition date_courante >= |2011-01-01|
+  sous condition
+    date_courante >= |2011-01-01|
     et date_courante <= |2011-12-31|
     et non avait_enfant_à_charge_avant_1er_janvier_2012
   conséquence égal à
@@ -294,7 +296,8 @@ champ d'application AllocationsFamiliales sous condition résidence = Mayotte:
 
   exception mayotte
   définition montant_initial_base_premier_enfant
-  sous condition date_courante >= |2012-01-01|
+  sous condition
+    date_courante >= |2012-01-01|
     et date_courante <= |2012-12-31|
     et non avait_enfant_à_charge_avant_1er_janvier_2012
   conséquence égal à
@@ -304,7 +307,8 @@ champ d'application AllocationsFamiliales sous condition résidence = Mayotte:
 
   exception mayotte
   définition montant_initial_base_premier_enfant
-  sous condition date_courante >= |2013-01-01|
+  sous condition
+    date_courante >= |2013-01-01|
     et date_courante <= |2013-12-31|
     et non avait_enfant_à_charge_avant_1er_janvier_2012
   conséquence égal à
@@ -314,7 +318,8 @@ champ d'application AllocationsFamiliales sous condition résidence = Mayotte:
 
   exception mayotte
   définition montant_initial_base_premier_enfant
-  sous condition date_courante >= |2014-01-01|
+  sous condition
+    date_courante >= |2014-01-01|
     et date_courante <= |2014-12-31|
     et non avait_enfant_à_charge_avant_1er_janvier_2012
   conséquence égal à
@@ -324,7 +329,8 @@ champ d'application AllocationsFamiliales sous condition résidence = Mayotte:
 
   exception mayotte
   définition montant_initial_base_premier_enfant
-  sous condition date_courante >= |2015-01-01|
+  sous condition
+    date_courante >= |2015-01-01|
     et date_courante <= |2015-12-31|
     et non avait_enfant_à_charge_avant_1er_janvier_2012
   conséquence égal à
@@ -334,7 +340,8 @@ champ d'application AllocationsFamiliales sous condition résidence = Mayotte:
 
   exception mayotte
   définition montant_initial_base_premier_enfant
-  sous condition date_courante >= |2016-01-01|
+  sous condition
+    date_courante >= |2016-01-01|
     et date_courante <= |2016-12-31|
     et non avait_enfant_à_charge_avant_1er_janvier_2012
   conséquence égal à
@@ -344,7 +351,8 @@ champ d'application AllocationsFamiliales sous condition résidence = Mayotte:
 
   exception mayotte
   définition montant_initial_base_premier_enfant
-  sous condition date_courante >= |2017-01-01|
+  sous condition
+    date_courante >= |2017-01-01|
     et date_courante <= |2017-12-31|
     et non avait_enfant_à_charge_avant_1er_janvier_2012
   conséquence égal à
@@ -354,7 +362,8 @@ champ d'application AllocationsFamiliales sous condition résidence = Mayotte:
 
   exception mayotte
   définition montant_initial_base_premier_enfant
-  sous condition date_courante >= |2018-01-01|
+  sous condition
+    date_courante >= |2018-01-01|
     et date_courante <= |2018-12-31|
     et non avait_enfant_à_charge_avant_1er_janvier_2012
   conséquence égal à
@@ -364,7 +373,8 @@ champ d'application AllocationsFamiliales sous condition résidence = Mayotte:
 
   exception mayotte
   définition montant_initial_base_premier_enfant
-  sous condition date_courante >= |2019-01-01|
+  sous condition
+    date_courante >= |2019-01-01|
     et date_courante <= |2019-12-31|
     et non avait_enfant_à_charge_avant_1er_janvier_2012
   conséquence égal à
@@ -374,7 +384,8 @@ champ d'application AllocationsFamiliales sous condition résidence = Mayotte:
 
   exception mayotte
   définition montant_initial_base_premier_enfant
-  sous condition date_courante >= |2020-01-01|
+  sous condition
+    date_courante >= |2020-01-01|
     et date_courante <= |2020-12-31|
     et non avait_enfant_à_charge_avant_1er_janvier_2012
   conséquence égal à

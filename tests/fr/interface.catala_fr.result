@@ -76,14 +76,14 @@ champ d'application TraitementsSalairesDéclarant:
   définition indemnités_préjudice_moral_fraction_supérieure_million égal à 0 €
   définition gains_et_distributions_carried_interest égal à 0 €
   définition
-    gains_et_distributions_carried_interest_soumis_contribution_salariale égal à
-    0 €
+    gains_et_distributions_carried_interest_soumis_contribution_salariale égal à 0 €
   définition salaires_étrangers_impôt_imputé égal à 0 €
   définition pensions_étrangères_impôts_imputé égal à 0 €
   définition autre_salaires_imposables_source_étrangère égal à 0 €
   définition autre_pensions_imposables_source_étrangère égal à 0 €
 
-  définition sortie égal à IR.DéclarationTraitementsSalaires {
+  définition sortie égal à
+    IR.DéclarationTraitementsSalaires {
       -- revenu_assistants_maternels_familiaux:
         revenu_assistants_maternels_familiaux
       -- revenus_associés_gérants: revenus_associés_gérants
@@ -159,7 +159,8 @@ champ d'application TraitementsSalairesFoyerFiscal:
   définition acquisition_d_actions_gratuites_gain_imposable égal à 0 €
   définition revenus_exceptionnels_ou_différés égal à []
 
-  définition sortie égal à IR.DéclarationTraitementsSalairesFoyerFiscal {
+  définition sortie égal à
+    IR.DéclarationTraitementsSalairesFoyerFiscal {
       -- rentes_percues_49moins_ans: rentes_percues_49moins_ans
       -- rentes_percues_50_59ans: rentes_percues_50_59ans
       -- rentes_percues_60_69ans: rentes_percues_60_69ans
@@ -232,7 +233,8 @@ champ d'application BénéficesNonCommerciauxGénérauxDéclarant:
   définition revenus_exceptionnels_ou_différés égal à []
   définition revenus_imposables_source_étrangère_imputés égal à 0 €
 
-  définition sortie égal à IR.DéclarationBénéficesNonCommerciauxGénéraux {
+  définition sortie égal à
+    IR.DéclarationBénéficesNonCommerciauxGénéraux {
       -- revenus_imposables_micro: revenus_imposables_micro
       -- plus_values_nettes_court_terme_micro: plus_values_nettes_court_terme_micro
       -- moins_values_nettes_court_terme_micro: moins_values_nettes_court_terme_micro
@@ -251,7 +253,8 @@ champ d'application BénéficesNonCommerciauxProfessionnelsDéclarant:
   définition produits_inventeurs_logiciel_taxables égal à 0€
   définition produits_inventeurs_logiciel_taxables_soumis_cotisations égal à 0€
 
-  définition sortie égal à IR.DéclarationBénéficesNonCommerciauxProfessionnels {
+  définition sortie égal à
+    IR.DéclarationBénéficesNonCommerciauxProfessionnels {
       -- généraux:
         généraux
       -- produits_inventeurs_logiciel_taxables:
@@ -263,7 +266,8 @@ champ d'application BénéficesNonCommerciauxProfessionnelsDéclarant:
 champ d'application BénéficesNonCommerciauxNonProfessionnelsDéclarant:
   définition généraux égal à (résultat de BénéficesNonCommerciauxGénérauxDéclarant).sortie
 
-  définition sortie égal à IR.DéclarationBénéficesNonCommerciauxNonProfessionnels {
+  définition sortie égal à
+    IR.DéclarationBénéficesNonCommerciauxNonProfessionnels {
       -- généraux: généraux
     }
 
@@ -272,7 +276,8 @@ champ d'application BénéficesNonCommerciauxDéclarant:
   définition non_professionnels égal à (résultat de BénéficesNonCommerciauxNonProfessionnelsDéclarant).sortie
   définition recettes_prélèvement_libératoire_éxonérées_cotisations égal à 0 €
 
-  définition sortie égal à IR.DéclarationBénéficesNonCommerciaux {
+  définition sortie égal à
+    IR.DéclarationBénéficesNonCommerciaux {
       -- professionnels: professionnels
       -- non_professionnels: non_professionnels
       -- recettes_prélèvement_libératoire_éxonérées_cotisations:
@@ -317,7 +322,8 @@ champ d'application BénéficesIndustrielsCommerciauxGénérauxDéclarant:
   définition déficit_réel égal à 0 €
   définition revenus_imposables_réel_source_étrangère_imputés égal à 0 €
 
-  définition sortie égal à IR.DéclarationBénéficesIndustrielsCommerciauxGénéraux {
+  définition sortie égal à
+    IR.DéclarationBénéficesIndustrielsCommerciauxGénéraux {
       -- revenus_concession_brevets: revenus_concession_brevets
       -- plus_values_nettes_court_terme_micro:
         plus_values_nettes_court_terme_micro
@@ -374,12 +380,12 @@ champ d'application BénéficesIndustrielsCommerciauxNonProfessionnelsDéclarant
   définition locations_meublées_micro_cotisations_général égal à 0 €
   définition locations_meublées_micro_cotisations_hôtes_classées égal à 0 €
   définition
-    locations_meublées_micro_cotisations_classées_rurales_spéciales égal à
-    0 €
+    locations_meublées_micro_cotisations_classées_rurales_spéciales égal à 0 €
   définition locations_meublées_réel_cotisations égal à 0 €
   définition locations_meublées_déficit_cotisations égal à 0 €
 
-  définition sortie égal à IR.DéclarationBénéficesIndustrielsCommerciauxNonProfessionnels {
+  définition sortie égal à
+    IR.DéclarationBénéficesIndustrielsCommerciauxNonProfessionnels {
       -- généraux: généraux
       -- locations_meublées_micro_général:
         locations_meublées_micro_général
@@ -424,17 +430,17 @@ déclaration champ d'application BénéficesIndustrielsCommerciauxDéclarant:
 ```catala
 champ d'application BénéficesIndustrielsCommerciauxDéclarant:
   définition professionnels égal à (résultat de BénéficesIndustrielsCommerciauxGénérauxDéclarant).sortie
-  définition non_professionnels égal à (
+  définition non_professionnels égal à
+    (
       résultat de BénéficesIndustrielsCommerciauxNonProfessionnelsDéclarant
     ).sortie
   définition
-    chiffre_affaires_prélèvement_libératoire_marchandises_éxonéré_cotisations égal à
-    0 €
+    chiffre_affaires_prélèvement_libératoire_marchandises_éxonéré_cotisations égal à 0 €
   définition
-    chiffre_affaires_prélèvement_libératoire_services_éxonéré_cotisations égal à
-    0 €
+    chiffre_affaires_prélèvement_libératoire_services_éxonéré_cotisations égal à 0 €
 
-  définition sortie égal à IR.DéclarationBénéficesIndustrielsCommerciaux {
+  définition sortie égal à
+    IR.DéclarationBénéficesIndustrielsCommerciaux {
       -- professionnels: professionnels
       -- non_professionnels: non_professionnels
       -- chiffre_affaires_prélèvement_libératoire_marchandises_éxonéré_cotisations:
@@ -487,8 +493,7 @@ champ d'application DescriptionFoyerFiscal:
   définition célibataire_divorcé_veuf_sans_enfant égal à faux
   définition titulaire_carte_invalidité_CMI_invalidité_40_pourcent égal à faux
   définition
-    conjoint_titulaire_carte_invalidité_CMI_invalidité_40_pourcent égal à
-    faux
+    conjoint_titulaire_carte_invalidité_CMI_invalidité_40_pourcent égal à faux
   définition pensionné_guerre_célibataire_veuf égal à faux
   définition pensionné_guerre_marié_pacsé égal à faux
   définition pensionné_veuve_de_guerre égal à faux
@@ -507,7 +512,8 @@ champ d'application DescriptionFoyerFiscal:
       vrai
     sinon célibataire
 
-  définition sortie égal à IR.DescriptionFoyerFiscal {
+  définition sortie égal à
+    IR.DescriptionFoyerFiscal {
       -- mariées: mariées
       -- célibataire: célibataire
       -- pacsées: pacsées

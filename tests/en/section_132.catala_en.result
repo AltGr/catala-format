@@ -18,10 +18,12 @@ declaration scope QualifiedEmployeeDiscount:
   internal is_services content boolean
 
 scope QualifiedEmployeeDiscount:
-  definition is_property equals match discount_type with pattern
+  definition is_property equals
+    match discount_type with pattern
     -- Property : true
     -- Services : false
-  definition is_services equals match discount_type with pattern
+  definition is_services equals
+    match discount_type with pattern
     -- Property : false
     -- Services : true
 ```

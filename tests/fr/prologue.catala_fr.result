@@ -341,7 +341,8 @@ déclaration champ d'application TraitementsSalairesFoyerFiscal:
   résultat revenus_quotientés contenu liste de RevenuQuotienté
 
 champ d'application TraitementsSalairesFoyerFiscal:
-  définition déclarations_revenus égal à [ déclarant1 ]
+  définition déclarations_revenus égal à
+    [ déclarant1 ]
     ++ (
       selon déclarant2 sous forme
       -- PasDeDéclaration : []

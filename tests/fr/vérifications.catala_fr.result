@@ -21,7 +21,8 @@ champ d'application NombreDeParts:
       Veuve
 
   # Une et une seule case doit être cochée
-  assertion (
+  assertion
+    (
       1
       = nombre de
         liste de case
@@ -51,7 +52,8 @@ champ d'application NombreDeParts:
   # demi-part supplémentaire ne peut être accordée au couple marié, dans lequel
   # l’épouse a cessé de percevoir la pension qui est à l'origine de cet
   # avantage." (Rép. Boucheron : AN 30 avril 1990 p. 2111 n°24112).
-  assertion non (
+  assertion
+    non (
       foyer_fiscal.pensionné_veuve_de_guerre
       et selon situation_familiale sous forme
       -- Mariées : vrai
@@ -83,7 +85,8 @@ vous viviez seul.
 
 ```catala
 champ d'application NombreDeParts:
-  assertion (
+  assertion
+    (
       si foyer_fiscal.célibataire_divorcé_veuf_sans_enfant alors
         selon situation_familiale sous forme
         -- DivorcéeSéparées : vrai
@@ -94,11 +97,13 @@ champ d'application NombreDeParts:
     )
   # La case AL n'est pas compatible avec la case BT ni avec la case DN.
   # Voir 195 1° du CGI, https://gitlab.adullact.net/dgfip/ir-catala/-/issues/2.
-  assertion non (
+  assertion
+    non (
       foyer_fiscal.célibataire_divorcé_veuf_sans_enfant
       et foyer_fiscal.parent_isolé
     )
-  assertion non (
+  assertion
+    non (
       foyer_fiscal.célibataire_divorcé_veuf_sans_enfant
       et foyer_fiscal.nombre_enfants_majeurs_mariés_ou_chargés_famille != 0,0
     )
@@ -119,7 +124,8 @@ supplémentaire
 
 ```catala
 champ d'application NombreDeParts:
-  assertion (
+  assertion
+    (
       si foyer_fiscal.pensionné_guerre_célibataire_veuf alors
         selon situation_familiale sous forme
         -- DivorcéeSéparées : vrai
@@ -137,7 +143,8 @@ de plus de 74 ans (né avant le 1.1.1949), remplit ces conditions
 
 ```catala
 champ d'application NombreDeParts:
-  assertion (
+  assertion
+    (
       si foyer_fiscal.pensionné_guerre_marié_pacsé alors
         selon situation_familiale sous forme
         -- Mariées : vrai
@@ -164,7 +171,8 @@ seul avec vos enfants ou des personnes invalides recueillies sous votre toit.
 
 ```catala
 champ d'application NombreDeParts:
-  assertion (
+  assertion
+    (
       si foyer_fiscal.parent_isolé alors
         selon situation_familiale sous forme
         -- DivorcéeSéparées : vrai
@@ -193,7 +201,8 @@ pas relever du régime de l'article 163-0 A bis.
 
 ```catala
 champ d'application TraitementsSalairesDéclarant:
-  assertion pour tout revenu_exceptionnel_ou_différé
+  assertion
+    pour tout revenu_exceptionnel_ou_différé
     parmi revenus.revenus_exceptionnels_ou_différés
       on a selon revenu_exceptionnel_ou_différé.catégorie sous forme
       -- CatégorieRevenuExceptionnelOuDifféré.PensionsRetraitesRentes : vrai
@@ -201,7 +210,8 @@ champ d'application TraitementsSalairesDéclarant:
       -- n'importe quel : faux
 
 champ d'application TraitementsSalairesFoyerFiscal:
-  assertion pour tout revenu_exceptionnel_ou_différé
+  assertion
+    pour tout revenu_exceptionnel_ou_différé
     parmi revenus.revenus_exceptionnels_ou_différés
       on a (
         selon revenu_exceptionnel_ou_différé.catégorie sous forme

@@ -21,7 +21,8 @@ déclaration champ d'application TestUnitaire2:
   calcul_impôt champ d'application NouveauCalculImpôtRevenuCorrect
 
 champ d'application TestUnitaire2:
-  définition calcul_impôt.personne égal à Personne {
+  définition calcul_impôt.personne égal à
+    Personne {
       -- revenu: 4 000 €
       -- nombre_enfants: 0
     }

@@ -16,7 +16,8 @@ champ d'application Exemple1:
   définition éligibilité égal à calculette.éligibilité
   définition montant_versé égal à calculette.aide_finale
   définition calculette.date_courante égal à |2022-01-01|
-  définition calculette.ménage égal à AL.Ménage {
+  définition calculette.ménage égal à
+    AL.Ménage {
       -- prestations_reçues:
         [
           AL.PrestationReçue.AllocationSoutienEnfantHandicapé;
@@ -96,7 +97,8 @@ champ d'application Exemple1:
       -- personnes_âgées_handicapées_foyer_r844_4: faux
       -- résidence: Métropole
     }
-  définition calculette.demandeur égal à AL.Demandeur {
+  définition calculette.demandeur égal à
+    AL.Demandeur {
       -- est_non_salarié_agricole_l781_8_l_781_46_code_rural: faux
       -- magistrat_fonctionnaire_centre_intérêts_matériels_familiaux_hors_mayotte: faux
       -- personne_hébergée_centre_soin_l_L162_22_3_sécurité_sociale: faux
@@ -117,7 +119,8 @@ champ d'application Exemple2:
   définition éligibilité égal à calculette.éligibilité
   définition montant_versé égal à calculette.aide_finale
   définition calculette.date_courante égal à |2023-04-01|
-  définition calculette.ménage égal à AL.Ménage {
+  définition calculette.ménage égal à
+    AL.Ménage {
       -- prestations_reçues: []
       -- situation_familiale: Célibataire
       -- personnes_à_charge:
@@ -175,7 +178,8 @@ champ d'application Exemple2:
       -- personnes_âgées_handicapées_foyer_r844_4: faux
       -- résidence: SaintPierreEtMiquelon
     }
-  définition calculette.demandeur égal à AL.Demandeur {
+  définition calculette.demandeur égal à
+    AL.Demandeur {
       -- est_non_salarié_agricole_l781_8_l_781_46_code_rural: faux
       -- magistrat_fonctionnaire_centre_intérêts_matériels_familiaux_hors_mayotte: faux
       -- personne_hébergée_centre_soin_l_L162_22_3_sécurité_sociale: faux
